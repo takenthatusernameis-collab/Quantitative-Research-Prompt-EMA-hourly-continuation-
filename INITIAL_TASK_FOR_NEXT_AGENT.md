@@ -1,11 +1,11 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Generated:** 2026-11-29T02:30:20Z
+**Generated:** 2026-11-29T02:33:19Z
 
 ## Current State Summary
 
 - **Gate status:** NOT ELIGIBLE (24 h refresh bound has not elapsed)
-- **Bound:** `2026-11-29T05:29:55.373985+00:00` (~2h59m35s / 10,775s remaining)
+- **Bound:** `2026-11-29T05:29:55.373985+00:00` (~2h56m36s / 10,596s remaining)
 - **State:** `AWAITING_NEW_ELIGIBLE_CANDIDATES`
 - **Last snapshot:** `mcap_snapshot_20261128_052955` (25/25 pages, 2500 entries, lowest rank 2500 / $1,337,581, `coverage_reaches_below_floor=true`)
 - **Expansion floor:** `SHR/USDT` $1,353,111
