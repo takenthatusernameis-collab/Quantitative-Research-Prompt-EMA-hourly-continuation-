@@ -1,14 +1,16 @@
 {
-  "updated_at": "2026-11-25T23:14:37.694468Z",
-  "snapshot_id": "mcap_snapshot_20261125_231042",
+  "updated_at": "2026-11-29T11:27:13.320123Z",
+  "snapshot_id": "mcap_snapshot_20261129_112009",
   "snapshot_source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
-  "snapshot_fetched_at": "2026-11-25T23:10:42.705217+00:00",
-  "n_symbols": 282,
+  "snapshot_fetched_at": "2026-11-29T11:20:09.008496+00:00",
+  "n_symbols": 284,
   "added_in_this_expansion": [
-    "SHR/USDT"
+    "HEART/USDT",
+    "TT/USDT"
   ],
   "added_market_caps_usd": {
-    "SHR": 1365535
+    "HEART": 1371115,
+    "TT": 1328551
   },
   "symbols": [
     "BTC/USDT",
@@ -292,6 +294,8 @@
     "P2P/USDT",
     "HTR/USDT",
     "AZERO/USDT",
-    "SHR/USDT"
+    "SHR/USDT",
+    "HEART/USDT",
+    "TT/USDT"
   ]
 }

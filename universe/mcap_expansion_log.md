@@ -5124,3 +5124,37 @@ The 24 h ranking refresh fell due (bound `2026-11-26T23:10:42.705217+00:00` elap
 - Program state: **AWAITING_NEW_ELIGIBLE_CANDIDATES**.
 - Next eligible refresh (supersedes the batch-36 value above): **2026-11-27T23:57:22.462338+00:00**.
 - Grid remains complete: 18612 / 18612 cells (282 symbols x 66 EMA pairs), 0 blocked.
+
+---
+
+## Batch 37 (applied 2026-11-29T11:20:09.008496+00:00) - HEART, TT (N 282 -> 284)
+
+<!-- expansion-key: mcap_snapshot_20261129_112009|HEART/USDT,TT/USDT -->
+
+**Universe ranks added:** 283-284 (of 284).
+
+**Source snapshot:** `universe/mcap_snapshot_20261129_112009.json` (CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc), fetched 2026-11-29T11:20:09.008496+00:00).
+
+**Expansion floor after the batch:** `TT/USDT` $1328551. `universe/last_scan.json` reports `universe_n=284`, `eligible_unseen_below_floor_count=0`.
+
+### Selection (descending market cap, strictly below the previous floor)
+
+| Rank in snapshot | Universe rank | Symbol | Name | Market cap (USD) | Fixture |
+|---|---|---|---|---|---|
+| 2459 | 283 | HEART/USDT | Humans.ai | 1,371,115 | `data/fixtures/HEART_USDT.csv` (22000 rows) |
+| 2487 | 284 | TT/USDT | ThunderCore | 1,328,551 | `data/fixtures/TT_USDT.csv` (22099 rows) |
+
+### Grid outcome (66 pairs per symbol, net of costs)
+
+| Symbol | Cells | Trades | Mean net PF | Best net PF | Cells net PF > 1 |
+|---|---|---|---|---|---|
+| HEART/USDT | 66 | 42416 | 0.4875 | 0.7222 | 0 |
+| TT/USDT | 66 | 67962 | 0.3125 | 0.4944 | 0 |
+
+### Cumulative state after the batch
+
+- **18744 / 18744 cells** complete (284 symbols x 66 EMA pairs), 0 blocked.
+- Eligible unseen names below the floor: **0**.
+- Program state: **AWAITING_NEW_ELIGIBLE_CANDIDATES**.
+- Next eligible refresh: **2026-11-30T11:20:09.008496+00:00**.
+- The pooled report over the whole universe is produced with `PYTHONPATH=. python3 scripts/aggregate_grid.py --run results/20261019_135940_grid`.

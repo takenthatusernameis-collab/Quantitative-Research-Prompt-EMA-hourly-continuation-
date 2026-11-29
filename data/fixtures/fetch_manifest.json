@@ -1220,6 +1220,16 @@
     "file": "data/fixtures/HBAR_USDT.csv"
   },
   {
+    "symbol": "HEART/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 22000,
+    "start": "2024-05-26 20:00:00+00:00",
+    "end": "2026-11-29 11:00:00+00:00",
+    "file": "data/fixtures/HEART_USDT.csv"
+  },
+  {
     "symbol": "HNT/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -2438,6 +2448,16 @@
     "start": "2024-04-15 22:00:00+00:00",
     "end": "2026-10-19 13:00:00+00:00",
     "file": "data/fixtures/TRX_USDT.csv"
+  },
+  {
+    "symbol": "TT/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 22099,
+    "start": "2024-05-22 16:00:00+00:00",
+    "end": "2026-11-29 10:00:00+00:00",
+    "file": "data/fixtures/TT_USDT.csv"
   },
   {
     "symbol": "TURBO/USDT",
