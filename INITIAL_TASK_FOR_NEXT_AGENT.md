@@ -1,19 +1,19 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Generated:** 2026-11-28T21:38:15Z
+**Generated:** 2026-11-29T02:23:29Z
 
 ## Current State Summary
 
 - **Gate status:** NOT ELIGIBLE (24 h refresh bound has not elapsed)
-- **Bound:** `2026-11-29T05:29:55.373985+00:00` (~7h51m40s / 28,300s remaining)
+- **Bound:** `2026-11-29T05:29:55.373985+00:00` (~3h06m25s / 11,185s remaining)
 - **State:** `AWAITING_NEW_ELIGIBLE_CANDIDATES`
 - **Last snapshot:** `mcap_snapshot_20261128_052955` (25/25 pages, 2500 entries, lowest rank 2500 / $1,337,581, `coverage_reaches_below_floor=true`)
 - **Expansion floor:** `SHR/USDT` $1,353,111
 - **Eligible unseen below floor:** 0
 - **Universe:** 282 symbols (BTC/USDT through SHR/USDT)
 - **Grid:** 18,612 completed cells (282 × 66 pairs), all symbols processed
-- **Fixtures:** 284 CSV files in `data/fixtures/` (including `SHR_USDT.csv` with 22,099 rows)
-- **Environment:** python 3.12.3 + requests 2.31.0 only — pandas/numpy/pytest NOT importable (temp home wiped); gate tooling stdlib-only
+- **Fixtures:** 284 CSV files in `data/fixtures/` (including `SHR_USDT.csv` with 22,099 rows) plus `fetch_manifest.json`
+- **Environment:** python 3.12.3 + requests 2.31.0 only — pandas/numpy/pytest NOT importable (temp home wiped again); gate tooling stdlib-only
 - **Git tree:** clean
 
 ## Your Task (One Measurable Task)
