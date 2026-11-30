@@ -1,0 +1,1014 @@
+{
+  "source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
+  "pages_requested": 1,
+  "pages_fetched": 1,
+  "all_requested_pages_returned": true,
+  "entries_count": 100,
+  "history_probe_failures": [],
+  "history_probe_failure_count": 0,
+  "fetched_at": "2026-11-30T23:15:47.575459+00:00",
+  "entries": [
+    {
+      "rank": 1,
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "market_cap_usd": 1196938537883,
+      "price_usd": 59496,
+      "volume_24h_usd": 30836359078,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 2,
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "market_cap_usd": 203540295578,
+      "price_usd": 1664.74,
+      "volume_24h_usd": 11275384410,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 3,
+      "symbol": "USDT",
+      "name": "Tether",
+      "market_cap_usd": 173504269445,
+      "price_usd": 0.998887,
+      "volume_24h_usd": 45851691359,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 4,
+      "symbol": "BNB",
+      "name": "BNB",
+      "market_cap_usd": 72883592624,
+      "price_usd": 554.21,
+      "volume_24h_usd": 671176790,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 5,
+      "symbol": "USDC",
+      "name": "USDC",
+      "market_cap_usd": 69126967264,
+      "price_usd": 0.999427,
+      "volume_24h_usd": 13294686029,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 6,
+      "symbol": "XRP",
+      "name": "XRP",
+      "market_cap_usd": 59832871129,
+      "price_usd": 0.942004,
+      "volume_24h_usd": 1205793932,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 7,
+      "symbol": "SOL",
+      "name": "Solana",
+      "market_cap_usd": 42732623997,
+      "price_usd": 72.12,
+      "volume_24h_usd": 2206414746,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 8,
+      "symbol": "FIGR_HELOC",
+      "name": "Figure Heloc",
+      "market_cap_usd": 28695269827,
+      "price_usd": 1.045,
+      "volume_24h_usd": 179307217,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 9,
+      "symbol": "TRX",
+      "name": "TRON",
+      "market_cap_usd": 27865492649,
+      "price_usd": 0.293116,
+      "volume_24h_usd": 312901002,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 10,
+      "symbol": "HYPE",
+      "name": "Hyperliquid",
+      "market_cap_usd": 15925048855,
+      "price_usd": 67.01,
+      "volume_24h_usd": 1184162041,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 11,
+      "symbol": "ZEC",
+      "name": "Zcash",
+      "market_cap_usd": 14136839130,
+      "price_usd": 828.16,
+      "volume_24h_usd": 919419089,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 12,
+      "symbol": "DOGE",
+      "name": "Dogecoin",
+      "market_cap_usd": 9270599683,
+      "price_usd": 0.059062,
+      "volume_24h_usd": 460379708,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 13,
+      "symbol": "LEO",
+      "name": "LEO Token",
+      "market_cap_usd": 8584504734,
+      "price_usd": 9.33,
+      "volume_24h_usd": 761716,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 14,
+      "symbol": "XMR",
+      "name": "Monero",
+      "market_cap_usd": 7417410855,
+      "price_usd": 393.75,
+      "volume_24h_usd": 61228621,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 15,
+      "symbol": "WBT",
+      "name": "WhiteBIT Coin",
+      "market_cap_usd": 7130671631,
+      "price_usd": 60.14,
+      "volume_24h_usd": 130741943,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 16,
+      "symbol": "LINK",
+      "name": "Chainlink",
+      "market_cap_usd": 7060369539,
+      "price_usd": 9.21,
+      "volume_24h_usd": 250670167,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 17,
+      "symbol": "USDS",
+      "name": "USDS",
+      "market_cap_usd": 6207003586,
+      "price_usd": 0.999858,
+      "volume_24h_usd": 266412000,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 18,
+      "symbol": "ADA",
+      "name": "Cardano",
+      "market_cap_usd": 5512107262,
+      "price_usd": 0.146657,
+      "volume_24h_usd": 208923410,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 19,
+      "symbol": "USDE",
+      "name": "Ethena USDe",
+      "market_cap_usd": 4896360156,
+      "price_usd": 0.999238,
+      "volume_24h_usd": 36969465,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 20,
+      "symbol": "XLM",
+      "name": "Stellar",
+      "market_cap_usd": 4403525707,
+      "price_usd": 0.124078,
+      "volume_24h_usd": 84170795,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 21,
+      "symbol": "DAI",
+      "name": "Dai",
+      "market_cap_usd": 4330761991,
+      "price_usd": 0.999924,
+      "volume_24h_usd": 213634320,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 22,
+      "symbol": "BCH",
+      "name": "Bitcoin Cash",
+      "market_cap_usd": 4267849433,
+      "price_usd": 212.08,
+      "volume_24h_usd": 112899025,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 23,
+      "symbol": "NEAR",
+      "name": "NEAR Protocol",
+      "market_cap_usd": 4060371924,
+      "price_usd": 3.09,
+      "volume_24h_usd": 418405974,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 24,
+      "symbol": "LTC",
+      "name": "Litecoin",
+      "market_cap_usd": 3415674472,
+      "price_usd": 43.86,
+      "volume_24h_usd": 193900829,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 25,
+      "symbol": "CC",
+      "name": "Canton",
+      "market_cap_usd": 2997600614,
+      "price_usd": 0.074673,
+      "volume_24h_usd": 8063914,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 26,
+      "symbol": "AVAX",
+      "name": "Avalanche",
+      "market_cap_usd": 2934818590,
+      "price_usd": 6.57,
+      "volume_24h_usd": 153954467,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 27,
+      "symbol": "XAUT",
+      "name": "Tether Gold",
+      "market_cap_usd": 2931062988,
+      "price_usd": 3623.09,
+      "volume_24h_usd": 166967263,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 28,
+      "symbol": "UNI",
+      "name": "Uniswap",
+      "market_cap_usd": 2921093050,
+      "price_usd": 4.81,
+      "volume_24h_usd": 231028702,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 29,
+      "symbol": "GRAM",
+      "name": "Gram (prev. Toncoin)",
+      "market_cap_usd": 2836260956,
+      "price_usd": 0.977575,
+      "volume_24h_usd": 42645291,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 30,
+      "symbol": "SUI",
+      "name": "Sui",
+      "market_cap_usd": 2761813962,
+      "price_usd": 0.667259,
+      "volume_24h_usd": 243850608,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 31,
+      "symbol": "RLUSD",
+      "name": "Ripple USD",
+      "market_cap_usd": 2723119660,
+      "price_usd": 0.999978,
+      "volume_24h_usd": 233880886,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 32,
+      "symbol": "USDG",
+      "name": "Global Dollar",
+      "market_cap_usd": 2581947854,
+      "price_usd": 0.999973,
+      "volume_24h_usd": 518275227,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 33,
+      "symbol": "USD1",
+      "name": "USD1",
+      "market_cap_usd": 2446815866,
+      "price_usd": 0.998817,
+      "volume_24h_usd": 726163288,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 34,
+      "symbol": "USDY",
+      "name": "Ondo US Dollar Yield",
+      "market_cap_usd": 2376203130,
+      "price_usd": 1.16,
+      "volume_24h_usd": 3058461,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 35,
+      "symbol": "PYUSD",
+      "name": "PayPal USD",
+      "market_cap_usd": 2303460356,
+      "price_usd": 0.999928,
+      "volume_24h_usd": 94562515,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 36,
+      "symbol": "HBAR",
+      "name": "Hedera",
+      "market_cap_usd": 2295898577,
+      "price_usd": 0.051794,
+      "volume_24h_usd": 48768519,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 37,
+      "symbol": "USYC",
+      "name": "Circle USYC",
+      "market_cap_usd": 2183603334,
+      "price_usd": 1.15,
+      "volume_24h_usd": 0.0,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 38,
+      "symbol": "SHIB",
+      "name": "Shiba Inu",
+      "market_cap_usd": 2169051789,
+      "price_usd": 3.68e-06,
+      "volume_24h_usd": 55154892,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 39,
+      "symbol": "TAO",
+      "name": "Bittensor",
+      "market_cap_usd": 2149776029,
+      "price_usd": 183.22,
+      "volume_24h_usd": 98365972,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 40,
+      "symbol": "EURSAFO",
+      "name": "Spiko Amundi Overnight Swap Fund (EUR)",
+      "market_cap_usd": 2120251657,
+      "price_usd": 1.11,
+      "volume_24h_usd": 0.0,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 41,
+      "symbol": "QNT",
+      "name": "Quant",
+      "market_cap_usd": 2020873740,
+      "price_usd": 138.83,
+      "volume_24h_usd": 47466703,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 42,
+      "symbol": "CRO",
+      "name": "Cronos",
+      "market_cap_usd": 2017639146,
+      "price_usd": 0.03882225,
+      "volume_24h_usd": 4934173,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 43,
+      "symbol": "BTW",
+      "name": "Bitway",
+      "market_cap_usd": 1910097618,
+      "price_usd": 1.91,
+      "volume_24h_usd": 36133948,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 44,
+      "symbol": "OKB",
+      "name": "OKB",
+      "market_cap_usd": 1799850186,
+      "price_usd": 85.71,
+      "volume_24h_usd": 13124438,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 45,
+      "symbol": "RAIN",
+      "name": "Rain",
+      "market_cap_usd": 1732870799,
+      "price_usd": 0.0024256,
+      "volume_24h_usd": 7532715,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 46,
+      "symbol": "USDF",
+      "name": "Falcon USD",
+      "market_cap_usd": 1711708357,
+      "price_usd": 0.995609,
+      "volume_24h_usd": 669962,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 47,
+      "symbol": "M",
+      "name": "MemeCore",
+      "market_cap_usd": 1684749157,
+      "price_usd": 0.73131,
+      "volume_24h_usd": 2448235,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 48,
+      "symbol": "PAXG",
+      "name": "PAX Gold",
+      "market_cap_usd": 1620989577,
+      "price_usd": 3623.97,
+      "volume_24h_usd": 114796635,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 49,
+      "symbol": "U",
+      "name": "United Stables",
+      "market_cap_usd": 1604623568,
+      "price_usd": 0.998742,
+      "volume_24h_usd": 405602865,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 50,
+      "symbol": "BUIDL",
+      "name": "BlackRock USD Institutional Digital Liquidity Fund",
+      "market_cap_usd": 1545953277,
+      "price_usd": 1.0,
+      "volume_24h_usd": 0.0,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 51,
+      "symbol": "PEPE",
+      "name": "Pepe",
+      "market_cap_usd": 1491786792,
+      "price_usd": 3.55e-06,
+      "volume_24h_usd": 284868007,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 52,
+      "symbol": "USDD",
+      "name": "USDD",
+      "market_cap_usd": 1485742622,
+      "price_usd": 0.99767,
+      "volume_24h_usd": 2152872,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 53,
+      "symbol": "AAVE",
+      "name": "Aave",
+      "market_cap_usd": 1466961527,
+      "price_usd": 94.98,
+      "volume_24h_usd": 151434599,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 54,
+      "symbol": "ENA",
+      "name": "Ethena",
+      "market_cap_usd": 1392467620,
+      "price_usd": 0.103146,
+      "volume_24h_usd": 165716019,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 55,
+      "symbol": "JST",
+      "name": "JUST",
+      "market_cap_usd": 1385366678,
+      "price_usd": 0.172782,
+      "volume_24h_usd": 47298934,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 56,
+      "symbol": "ONDO",
+      "name": "Ondo",
+      "market_cap_usd": 1359192900,
+      "price_usd": 0.279133,
+      "volume_24h_usd": 65433777,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 57,
+      "symbol": "BFUSD",
+      "name": "BFUSD",
+      "market_cap_usd": 1317821901,
+      "price_usd": 0.99835,
+      "volume_24h_usd": 1260853,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 58,
+      "symbol": "MNT",
+      "name": "Mantle",
+      "market_cap_usd": 1313487272,
+      "price_usd": 0.396584,
+      "volume_24h_usd": 30777383,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 59,
+      "symbol": "HTX",
+      "name": "HTX DAO",
+      "market_cap_usd": 1260021594,
+      "price_usd": 1.42e-06,
+      "volume_24h_usd": 54678436,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 60,
+      "symbol": "ASTER",
+      "name": "Aster",
+      "market_cap_usd": 1227527940,
+      "price_usd": 0.477292,
+      "volume_24h_usd": 92538280,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 61,
+      "symbol": "VVV",
+      "name": "Venice Token",
+      "market_cap_usd": 1168622881,
+      "price_usd": 23.68,
+      "volume_24h_usd": 39693804,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 62,
+      "symbol": "SKY",
+      "name": "Sky",
+      "market_cap_usd": 1156604261,
+      "price_usd": 0.04968865,
+      "volume_24h_usd": 33074670,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 63,
+      "symbol": "DOT",
+      "name": "Polkadot",
+      "market_cap_usd": 1130327746,
+      "price_usd": 0.659246,
+      "volume_24h_usd": 81039407,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 64,
+      "symbol": "MORPHO",
+      "name": "Morpho",
+      "market_cap_usd": 1099817880,
+      "price_usd": 1.56,
+      "volume_24h_usd": 10001394,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 65,
+      "symbol": "ICP",
+      "name": "Internet Computer",
+      "market_cap_usd": 1092471484,
+      "price_usd": 1.95,
+      "volume_24h_usd": 26550397,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 66,
+      "symbol": "BGB",
+      "name": "Bitget Token",
+      "market_cap_usd": 1056439342,
+      "price_usd": 1.51,
+      "volume_24h_usd": 5902203,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 67,
+      "symbol": "OUSD",
+      "name": "Open USD",
+      "market_cap_usd": 1001465084,
+      "price_usd": 0.999234,
+      "volume_24h_usd": 774527,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 68,
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
+      "market_cap_usd": 989149951,
+      "price_usd": 3.6,
+      "volume_24h_usd": 61457916,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 69,
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "market_cap_usd": 976637949,
+      "price_usd": 0.00277733,
+      "volume_24h_usd": 67582869,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 70,
+      "symbol": "WLD",
+      "name": "Worldcoin",
+      "market_cap_usd": 941417630,
+      "price_usd": 0.247214,
+      "volume_24h_usd": 89584364,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 71,
+      "symbol": "USDGO",
+      "name": "USDGO",
+      "market_cap_usd": 931734657,
+      "price_usd": 0.999842,
+      "volume_24h_usd": 16428885,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 72,
+      "symbol": "ETC",
+      "name": "Ethereum Classic",
+      "market_cap_usd": 914897229,
+      "price_usd": 5.75,
+      "volume_24h_usd": 15431545,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 73,
+      "symbol": "NIGHT",
+      "name": "Midnight",
+      "market_cap_usd": 870681617,
+      "price_usd": 0.052427,
+      "volume_24h_usd": 28815265,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 74,
+      "symbol": "KCS",
+      "name": "KuCoin",
+      "market_cap_usd": 831852451,
+      "price_usd": 5.96,
+      "volume_24h_usd": 7964411,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 75,
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "market_cap_usd": 825550455,
+      "price_usd": 0.248707,
+      "volume_24h_usd": 48379722,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 76,
+      "symbol": "ARB",
+      "name": "Arbitrum",
+      "market_cap_usd": 801824129,
+      "price_usd": 0.114584,
+      "volume_24h_usd": 70601798,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 77,
+      "symbol": "POL",
+      "name": "POL (ex-MATIC)",
+      "market_cap_usd": 801540580,
+      "price_usd": 0.075199,
+      "volume_24h_usd": 34628587,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 78,
+      "symbol": "GT",
+      "name": "Gate",
+      "market_cap_usd": 731941182,
+      "price_usd": 6.99,
+      "volume_24h_usd": 4061998,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 79,
+      "symbol": "KAS",
+      "name": "Kaspa",
+      "market_cap_usd": 728736777,
+      "price_usd": 0.0261791,
+      "volume_24h_usd": 5969931,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 80,
+      "symbol": "RENDER",
+      "name": "Render",
+      "market_cap_usd": 725795486,
+      "price_usd": 1.3,
+      "volume_24h_usd": 22010325,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 81,
+      "symbol": "ALGO",
+      "name": "Algorand",
+      "market_cap_usd": 720503596,
+      "price_usd": 0.079317,
+      "volume_24h_usd": 26844026,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 82,
+      "symbol": "LIT",
+      "name": "Lighter",
+      "market_cap_usd": 713201379,
+      "price_usd": 2.85,
+      "volume_24h_usd": 53199592,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "insufficient_hourly_history_for_grid"
+    },
+    {
+      "rank": 83,
+      "symbol": "GHO",
+      "name": "GHO",
+      "market_cap_usd": 698424270,
+      "price_usd": 0.999176,
+      "volume_24h_usd": 2419484,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 84,
+      "symbol": "USTB",
+      "name": "Invesco Short Duration US Government Securities Fund",
+      "market_cap_usd": 676170719,
+      "price_usd": 11.29,
+      "volume_24h_usd": 0.0,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 85,
+      "symbol": "ATOM",
+      "name": "Cosmos Hub",
+      "market_cap_usd": 640617090,
+      "price_usd": 1.18,
+      "volume_24h_usd": 28751638,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 86,
+      "symbol": "PEARL",
+      "name": "Pearl",
+      "market_cap_usd": 636144891,
+      "price_usd": 1.61,
+      "volume_24h_usd": 18145568,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 87,
+      "symbol": "JAAA",
+      "name": "Janus Henderson Anemoy AAA CLO Fund",
+      "market_cap_usd": 612570559,
+      "price_usd": 1.059,
+      "volume_24h_usd": 0.0,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 88,
+      "symbol": "INJ",
+      "name": "Injective",
+      "market_cap_usd": 608025858,
+      "price_usd": 6.08,
+      "volume_24h_usd": 71431283,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 89,
+      "symbol": "NEXO",
+      "name": "NEXO",
+      "market_cap_usd": 606915999,
+      "price_usd": 0.606916,
+      "volume_24h_usd": 4465169,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 90,
+      "symbol": "PI",
+      "name": "Pi Network",
+      "market_cap_usd": 552754543,
+      "price_usd": 0.04847198,
+      "volume_24h_usd": 3918698,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 91,
+      "symbol": "USD0",
+      "name": "Usual USD",
+      "market_cap_usd": 536599237,
+      "price_usd": 0.998017,
+      "volume_24h_usd": 165162,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 92,
+      "symbol": "XDC",
+      "name": "XDC Network",
+      "market_cap_usd": 500817934,
+      "price_usd": 0.02510782,
+      "volume_24h_usd": 6964238,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 93,
+      "symbol": "STX",
+      "name": "Stacks",
+      "market_cap_usd": 497026995,
+      "price_usd": 0.263421,
+      "volume_24h_usd": 9310216,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 94,
+      "symbol": "EURC",
+      "name": "EURC",
+      "market_cap_usd": 494288410,
+      "price_usd": 1.088,
+      "volume_24h_usd": 23827719,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 95,
+      "symbol": "TUSD",
+      "name": "TrueUSD",
+      "market_cap_usd": 493744626,
+      "price_usd": 0.998442,
+      "volume_24h_usd": 4051648,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": "stablecoin_or_fiat_pegged"
+    },
+    {
+      "rank": 96,
+      "symbol": "CAKE",
+      "name": "PancakeSwap",
+      "market_cap_usd": 488055824,
+      "price_usd": 1.54,
+      "volume_24h_usd": 31465488,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 97,
+      "symbol": "EUTBL",
+      "name": "Spiko EU T-Bills Money Market Fund",
+      "market_cap_usd": 478025294,
+      "price_usd": 1.16,
+      "volume_24h_usd": 0.0,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 98,
+      "symbol": "DASH",
+      "name": "Dash",
+      "market_cap_usd": 465766537,
+      "price_usd": 36.2,
+      "volume_24h_usd": 30785220,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    },
+    {
+      "rank": 99,
+      "symbol": "\u5e01\u5b89\u4eba\u751f",
+      "name": "\u5e01\u5b89\u4eba\u751f (BinanceLife)",
+      "market_cap_usd": 463653751,
+      "price_usd": 0.463654,
+      "volume_24h_usd": 5250300,
+      "kucoin_usdt_pair": false,
+      "exclusion_reason": "no_tradable_kucoin_spot_usdt_pair"
+    },
+    {
+      "rank": 100,
+      "symbol": "BDX",
+      "name": "Beldex",
+      "market_cap_usd": 459908662,
+      "price_usd": 0.058422,
+      "volume_24h_usd": 6214954,
+      "kucoin_usdt_pair": true,
+      "exclusion_reason": null
+    }
+  ],
+  "lowest_rank_covered": 100,
+  "lowest_market_cap_usd": 459908662
+}
