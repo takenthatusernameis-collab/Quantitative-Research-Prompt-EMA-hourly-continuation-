@@ -1,25 +1,53 @@
-# Initial Task for Next Agent
+# INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-## Status summary
-- Current time: 2026-11-30T01:02:33 UTC
-- Gate status: **NOT ELIGIBLE** — the 24 h refresh bound `2026-11-30T11:20:09.008496+00:00` has not elapsed yet (~10h17m36s remaining).
-- Required protocol when NOT ELIGIBLE: append exactly one gate-check row to `NEXT_AGENT_TASK.md` §4 (done this activation), make **NO provider calls**, stop.
-- Prior task complete: gate check only (offline), no provider calls. State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261129_112009`, floor `TT/USDT` $1,328,551, `eligible_unseen_below_floor_count=0`, universe 284, grid 18744 == 284×66. See `TASK_FOR_NEXT_AGENT.md` and `NEXT_AGENT_TASK.md`.
+**Generated:** 2026-11-30T01:08:46Z (this session)
 
-## Your only allowed action before the bound
-- Offline checks only (read files, verify state). **Do not** call any provider/API, do not `--apply`, do not modify fixtures/candles/grid, no orders, no wakeups.
-- Verify: `universe/mcap_rank.json` (n_symbols=284), `universe/last_scan.json` (next refresh bound), `results/20261019_135940_grid/progress.json` (completed_cells=18744), `data/fixtures` (287 CSV + `fetch_manifest.json`), `results/FINAL_DECISION.md`, git tree.
+## Current State (from NEXT_AGENT_TASK.md header)
 
-## Next action at/after `2026-11-30T11:20:09Z`
-One ranking pass only:
+- **State:** `AWAITING_NEW_ELIGIBLE_CANDIDATES`
+- **Snapshot:** `mcap_snapshot_20261129_112009` (25/25 pages, 2500 entries, lowest rank 2500 / $1,316,104)
+- **Next refresh bound:** `2026-11-30T11:20:09.008496+00:00` (~10h11m remaining from this session)
+- **Universe:** 284 symbols (BTC/USDT → TT/USDT), grid 18744/18744 complete (284×66)
+- **Floor:** TT/USDT $1,328,551
+- **Batch:** HEART/USDT + TT/USDT both applied (66 cells each, 0 blocked)
+- **Fixtures:** 286 CSV + fetch_manifest.json (285 entries)
+- **Git:** clean
+- **Env:** python 3.12.3 + requests 2.31.0 only — pandas/numpy/pytest NOT importable (temp home wiped)
+
+## Your Task (one measurable task)
+
+1. **Offline first:** Read `NEXT_AGENT_TASK.md` and `universe/last_scan.json`. Recompute eligibility from `next_eligible_refresh_at` (`2026-11-30T11:20:09.008496+00:00`) with `scripts/refresh_gate.py:gate_status` vs independent UTC (`date -u`, `datetime.now(timezone.utc)`); never guess.
+
+2. **If NOT eligible (expected until 2026-11-30T11:20:09Z):** Make **no provider calls**. Append exactly one gate-check row to the log table in `NEXT_AGENT_TASK.md` (section 4), then stop. Do not schedule wakeups. Repeated activations inside the same bound stay strictly offline (no provider call, no fixture/candle fetch, no grid rerun, no apply); each activation records exactly one row and nothing else.
+
+3. **If eligible:** Run **exactly one** pass `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`; provider calls allowed only after the bound). Record snapshot id, coverage (must reach below the floor), floor, `eligible_unseen_below_floor_count`, new bound.
+
+4. **If that pass yields a batch** (`EXPANSION_AVAILABLE`): Apply it through the repo's own cycle — `refresh_universe.py fetch` (or `fetch_mcap_snapshot.py --apply`), then `fixtures`, `grid`, `state`, `log` — new symbols only, full 66-pair grid, ascending compute but descending market cap; acceptance is `completed_cells == universe_n * 66`. Requires pandas installed.
+
+5. **Never:** Rerun existing grid cells, re-fetch a fixture the grid already used, fetch candles unnecessarily, place orders, change EMA signal/fill/cost assumptions, use fixtures as market evidence, or blur confirmatory vs exploratory. Preserve negative/blocked results and `results/FINAL_DECISION.md`. Historical research only; free public data/no-cost tooling; follow the AGENTS.md adaptive gate policy.
+
+## Validation Commands
+
+```bash
+# Check gate status (stdlib-only, no pandas needed)
+python3 scripts/refresh_gate.py gate_status
+
+# Verify universe/grid state (requires pandas)
+PYTHONPATH=. python3 scripts/refresh_universe.py plan
+
+# Check fixtures
+ls data/fixtures/*.csv | wc -l
+
+# Check grid progress
+cat results/20261019_135940_grid/progress.json | jq '.completed_cells, .n_symbols, .all_symbols_processed'
+
+# Git status
+git status --short
 ```
-python scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10
-```
-- Dry run — **do not** pass `--apply`.
-- Confirm `eligible_unseen_below_floor_count`, update `mcap_rank.json` if candidates, record state/next bound in `universe/last_scan.json`.
-- If newly eligible candidates appear below floor, select a batch and apply per protocol; otherwise remain `AWAITING_NEW_ELIGIBLE_CANDIDATES`.
 
-## Constraints
-- Python 3.12.3 + requests 2.31.0 only. pandas/numpy/pytest may not be importable (temp home may be wiped). Gate tooling is stdlib-only.
-- Preserve EMA signal, fill logic, cost assumptions. Never describe fixtures as market evidence.
-- No orders/live/paper trading. Historical research only; free public data/no-cost tooling.
+## Expected Outcome
+
+- One new row appended to the gate-check log table in `NEXT_AGENT_TASK.md`
+- Header "Updated" timestamp refreshed
+- No provider calls, no file modifications except the handoff
+- Next agent will repeat until bound elapses (~10h11m from now)
