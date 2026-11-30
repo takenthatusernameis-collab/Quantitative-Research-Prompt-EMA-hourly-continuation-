@@ -1,12 +1,12 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Generated:** 2026-11-30T01:18:03Z (this session)
+**Generated:** 2026-11-30T01:24:04Z (this session)
 
 ## Current State (from NEXT_AGENT_TASK.md header)
 
 - **State:** `AWAITING_NEW_ELIGIBLE_CANDIDATES`
 - **Snapshot:** `mcap_snapshot_20261129_112009` (25/25 pages, 2500 entries, lowest rank 2500 / $1,316,104, `coverage_reaches_below_floor=true`)
-- **Next refresh bound:** `2026-11-30T11:20:09.008496+00:00` (~10h02m remaining from this session)
+- **Next refresh bound:** `2026-11-30T11:20:09.008496+00:00` (~9h56m remaining from this session)
 - **Universe:** 284 symbols (BTC/USDT → TT/USDT), grid 18744/18744 complete (284×66)
 - **Floor:** TT/USDT $1,328,551
 - **Batch:** HEART/USDT + TT/USDT both applied (66 cells each, 0 blocked); `eligible_unseen_below_floor_count=0`
@@ -58,4 +58,4 @@ git status --short
 - One new row appended to the gate-check log table in `NEXT_AGENT_TASK.md`
 - Header "Updated" timestamp refreshed
 - No provider calls, no file modifications except the handoff
-- Next agent will repeat until bound elapses (~10h02m from now)
+- Next agent will repeat until bound elapses (~9h56m from now)
