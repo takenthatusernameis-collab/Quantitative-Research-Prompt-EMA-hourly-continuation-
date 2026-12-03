@@ -5158,3 +5158,37 @@ The 24 h ranking refresh fell due (bound `2026-11-26T23:10:42.705217+00:00` elap
 - Program state: **AWAITING_NEW_ELIGIBLE_CANDIDATES**.
 - Next eligible refresh: **2026-11-30T11:20:09.008496+00:00**.
 - The pooled report over the whole universe is produced with `PYTHONPATH=. python3 scripts/aggregate_grid.py --run results/20261019_135940_grid`.
+
+---
+
+## Batch 38 (applied 2026-12-03T12:21:44.212958+00:00) - SUKU, ESE (N 284 -> 286)
+
+<!-- expansion-key: mcap_snapshot_20261203_122144|ESE/USDT,SUKU/USDT -->
+
+**Universe ranks added:** 285-286 (of 286).
+
+**Source snapshot:** `universe/mcap_snapshot_20261203_122144.json` (CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc), fetched 2026-12-03T12:21:44.212958+00:00).
+
+**Expansion floor after the batch:** `ESE/USDT` $2329117. `universe/last_scan.json` reports `universe_n=286`, `eligible_unseen_below_floor_count=0`.
+
+### Selection (descending market cap, strictly below the previous floor)
+
+| Rank in snapshot | Universe rank | Symbol | Name | Market cap (USD) | Fixture |
+|---|---|---|---|---|---|
+| 1970 | 285 | SUKU/USDT | SUKU | 2,412,203 | `data/fixtures/SUKU_USDT.csv` (22000 rows) |
+| 1991 | 286 | ESE/USDT | Eesee | 2,329,117 | `data/fixtures/ESE_USDT.csv` (22000 rows) |
+
+### Grid outcome (66 pairs per symbol, net of costs)
+
+| Symbol | Cells | Trades | Mean net PF | Best net PF | Cells net PF > 1 |
+|---|---|---|---|---|---|
+| SUKU/USDT | 66 | 48740 | 0.4876 | 0.7276 | 0 |
+| ESE/USDT | 66 | 48055 | 0.4794 | 0.7394 | 0 |
+
+### Cumulative state after the batch
+
+- **18876 / 18876 cells** complete (286 symbols x 66 EMA pairs), 0 blocked.
+- Eligible unseen names below the floor: **0**.
+- Program state: **AWAITING_NEW_ELIGIBLE_CANDIDATES**.
+- Next eligible refresh: **2026-12-04T12:21:44.212958+00:00**.
+- The pooled report over the whole universe is produced with `PYTHONPATH=. python3 scripts/aggregate_grid.py --run results/20261019_135940_grid`.

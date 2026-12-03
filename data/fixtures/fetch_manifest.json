@@ -980,6 +980,16 @@
     "file": "data/fixtures/ERG_USDT.csv"
   },
   {
+    "symbol": "ESE/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 22000,
+    "start": "2024-05-30 21:00:00+00:00",
+    "end": "2026-12-03 12:00:00+00:00",
+    "file": "data/fixtures/ESE_USDT.csv"
+  },
+  {
     "symbol": "ETC/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -2288,6 +2298,16 @@
     "start": "2024-04-15 23:00:00+00:00",
     "end": "2026-10-19 14:00:00+00:00",
     "file": "data/fixtures/SUI_USDT.csv"
+  },
+  {
+    "symbol": "SUKU/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 22000,
+    "start": "2024-05-30 21:00:00+00:00",
+    "end": "2026-12-03 12:00:00+00:00",
+    "file": "data/fixtures/SUKU_USDT.csv"
   },
   {
     "symbol": "SUN/USDT",
