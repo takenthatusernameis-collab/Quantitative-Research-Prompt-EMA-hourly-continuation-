@@ -36,10 +36,10 @@
 ## Task for the Next Agent
 
 ### Current wall-clock state
-- **Now (UTC):** 2026-12-03T12:53:41Z (verify with `date -u`)
+- **Now (UTC):** 2026-12-03T13:00:05Z (verify with `date -u`)
 - **Gate opens at:** 2026-12-04T12:21:44.212958+00:00
-- **Time until gate opens:** ~23 hours 28 minutes
-- **Latest activation (2026-12-03T12:53:41Z):** offline gate check only — `gate_status` `eligible=false` (bound not elapsed), state `AWAITING_NEW_ELIGIBLE_CANDIDATES`; universe 286 / grid 18876==286×66 / fixtures 288 incl. SUKU+ESE / FINAL_DECISION preserved / git clean; no provider calls, no apply, no fixtures/candles, no grid rerun, no orders, no wakeups. One row appended to `NEXT_AGENT_TASK.md` §4.
+- **Time until gate opens:** ~23 hours 21 minutes
+- **Latest activation (2026-12-03T13:00:05Z):** offline gate check only — `gate_status` `eligible=false` (bound not elapsed; `now`=2026-12-03T12:57:28.832649+00:00), state `AWAITING_NEW_ELIGIBLE_CANDIDATES`; universe 286 / grid 18876==286×66 / fixtures 288 incl. SUKU+ESE / FINAL_DECISION preserved / git clean; no provider calls, no apply, no fixtures/candles, no grid rerun, no orders, no wakeups. One row appended to `NEXT_AGENT_TASK.md` §4.
 
 ### Action required
 **Wait until the gate opens, then run a full universe refresh cycle.**
