@@ -1,20 +1,38 @@
 # Initial Task for Next Agent
 
 ## Objective
-Run a full universe refresh cycle once the 24-hour gate bound has elapsed.
+Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make any
+provider (CoinGecko/KuCoin) call before the bound elapses.
 
-## Current State (2026-12-04T17:13Z)
-- **Gate status**: NOT OPEN — bound `2026-12-05T16:45:18.137016+00:00` has not elapsed (clock skew vs expected 2026-12-05).
-- **Universe**: 286 symbols, floor `AGLD/USDT` $11,195,372
-- **Grid**: `results/20261019_135940_grid` — 18876/18876 cells complete, 0 blocked
-- **Last scan**: `universe/last_scan.json` state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261204_164518`, `eligible_unseen_below_floor_count=0`
-- **Offline verification**: full test suite passed (`263 passed`, pytest 9.2.0)
-- **Wakeup**: scheduled for `2026-12-05T16:45:18Z` (id `wku_2420dbfbd001tLETBsaKyIpNNE`)
-- **Environment**: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3
+## Current State — VERIFIED 2026-12-04T23:29:56Z
+- **Gate status**: **NOT OPEN**. `scripts/refresh_gate.py:gate_status` →
+  `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has **not** elapsed
+  (~17h15m remaining). Cross-checked vs independent UTC (`date -u` = Fri Dec 4
+  23:21:46 UTC 2026).
+- **Scan state** (`universe/last_scan.json`): `AWAITING_NEW_ELIGIBLE_CANDIDATES`,
+  snapshot `mcap_snapshot_20261204_164518` (10/10 pages, 1000 entries,
+  `coverage_reaches_below_floor=true`), floor `AGLD/USDT` $11,195,372,
+  `eligible_unseen_below_floor_count=0`, `batch_selected=[]`,
+  `next_eligible_refresh_at=2026-12-05T16:45:18.137016+00:00`.
+- **Universe**: 286 symbols (`universe/mcap_rank.json`, descending mcap).
+- **Grid**: `results/20261019_135940_grid` — `completed_cells=18876`,
+  `n_symbols=286` (18876 == 286×66), `all_symbols_processed=true`,
+  `next_cell=null`, `stopped=false`, 0 blocked.
+- **This session's bounded task (AGENTS.md rule 7)**: grid reproducibility audit
+  of the frozen confirmatory grid — `verify_grid_repro.py --sample 200
+  --seed 20261021` → **200/200 cells reproduce exactly, 0 stale**
+  (`results/20261204_grid_repro_audit/`). No stored cell was modified, no fixture
+  re-fetched, no provider call.
+- **Offline verification**: full test suite **263 passed** (pytest 9.2.0).
+- **Environment** (restored this session via `pip install --user`; temp home is
+  wiped between sessions — re-verify at start): pandas 3.1.2, numpy 2.5.5,
+  pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- **Git tree**: clean except the new untracked `results/20261204_grid_repro_audit/`.
+- **Preserved**: `results/FINAL_DECISION.md` (rejection) untouched; EMA signal /
+  fill / cost assumptions unchanged; negative & blocked results preserved.
 
-## Required Actions (when gate opens)
-
-1. **Verify gate is open**:
+## Required Actions (when the gate opens)
+1. **Verify the gate is open** (offline):
    ```bash
    PYTHONPATH=. python3 -c "
    from scripts.refresh_gate import gate_status
@@ -23,34 +41,45 @@ Run a full universe refresh cycle once the 24-hour gate bound has elapsed.
    print(gate_status(state))
    "
    ```
+   Expect `"eligible": true` and reason that the 24 h bound has elapsed.
 
-2. **Run full refresh cycle**:
+2. **Run the full refresh cycle**:
    ```bash
    PYTHONPATH=. python3 scripts/refresh_universe.py all --pages 20 --batch-size 10
    ```
+   Phases in order: `fetch` (one CoinGecko ranking pass) → `fixtures` (new
+   symbols only) → `grid` (66 EMA pairs per new symbol, descending mcap) →
+   `state` (verify + rewrite `last_scan.json`) → `log` (append expansion).
 
 3. **Verify acceptance**:
-   - `completed_cells == universe_n * 66` in final `progress.json`
-   - `universe/last_scan.json` state updated to one of:
-     - `EXPANSION_AVAILABLE` (new eligible names found)
-     - `AWAITING_NEW_ELIGIBLE_CANDIDATES` (band exhausted)
-     - `INCOMPLETE_SCAN` (re-fetch with more pages)
+   - `completed_cells == universe_n * 66` in the final `progress.json`.
+   - `universe/last_scan.json` state is one of:
+     - `EXPANSION_AVAILABLE` (new eligible names appended)
+     - `AWAITING_NEW_ELIGIBLE_CANDIDATES` (band exhausted; next refresh +24 h)
+     - `INCOMPLETE_SCAN` (did not reach below floor — re-fetch with more pages)
 
-## If Gate NOT Open (Clock Skew)
-- Do NOT override gate
-- Work on offline artifacts only (tests, diagnostics, mutation, cost-drag)
-- Reschedule wakeup for `universe/last_scan.json["next_eligible_refresh_at"]`
+## If the Gate is NOT Open (clock skew / early activation)
+- **Do NOT override the gate** and do **not** call any provider.
+- Work on **offline artifacts only**. Do not invent filler work or append
+  identical gate-check rows in a loop (AGENTS.md rule 7): pick **one** bounded,
+  source-independent task (e.g. reproducibility audit, cost-drag leg, mutation
+  re-check, survivorship/selection audit) and record its auditable output.
+- Reschedule a wakeup for `universe/last_scan.json["next_eligible_refresh_at"]`.
 
 ## Constraints
-- Historical research only; no orders/live/paper trading
-- Free public data/no-cost tooling only
-- Do not re-fetch fixtures for gridded symbols
-- Do not change EMA signal/fill/cost assumptions
-- Do not promote candidates without full §3.4 gates
-- Do not commit unless explicitly requested
+- Historical research only; no orders / live / paper trading.
+- Free public data / no-cost tooling only.
+- Do not re-fetch fixtures for gridded symbols; do not rerun stored grid cells.
+- Do not change EMA signal / fill / cost / stop-target assumptions.
+- Do not promote candidates without the full §3.4 gates.
+- Keep confirmatory runs separate from exploratory pilots; never call a current
+  rank snapshot point-in-time truth.
+- Do not commit unless explicitly requested.
 
 ## Files to Reference
-- `universe/last_scan.json` — authoritative gate state
-- `scripts/refresh_universe.py` — entry point for gated cycle
-- `scripts/refresh_gate.py` — 24h bound logic
-- `PROMPT.md §2.1` — expansion/refresh policy
+- `universe/last_scan.json` — authoritative gate state, floor, next refresh.
+- `scripts/refresh_universe.py` — entry point for the gated cycle.
+- `scripts/refresh_gate.py` — 24 h bound logic.
+- `scripts/verify_grid_repro.py` — reproducibility audit used this session.
+- `NEXT_AGENT_TASK.md` — canonical running log (this session appended one row).
+- `PROMPT.md §2.1` — expansion / refresh policy; `AGENTS.md` — gate policy.
