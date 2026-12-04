@@ -3,14 +3,16 @@
 ## Context
 You are continuing a quantitative research project implementing an EMA hourly continuation strategy on cryptocurrency markets. The project uses a gated universe refresh policy: the market-cap ranking is refreshed at most once per 24 hours, enforced by code in `scripts/refresh_gate.py` and recorded in `universe/last_scan.json`.
 
-## Current State (as of 2026-12-04T16:45:48Z)
-- **Gate status:** `AWAITING_NEW_ELIGIBLE_CANDIDATES` — the last refresh cycle completed with 0 eligible new names.
+## Current State (verified 2026-12-04T16:51:34Z)
+- **Gate status:** `AWAITING_NEW_ELIGIBLE_CANDIDATES` — the last refresh cycle completed with 0 eligible new names. Gate is **CLOSED** until **2026-12-05T16:45:18.137016+00:00** (~23h53m remaining). No provider calls permitted before the bound elapses.
 - **Last snapshot:** `mcap_snapshot_20261204_164518` (10 pages, 1000 entries, lowest rank 1000 / $11,165,165).
 - **Expansion floor:** `AGLD/USDT` $11,195,372.
 - **Universe:** 286 symbols, grid complete (18876/18876 cells, 0 blocked).
 - **Next eligible refresh:** **2026-12-05T16:45:18.137016+00:00** (gate currently CLOSED).
-- **Test suite:** 263 passed.
-- **Environment:** pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- **Test suite:** 263 passed (from prior session).
+- **Environment:** pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3 — all verified importable this session.
+- **Git tree:** clean.
+- **Wakeup:** scheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (id `wku_241f8399e001ad1HlGif5aLc09`).
 
 ## Your Task
 **When the gate opens (on or after 2026-12-05T16:45:18Z), run a full universe refresh cycle.**
