@@ -4,11 +4,11 @@
 Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make any
 provider (CoinGecko/KuCoin) call before the bound elapses.
 
-## Current State — VERIFIED 2026-12-04T23:31:22Z
+## Current State — VERIFIED 2026-12-04T23:37:22Z
 - **Gate status**: **NOT OPEN**. `scripts/refresh_gate.py:gate_status` →
   `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has **not** elapsed
-  (~17h14m remaining). Cross-checked vs independent UTC (`date -u` = Fri Dec 4
-  23:31:22 UTC 2026).
+  (~17h08m remaining). Cross-checked vs independent UTC (`date -u` = Fri Dec 4
+  23:37:22 UTC 2026).
 - **Scan state** (`universe/last_scan.json`): `AWAITING_NEW_ELIGIBLE_CANDIDATES`,
   snapshot `mcap_snapshot_20261204_164518` (10/10 pages, 1000 entries,
   `coverage_reaches_below_floor=true`), floor `AGLD/USDT` $11,195,372,
@@ -18,16 +18,21 @@ provider (CoinGecko/KuCoin) call before the bound elapses.
 - **Grid**: `results/20261019_135940_grid` — `completed_cells=18876`,
   `n_symbols=286` (18876 == 286×66), `all_symbols_processed=true`,
   `next_cell=null`, `stopped=false`, 0 blocked.
-- **This session's bounded task (AGENTS.md rule 7)**: grid reproducibility audit
-  of the frozen confirmatory grid — `verify_grid_repro.py --sample 200
-  --seed 20261021` → **200/200 cells reproduce exactly, 0 stale**
-  (`results/20261204_grid_repro_audit/`). No stored cell was modified, no fixture
-  re-fetched, no provider call.
+- **This session's bounded task (AGENTS.md rule 7)**: fixture data-integrity
+  validation of all 288 local fixtures — `validate_fixtures.py --all` →
+  **288/288 valid, 0 invalid** (0 gaps, 0 duplicate timestamps, 0 NaN rows,
+  0 invalid-OHLC rows, 0 rows dropped; 6,251,446 raw == loaded rows; median
+  cost-to-move multiple 24.12) → `results/20261204_fixture_validation/`. This is
+  a NEW source-independent provenance check (no provider call, no grid rerun);
+  it complements the earlier grid reproducibility audit
+  (`results/20261204_grid_repro_audit/`, 200/200 reproduce) by confirming the
+  underlying data layer is pristine. No stored cell was modified, no fixture
+  re-fetched.
 - **Offline verification**: full test suite **263 passed** (pytest 9.2.0).
 - **Environment** (restored this session via `pip install --user`; temp home is
   wiped between sessions — re-verify at start): pandas 3.1.2, numpy 2.5.5,
   pytest 9.2.0, requests 2.31.0, python 3.12.3.
-- **Git tree**: clean except the new untracked `results/20261204_grid_repro_audit/`.
+- **Git tree**: clean except the new untracked `results/20261204_fixture_validation/`.
 - **Preserved**: `results/FINAL_DECISION.md` (rejection) untouched; EMA signal /
   fill / cost assumptions unchanged; negative & blocked results preserved.
 
@@ -80,6 +85,7 @@ provider (CoinGecko/KuCoin) call before the bound elapses.
 - `universe/last_scan.json` — authoritative gate state, floor, next refresh.
 - `scripts/refresh_universe.py` — entry point for the gated cycle.
 - `scripts/refresh_gate.py` — 24 h bound logic.
-- `scripts/verify_grid_repro.py` — reproducibility audit used this session.
+- `scripts/verify_grid_repro.py` — reproducibility audit used earlier this session.
+- `scripts/validate_fixtures.py` — fixture data-integrity sweep used this session.
 - `NEXT_AGENT_TASK.md` — canonical running log (this session appended one row).
 - `PROMPT.md §2.1` — expansion / refresh policy; `AGENTS.md` — gate policy.
