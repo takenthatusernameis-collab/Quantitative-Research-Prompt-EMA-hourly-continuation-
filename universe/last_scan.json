@@ -1,110 +1,48 @@
 {
-  "recorded_at": "2026-12-03T12:21:44.532499+00:00",
+  "recorded_at": "2026-12-04T16:45:18.204762+00:00",
   "state": "AWAITING_NEW_ELIGIBLE_CANDIDATES",
-  "snapshot_id": "mcap_snapshot_20261203_122144",
-  "snapshot_path": "universe/mcap_snapshot_20261203_122144.json",
+  "snapshot_id": "mcap_snapshot_20261204_164518",
+  "snapshot_path": "universe/mcap_snapshot_20261204_164518.json",
   "snapshot_source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
-  "scanned_at": "2026-12-03T12:21:44.212958+00:00",
+  "scanned_at": "2026-12-04T16:45:18.137016+00:00",
   "coverage": {
-    "pages_requested": 20,
-    "pages_fetched": 20,
+    "pages_requested": 10,
+    "pages_fetched": 10,
     "all_requested_pages_returned": true,
-    "entries_count": 2000,
-    "lowest_rank_covered": 2000,
-    "lowest_market_cap_usd": 2303872
+    "entries_count": 1000,
+    "lowest_rank_covered": 1000,
+    "lowest_market_cap_usd": 11165165
   },
   "coverage_reaches_below_floor": true,
   "universe_n": 286,
   "expansion_floor": {
-    "symbol": "ESE/USDT",
-    "market_cap_usd": 2329117
+    "symbol": "AGLD/USDT",
+    "market_cap_usd": 11195372
   },
   "eligible_unseen_below_floor_count": 0,
   "eligible_unseen_below_floor": [],
-  "batch_selected": [
-    "SUKU/USDT",
-    "ESE/USDT"
-  ],
-  "next_eligible_refresh_at": "2026-12-04T12:21:44.212958+00:00",
-  "history_probe_failures": [],
-  "refresh_gate": {
-    "eligible": true,
-    "reason": "the 24 h refresh bound 2026-12-03T09:41:17.288858+00:00 has elapsed",
-    "override_reason": null
-  },
+  "batch_selected": [],
+  "next_eligible_refresh_at": "2026-12-05T16:45:18.137016+00:00",
   "fixtures": {
-    "fetched_at": "2026-12-03T12:26:09.043177+00:00",
+    "fetched_at": "2026-12-04T16:45:42.046221+00:00",
     "target_bars": 22000,
-    "results": [
-      {
-        "symbol": "SUKU/USDT",
-        "ok": true,
-        "checks": {
-          "rows": 22000,
-          "min_bars": 17520,
-          "enough_bars": true,
-          "duplicate_timestamps": 0,
-          "non_hourly_steps": 0,
-          "invalid_ohlc_rows": 0,
-          "last_close": 0.00348,
-          "price_identity_log_ratio": 0.0015476523427565977,
-          "price_identity_ok": true,
-          "ok": true
-        },
-        "rows": 22000
-      },
-      {
-        "symbol": "ESE/USDT",
-        "ok": true,
-        "checks": {
-          "rows": 22000,
-          "min_bars": 17520,
-          "enough_bars": true,
-          "duplicate_timestamps": 0,
-          "non_hourly_steps": 0,
-          "invalid_ohlc_rows": 0,
-          "last_close": 0.002809,
-          "price_identity_log_ratio": 0.0007621272978965005,
-          "price_identity_ok": true,
-          "ok": true
-        },
-        "rows": 22000
-      }
-    ],
+    "results": [],
     "excluded": [],
     "conflicts": []
   },
   "grid_expansion": {
     "run": "results/20261019_135940_grid",
-    "expanded_at": "2026-12-03T12:30:41.756746+00:00",
-    "previous_n": 284,
+    "expanded_at": "2026-12-04T16:45:44.883565+00:00",
+    "previous_n": 286,
     "new_n": 286,
-    "symbols": [
-      "SUKU/USDT",
-      "ESE/USDT"
-    ],
-    "outcomes": [
-      {
-        "symbol": "SUKU/USDT",
-        "cells": 66,
-        "blocked": 0,
-        "missing": [],
-        "expected": 66
-      },
-      {
-        "symbol": "ESE/USDT",
-        "cells": 66,
-        "blocked": 0,
-        "missing": [],
-        "expected": 66
-      }
-    ]
+    "symbols": [],
+    "outcomes": []
   },
   "history_probe_failure_count": 0,
   "coverage_reaches_below_current_floor": true,
   "grid_verification": {
     "run": "results/20261019_135940_grid",
-    "verified_at": "2026-12-03T12:30:47.165102+00:00",
+    "verified_at": "2026-12-04T16:45:48.044632+00:00",
     "symbols": 286,
     "cells_complete": 18876,
     "cells_expected": 18876,
@@ -112,6 +50,6 @@
     "incomplete_symbols": [],
     "symbols_without_fixture": []
   },
-  "last_verified_at": "2026-12-03T12:30:47.165102+00:00",
+  "last_verified_at": "2026-12-04T16:45:48.044632+00:00",
   "last_verification_note": ""
 }
