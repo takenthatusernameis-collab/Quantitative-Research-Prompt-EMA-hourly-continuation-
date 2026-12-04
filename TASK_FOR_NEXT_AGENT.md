@@ -1,10 +1,12 @@
 # Task for Next Agent — EMA hourly continuation universe-refresh gate
 
-## Current session — VERIFIED (2026-12-04T16:51:34Z)
+## Current session — VERIFIED (2026-12-04T17:00:34Z)
 
-Gate status verified offline: `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has NOT elapsed. No provider calls made. Environment confirmed importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3. Git tree clean. Wakeup scheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (id `wku_241f8399e001ad1HlGif5aLc09`).
+Gate status verified offline: `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has NOT elapsed. No provider calls made. Environment confirmed importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3. Git tree clean.
 
-This session re-verified at 2026-12-04T16:55:28Z: `scripts/refresh_gate.py:gate_status` returned `eligible=false` (bound `2026-12-05T16:45:18.137016+00:00` not elapsed), cross-checked against `date -u`. Offline artifacts verified: `universe/mcap_rank.json` n_symbols=286; grid `results/20261019_135940_grid/progress.json` `completed_cells=18876`, `n_symbols=286` (18876==286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`; `data/fixtures` 288 CSV incl. `SUKU_USDT.csv`+`ESE_USDT.csv`; `results/FINAL_DECISION.md` preserved; git tree clean. Full test suite: **263 passed**. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders.
+This session verified at 2026-12-04T17:00:12Z: `scripts/refresh_gate.py:gate_status` returned `eligible=false` (bound `2026-12-05T16:45:18.137016+00:00` not elapsed), cross-checked against `date -u` (2026-12-04T17:00:05Z). Offline artifacts verified: `universe/mcap_rank.json` n_symbols=286; grid `results/20261019_135940_grid/progress.json` `completed_cells=18876`, `n_symbols=286` (18876==286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`; `data/fixtures` 288 CSV incl. `SUKU_USDT.csv`+`ESE_USDT.csv`; `results/FINAL_DECISION.md` preserved; git tree clean. Full test suite: **263 passed**. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders.
+
+Wakeup scheduled for gate-open time `2026-12-05T16:45:18.137016+00:00`.
 
 ## Prior task — COMPLETE (2026-12-04T16:45:48Z)
 
@@ -47,7 +49,7 @@ This session re-verified at 2026-12-04T16:55:28Z: `scripts/refresh_gate.py:gate_
 - **Now (UTC):** ~2026-12-05T16:45:18Z (verify with `date -u`)
 - **Gate opens at:** 2026-12-05T16:45:18.137016+00:00
 - **Gate should now be OPEN** — the 24 h bound has elapsed.
-- **This handoff recorded offline check at:** 2026-12-04T16:45:48Z (gate CLOSED, ~24h remaining)
+- **This handoff recorded offline check at:** 2026-12-04T17:00:12Z (gate CLOSED, ~23h45m remaining)
 
 ### Action required
 **Run a full universe refresh cycle now that the gate is open.**
