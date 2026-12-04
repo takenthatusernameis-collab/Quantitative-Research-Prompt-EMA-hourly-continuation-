@@ -4,6 +4,8 @@
 
 Gate status verified offline: `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has NOT elapsed. No provider calls made. Environment confirmed importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3. Git tree clean. Wakeup scheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (id `wku_241f8399e001ad1HlGif5aLc09`).
 
+This session re-verified at 2026-12-04T16:55:28Z: `scripts/refresh_gate.py:gate_status` returned `eligible=false` (bound `2026-12-05T16:45:18.137016+00:00` not elapsed), cross-checked against `date -u`. Offline artifacts verified: `universe/mcap_rank.json` n_symbols=286; grid `results/20261019_135940_grid/progress.json` `completed_cells=18876`, `n_symbols=286` (18876==286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`; `data/fixtures` 288 CSV incl. `SUKU_USDT.csv`+`ESE_USDT.csv`; `results/FINAL_DECISION.md` preserved; git tree clean. Full test suite: **263 passed**. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders.
+
 ## Prior task — COMPLETE (2026-12-04T16:45:48Z)
 
 **Handoff received:** 2026-12-04T16:18:58Z. State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261203_122144` (20/20 pages, 2000 entries, lowest rank 2000 / $2,303,872), floor `ESE/USDT` $2,329,117, `eligible_unseen_below_floor_count=0`, universe 286. Env: python 3.12.3 + requests 2.31.0 only — pandas/numpy/pytest NOT importable; apply cycle requires pandas. Git tree clean.
