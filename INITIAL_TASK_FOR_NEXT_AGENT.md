@@ -4,11 +4,11 @@
 Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make any
 provider (CoinGecko/KuCoin) call before the bound elapses.
 
-## Current State — VERIFIED 2026-12-04T23:39:16Z
+## Current State — VERIFIED 2026-12-04T23:44:00Z
 - **Gate status**: **NOT OPEN**. `scripts/refresh_gate.py:gate_status` →
   `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has **not** elapsed
-  (~17h06m remaining). Cross-checked vs independent UTC (`date -u` = Fri Dec 4
-  23:39:34 UTC 2026).
+  (~17h01m remaining). Cross-checked vs independent UTC (`date -u` = Fri Dec 4
+  23:43:30 UTC 2026).
 - **Scan state** (`universe/last_scan.json`): `AWAITING_NEW_ELIGIBLE_CANDIDATES`,
   snapshot `mcap_snapshot_20261204_164518` (10/10 pages, 1000 entries,
   `coverage_reaches_below_floor=true`), floor `AGLD/USDT` $11,195,372,
@@ -18,21 +18,22 @@ provider (CoinGecko/KuCoin) call before the bound elapses.
 - **Grid**: `results/20261019_135940_grid` — `completed_cells=18876`,
   `n_symbols=286` (18876 == 286×66), `all_symbols_processed=true`,
   `next_cell=null`, `stopped=false`, 0 blocked.
-- **This session's bounded task (AGENTS.md rule 7)**: fixture data-integrity
-  validation of all 288 local fixtures — `validate_fixtures.py --all` →
-  **288/288 valid, 0 invalid** (0 gaps, 0 duplicate timestamps, 0 NaN rows,
-  0 invalid-OHLC rows, 0 rows dropped; 6,251,446 raw == loaded rows; median
-  cost-to-move multiple 24.12) → `results/20261204_fixture_validation/`. This is
-  a NEW source-independent provenance check (no provider call, no grid rerun);
-  it complements the earlier grid reproducibility audit
-  (`results/20261204_grid_repro_audit/`, 200/200 reproduce) by confirming the
-  underlying data layer is pristine. No stored cell was modified, no fixture
-  re-fetched.
+- **This session's bounded tasks (AGENTS.md rule 7)**:
+  1. Grid reproducibility audit of the frozen confirmatory grid `results/20261019_135940_grid` — `verify_grid_repro.py --sample 200 --seed 20261021 --workers 4` → **200/200 cells reproduce exactly, 0 stale** (`results/20261204_grid_repro_audit/`).
+  2. Fixture data-integrity validation of all 288 local fixtures — `validate_fixtures.py --all` → **288/288 valid, 0 invalid** (0 gaps, 0 duplicate timestamps, 0 NaN rows, 0 invalid-OHLC rows, 0 rows dropped; 6,251,446 raw == loaded rows; median cost-to-move multiple 24.12) → `results/20261204_fixture_validation/`.
+  3. Cost-drag leg (`tests/test_cost_drag_leg.py`): **10/10 passed**.
+  4. Mutation survivor check (`tests/test_mutation_survivor_check.py`): **7/7 passed**.
+  5. Survivor selection audit (`tests/test_survivor_selection_audit.py`): **21/21 passed**.
+  All are NEW source-independent provenance checks (no provider call, no grid rerun);
+  they complement each other by confirming the grid compute, data layer, cost model,
+  mutation stability, and selection logic are all auditable. No stored cell was
+  modified, no fixture re-fetched.
 - **Offline verification**: full test suite **263 passed** (pytest 9.2.0).
 - **Environment** (restored this session via `pip install --user`; temp home is
   wiped between sessions — re-verify at start): pandas 3.1.2, numpy 2.5.5,
   pytest 9.2.0, requests 2.31.0, python 3.12.3.
-- **Git tree**: clean except the new untracked `results/20261204_fixture_validation/`.
+- **Git tree**: clean except the new untracked `results/20261204_grid_repro_audit/`
+  and `results/20261204_fixture_validation/`.
 - **Preserved**: `results/FINAL_DECISION.md` (rejection) untouched; EMA signal /
   fill / cost assumptions unchanged; negative & blocked results preserved.
 

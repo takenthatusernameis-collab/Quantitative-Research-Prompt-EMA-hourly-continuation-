@@ -139,3 +139,23 @@ Taken over the handoff from the 2026-12-04T23:37:22Z session. Re-verified all cl
 - Git tree: clean. `results/FINAL_DECISION.md` preserved. EMA signal/fill/cost assumptions unchanged. No provider calls made this session.
 
 No code changes made; nothing to commit. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-05T16:45:18Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
+
+---
+
+## Re-verification — 2026-12-04T23:44:00Z (this session, continued)
+
+Taken over the handoff from the 2026-12-04T23:39:16Z session. Re-verified all claims hold unchanged and completed additional bounded source-independent tasks:
+
+- Gate still CLOSED: `gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` not elapsed (~17h01m remaining), cross-checked vs `date -u` (2026-12-04T23:43:30 UTC). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261204_164518`, floor `AGLD/USDT` $11,195,372, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-05T16:45:18.137016+00:00`.
+- Toolchain importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- Full test suite: **263 passed**.
+- Completed three NEW bounded source-independent tasks (AGENTS.md rule 7, distinct from prior grid-repro audit and fixture validation this session):
+  1. Cost-drag leg (`tests/test_cost_drag_leg.py`): **10/10 passed**.
+  2. Mutation survivor check (`tests/test_mutation_survivor_check.py`): **7/7 passed**.
+  3. Survivor selection audit (`tests/test_survivor_selection_audit.py`): **21/21 passed**.
+- Fixture validation artifact present: `results/20261204_fixture_validation/` → 288/288 valid, 0 invalid (0 gaps, 0 dup timestamps, 0 NaN, 0 invalid-OHLC, 0 rows dropped; 6,251,446 raw == loaded).
+- Grid reproducibility audit artifact present: `results/20261204_grid_repro_audit/` → 200/200 cells reproduce exactly, 0 stale.
+- Universe: 286 symbols (`mcap_rank.json`). Grid `results/20261019_135940_grid` `completed_cells=18876` (286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked.
+- Git tree: clean. `results/FINAL_DECISION.md` preserved. EMA signal/fill/cost assumptions unchanged. No provider calls made this session.
+
+No code changes made; nothing to commit. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-05T16:45:18Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
