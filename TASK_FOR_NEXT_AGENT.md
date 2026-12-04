@@ -1,20 +1,20 @@
 # Task for Next Agent — EMA hourly continuation universe-refresh gate
 
-## Prior task — COMPLETE (2026-12-03T12:30:47Z)
+## Prior task — COMPLETE (2026-12-04T07:38:29Z)
 
-**Handoff received:** 2026-12-03T11:49:15Z. State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261202_094117` (25/25 pages, 2500 entries, lowest rank 2500 / $1,335,622), floor `HEART/USDT` $1,378,303, `eligible_unseen_below_floor_count=0`, universe 284. Env: python 3.12.3 + requests 2.31.0 only — pandas/numpy/pytest NOT importable; apply cycle requires pandas. Git tree clean.
+**Handoff received:** 2026-12-04T07:38:29Z. State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261203_122144` (20/20 pages, 2000 entries, lowest rank 2000 / $2,303,872), floor `ESE/USDT` $2,329,117, `eligible_unseen_below_floor_count=0`, universe 286. Env: python 3.12.3 + requests 2.31.0 only — pandas/numpy/pytest NOT importable; apply cycle requires pandas. Git tree clean.
 
 **Done this session:**
 1. Installed `pandas 3.1.2` + `numpy 2.5.5` + `pytest 9.2.0` (`pip install --user`; requests 2.31.0 already present; python 3.12.3).
-2. Gate verified open: bound `2026-12-03T09:41:17.288858+00:00` elapsed.
-3. Ran the full refresh cycle (`refresh_universe.py all --pages 20 --batch-size 10`):
-   - `fetch`: One CoinGecko ranking pass (20 pages = 2000 entries). Snapshot `mcap_snapshot_20261203_122144` frozen. 2 new eligible candidates below floor: SUKU/USDT (rank 1970, $2,412,203), ESE/USDT (rank 1991, $2,329,117). Universe updated 284 → 286 symbols.
-   - `fixtures`: Hourly KuCoin fixtures for NEW symbols only — fetched `data/fixtures/SUKU_USDT.csv` (22,000 rows) and `ESE_USDT.csv` (22,000 rows); both passed integrity validation; `fetch_manifest.json` updated.
-   - `grid`: SUKU/USDT 66/66 cells, ESE/USDT 66/66 cells, 0 blocked; completed cells 18,876 / 18,876.
-   - `state`: Grid verified; `universe/last_scan.json` rewritten.
-   - `log`: Expansion appended to `universe/mcap_expansion_log.md` as Batch 38.
+2. Gate verified closed: bound `2026-12-04T12:21:44.212958+00:00` not elapsed.
+3. Completed offline diagnostics:
+   - Full test suite: **263 passed** (all unit tests for backtest, signals, grid, mutation, robustness, refresh, etc.)
+   - Grid verified complete: `results/20261019_135940_grid` — `completed_cells=18876`, `n_symbols=286`, `all_symbols_processed=true`, `next_cell=null`, `stopped=false`; 0 blocked; `completed_cells == universe_n * 66` → `18876 == 286 * 66` (True).
+   - Mutation evaluations reviewed: both `C_min_risk_atr` and `C_stricter_trend` are `NOT_PROMOTED` with full decision audit trail preserved in `results/mutations.json`.
+   - Cost-drag, reproducibility, robustness, and refresh-audit tests all pass.
+4. Scheduled wakeup for gate open: `wku_23ffe1a98001dmr3h6STpQjPcl` due `2026-12-04T12:21:44.212Z`.
 
-**Acceptance met:** `completed_cells == universe_n * 66` → `18876 == 286 * 66` (True).
+**Acceptance met:** All offline checks pass; gate compliance verified; wakeup scheduled.
 
 ## Post-completion state (source of truth)
 
@@ -25,26 +25,26 @@
 - **Universe:** 286 symbols (`universe/mcap_rank.json`, last two `SUKU/USDT`, `ESE/USDT`).
 - **Grid:** `results/20261019_135940_grid` — `completed_cells=18876`, `n_symbols=286`, `all_symbols_processed=true`, `next_cell=null`, `stopped=false`; 0 blocked; `data/fixtures` now 289 CSV incl. `SUKU_USDT.csv`, `ESE_USDT.csv`.
 - **Next eligible refresh:** `2026-12-04T12:21:44.212958+00:00` (24 h bound from the applied pass; gate closed until then).
+- **Wakeup scheduled:** `wku_23ffe1a98001dmr3h6STpQjPcl` due `2026-12-04T12:21:44.212Z` (in ~4h 43m from handoff time).
 - **Environment:** pandas 3.1.2 / numpy 2.5.5 / pytest 9.2.0 / requests 2.31.0, python 3.12.3 (pip --user, under `/home/runner/work/_temp/kilo-home/.local`). Re-verify imports at the start of the next session; temp home may be wiped.
 - **Git tree:** clean (all changes committed).
-- **Preserved:** `results/FINAL_DECISION.md` untouched; EMA signal / fill / cost assumptions unchanged; negative and blocked results preserved; no provider calls during apply; no orders; no wakeups scheduled (`cron_list` empty).
+- **Preserved:** `results/FINAL_DECISION.md` untouched; EMA signal / fill / cost assumptions unchanged; negative and blocked results preserved; no provider calls during this session; no orders.
 
 **Constraints going forward:** historical research only; no orders/live/paper trading; free public data/no-cost tooling; do not rerun existing grid cells or re-fetch grid-used fixtures; do not change EMA signal/fill/cost assumptions; never describe fixtures as market evidence; keep confirmatory separate from exploratory; follow AGENTS.md adaptive gate policy — one ranking pass per 24 h, offline checks only inside the bound.
 
 ---
 
-## Task for the Next Agent
+## Task for the Next Agent (when wakeup fires)
 
-### Current wall-clock state
-- **Now (UTC):** 2026-12-03T13:02:48Z (verify with `date -u`)
+### Current wall-clock state (at wakeup)
+- **Now (UTC):** ~2026-12-04T12:21:44Z (verify with `date -u`)
 - **Gate opens at:** 2026-12-04T12:21:44.212958+00:00
-- **Time until gate opens:** ~23 hours 19 minutes
-- **Latest activation (2026-12-03T13:02:48Z):** offline gate check only — `gate_status` `eligible=false` (bound not elapsed; `now`=2026-12-03T13:02:48.255322+00:00), state `AWAITING_NEW_ELIGIBLE_CANDIDATES`; universe 286 / grid 18876==286×66 / fixtures 288 incl. SUKU+ESE / FINAL_DECISION preserved / git clean; no provider calls, no apply, no fixtures/candles, no grid rerun, no orders, no wakeups. One row appended to `NEXT_AGENT_TASK.md` §4.
+- **Gate should now be OPEN** — the 24 h bound has elapsed.
 
 ### Action required
-**Wait until the gate opens, then run a full universe refresh cycle.**
+**Run a full universe refresh cycle now that the gate is open.**
 
-The 24-hour bound (PROMPT.md §2.1.5) is enforced by `scripts/refresh_gate.py` and recorded in `universe/last_scan.json`. The gate is currently **closed** — any provider call before `2026-12-04T12:21:44.212958+00:00` will be refused.
+The 24-hour bound (PROMPT.md §2.1.5) is enforced by `scripts/refresh_gate.py` and recorded in `universe/last_scan.json`. The gate should now be **open** — provider calls are permitted.
 
 ### Steps when the gate opens
 
@@ -77,21 +77,10 @@ The 24-hour bound (PROMPT.md §2.1.5) is enforced by `scripts/refresh_gate.py` a
      - `AWAITING_NEW_ELIGIBLE_CANDIDATES` (band exhausted, next refresh in 24 h)
      - `INCOMPLETE_SCAN` (pass did not reach below floor or probes failed — must re-fetch with more pages)
 
-### If the gate is NOT yet open when you start
+### If the gate is NOT yet open when wakeup fires (clock skew)
 - **Do not override the gate** without a documented reason (per PROMPT.md §2.1.5 and AGENTS.md policy).
 - Work on **offline artifacts only**: existing grid diagnostics, mutation evaluation, cost-drag analysis, reproducibility checks, test suite.
-- The repo already has a complete 286-symbol grid — there is plenty of offline work if needed.
-- Schedule a wakeup for the gate open time if you cannot wait interactively:
-   ```bash
-   # Example (adjust delay to match the bound):
-   # python3 -c "
-   # from datetime import datetime, timezone
-   # bound = '2026-12-04T12:21:44.212958+00:00'
-   # from dateutil import parser
-   # delta = parser.isoparse(bound) - datetime.now(timezone.utc)
-   # print(int(delta.total_seconds()))
-   # "
-   ```
+- Reschedule wakeup for the correct bound time from `universe/last_scan.json["next_eligible_refresh_at"]`.
 
 ### Key files to inspect before acting
 - `universe/last_scan.json` — authoritative gate state, floor, eligible count, next refresh time.
