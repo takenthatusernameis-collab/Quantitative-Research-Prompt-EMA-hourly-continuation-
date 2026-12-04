@@ -1,12 +1,12 @@
 # Task for Next Agent — EMA hourly continuation universe-refresh gate
 
-## Current session — VERIFIED (2026-12-04T17:05:04Z)
+## Current session — VERIFIED (2026-12-04T17:09:43Z)
 
-Gate status verified offline: `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has NOT elapsed. No provider calls made. Environment confirmed importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3. Git tree clean.
+Gate status verified offline: `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has NOT elapsed. No provider calls made. Environment confirmed importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3. Git tree clean. Full test suite: **263 passed**.
 
-This session verified at 2026-12-04T17:05:04Z: `scripts/refresh_gate.py:gate_status` returned `eligible=false` (bound `2026-12-05T16:45:18.137016+00:00` not elapsed), cross-checked against `date -u` (2026-12-04T17:04:52Z). Offline artifacts verified: `universe/mcap_rank.json` n_symbols=286; grid `results/20261019_135940_grid/progress.json` `completed_cells=18876`, `n_symbols=286` (18876==286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`; `data/fixtures` 288 CSV incl. `SUKU_USDT.csv`+`ESE_USDT.csv`; `results/FINAL_DECISION.md` preserved; git tree clean. Full test suite: **263 passed**. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders.
+This session verified at 2026-12-04T17:09:47Z: `scripts/refresh_gate.py:gate_status` returned `eligible=false` (bound `2026-12-05T16:45:18.137016+00:00` not elapsed), cross-checked against `date -u` (2026-12-04T17:09:43Z). Offline artifacts verified: `universe/mcap_rank.json` n_symbols=286; grid `results/20261019_135940_grid/progress.json` `completed_cells=18876`, `n_symbols=286` (18876==286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`; `data/fixtures` 288 CSV incl. `SUKU_USDT.csv`+`ESE_USDT.csv`; `results/FINAL_DECISION.md` preserved; git tree clean.
 
-Wakeup scheduled for gate-open time `2026-12-05T16:45:18.137016+00:00`.
+Wakeup scheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (wakeup `wku_2420a3814001sALEePx2bpjZTY`).
 
 ## Prior task — COMPLETE (2026-12-04T16:45:48Z)
 
@@ -49,7 +49,7 @@ Wakeup scheduled for gate-open time `2026-12-05T16:45:18.137016+00:00`.
 - **Now (UTC):** ~2026-12-05T16:45:18Z (verify with `date -u`)
 - **Gate opens at:** 2026-12-05T16:45:18.137016+00:00
 - **Gate should now be OPEN** — the 24 h bound has elapsed.
-- **This handoff recorded offline check at:** 2026-12-04T17:00:12Z (gate CLOSED, ~23h45m remaining)
+- **This handoff recorded offline check at:** 2026-12-04T17:09:47Z (gate CLOSED, ~23h35m remaining)
 
 ### Action required
 **Run a full universe refresh cycle now that the gate is open.**
