@@ -4,11 +4,11 @@
 Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make any
 provider (CoinGecko/KuCoin) call before the bound elapses.
 
-## Current State — VERIFIED 2026-12-04T23:37:22Z
+## Current State — VERIFIED 2026-12-04T23:39:16Z
 - **Gate status**: **NOT OPEN**. `scripts/refresh_gate.py:gate_status` →
   `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has **not** elapsed
-  (~17h08m remaining). Cross-checked vs independent UTC (`date -u` = Fri Dec 4
-  23:37:22 UTC 2026).
+  (~17h06m remaining). Cross-checked vs independent UTC (`date -u` = Fri Dec 4
+  23:39:34 UTC 2026).
 - **Scan state** (`universe/last_scan.json`): `AWAITING_NEW_ELIGIBLE_CANDIDATES`,
   snapshot `mcap_snapshot_20261204_164518` (10/10 pages, 1000 entries,
   `coverage_reaches_below_floor=true`), floor `AGLD/USDT` $11,195,372,
