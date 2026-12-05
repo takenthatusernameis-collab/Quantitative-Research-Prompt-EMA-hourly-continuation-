@@ -1,0 +1,28 @@
+{
+  "symbols_audited": 12,
+  "symbols": [
+    "BTC/USDT",
+    "ETH/USDT",
+    "SOL/USDT",
+    "BNB/USDT",
+    "XRP/USDT",
+    "TRX/USDT",
+    "ZEC/USDT",
+    "DOGE/USDT",
+    "XMR/USDT",
+    "LINK/USDT",
+    "ADA/USDT",
+    "NEAR/USDT"
+  ],
+  "cells_audited": 792,
+  "cells_passed": 792,
+  "cells_failed": 0,
+  "total_failures": 0,
+  "all_passed": true,
+  "end_of_data_closes": 259,
+  "taker_fee_bps": 10.0,
+  "slippage_bps": 2.0,
+  "rr": 1.0,
+  "fill": "signal-bar close",
+  "sl_tp": "1:1 to EMA_slow"
+}

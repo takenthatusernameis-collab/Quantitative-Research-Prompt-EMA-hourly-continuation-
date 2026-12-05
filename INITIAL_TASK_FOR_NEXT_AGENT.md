@@ -12,9 +12,9 @@ The gate opened at 2026-12-05T16:45:18.137016Z (bound elapsed). The prior agent 
 - Full test suite: **273 passed**
 - New bound `2026-12-06T22:03:10.910314+00:00` (24 h from the pass)
 
-## Current State — VERIFIED 2026-12-05T22:25:00Z
+## Current State — VERIFIED 2026-12-05T22:40:00Z
 
-- **Gate status**: **NOT OPEN** (the refresh cycle just completed). `scripts/refresh_gate.py:gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` has **not** elapsed (~23h38m remaining). Cross-checked vs independent UTC (`date -u` = Sat Dec 5 22:24:44 UTC 2026).
+- **Gate status**: **NOT OPEN** (the refresh cycle just completed). `scripts/refresh_gate.py:gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` has **not** elapsed (~23h23m remaining). Cross-checked vs independent UTC (`date -u` = Sat Dec 5 22:40:32 UTC 2026).
 - **Scan state** (`universe/last_scan.json`): `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310` (5/5 pages, 500 entries, `coverage_reaches_below_floor=true`), floor `ENJ/USDT` $29,875,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`, `next_eligible_refresh_at=2026-12-06T22:03:10.910314+00:00`.
 - **Universe**: 286 symbols (`universe/mcap_rank.json`, descending mcap, all unique).
 - **Grid**: `results/20261019_135940_grid` — `completed_cells=18876`, `n_symbols=286` (18876 == 286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked.
@@ -25,11 +25,12 @@ The gate opened at 2026-12-05T16:45:18.137016Z (bound elapsed). The prior agent 
   - Signal equivalence `results/20261205_signal_equivalence/` → vectorized vs reference identical on 288 fixtures / 1,460 cells / 299,124 signals, 0 mismatches.
   - Baseline integrity & grid-completeness audit `results/20261205_baseline_integrity_audit/` → all 6 checks PASS.
   - Cost-stress test `results/20261205_221612_cost_stress/` → 10 symbols, base net PF 0.3997 → stress net PF 0.1922 at 2x cost (10 bps taker + 2 bps slippage → 20 bps + 4 bps); net win rate 0.4324 → 0.3510; trade count unchanged 6501; max drawdown 0.9493 → 0.9942.
-  - **NEW** OOS Grid Scan audit (`tests/test_oos_grid_scan.py` → **11/11 passed**). Verifies the grid-wide out-of-sample screen and exact re-verification logic.
+  - OOS Grid Scan audit (`tests/test_oos_grid_scan.py` → **11/11 passed**).
+  - **NEW** Stored-trade integrity & cost-application audit (`scripts/stored_trade_integrity_audit.py --symbols 12` → `results/20261205_stored_trade_integrity_audit/`) → **792/792 cells pass, 0 failures**. Verifies fill at signal-bar close, no intra-bar lookahead, SL/TP 1:1 to EMA_slow (risk=|entry-EMA_slow|), per-side costs (10 bps taker + 2 bps slippage), pnl_net = pnl - entry_cost - exit_cost, and aggregate net/gross PF & win rates recomputed from blotter match summary.json. 259 end-of-data forced liquidations (exit_reason='end') documented as an acceptable boundary case, not lookahead. Source-independent: reads local grid results only; no provider calls, no fixture re-fetch, no grid re-run, no stored cell modified.
 - **Environment** (restored this session via `pip install --user`; temp home may be wiped between sessions — re-verify at start): pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
-- **Git tree**: clean except untracked audit/result artifacts (fixture validation, grid-repro, signal equivalence, baseline integrity, cost-stress). Nothing committed.
+- **Git tree**: clean except untracked audit/result artifacts (fixture validation, grid-repro, signal equivalence, baseline integrity, cost-stress, stored-trade integrity) plus new script `scripts/stored_trade_integrity_audit.py`. Nothing committed.
 - **Preserved**: `results/FINAL_DECISION.md` untouched; EMA signal / fill / cost assumptions unchanged; negative & blocked results preserved.
-- **Wakeup scheduled**: `wku_248570b66001vDqDkwPExkukyZ` for `2026-12-06T22:03:10.910314+00:00`.
+- **Wakeup scheduled**: `wku_248628750001NBm16CUI6i6bQk` for `2026-12-06T22:03:10.910314+00:00`.
 
 ## Required Actions (when the gate opens / wakeup fires)
 

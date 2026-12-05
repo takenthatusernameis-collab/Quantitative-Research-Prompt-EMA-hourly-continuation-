@@ -357,3 +357,13 @@ No code changes; nothing to commit. The next agent's task: run the full universe
 ## Gate check — 2026-12-05T22:38Z (this session)
 
 Gate CLOSED: `gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~23h25m remaining), cross-checked vs `date -u` (Sat Dec 5 22:37:54 UTC 2026). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-06T22:03:10.910314+00:00`. No provider calls made. Prior agent task (refresh cycle at 2026-12-05T22:03:10Z) complete. No code changes; nothing to commit. Next agent: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
+
+---
+
+## Gate check — 2026-12-05T22:40Z (this session)
+
+Gate CLOSED: `gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~23h23m remaining), cross-checked vs `date -u` (Sat Dec 5 22:40:32 UTC 2026). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-06T22:03:10.910314+00:00`. No provider calls made. Prior agent task (refresh cycle at 2026-12-05T22:03:10Z) complete. No orders.
+
+Bounded source-independent task (AGENTS.md rule 7, distinct from all prior audits — fixture validation, grid-repro, signal equivalence, cost-drag, mutation, survivor, selection granularity, baseline integrity, cost-stress, OOS grid scan): **stored-trade integrity & cost-application audit** (`scripts/stored_trade_integrity_audit.py --symbols 12`) → `results/20261205_stored_trade_integrity_audit/`: **792/792 cells pass, 0 failures**; verifies fill at signal-bar close, no intra-bar lookahead, SL/TP 1:1 to EMA_slow (risk=|entry-EMA_slow|), per-side costs (10 bps taker + 2 bps slippage), pnl_net = pnl - entry_cost - exit_cost, and aggregate net/gross PF & win rates recomputed from blotter match summary.json. 259 end-of-data forced liquidations (exit_reason='end') documented as an acceptable boundary case, not lookahead. Source-independent: reads local grid results only; no provider calls, no fixture re-fetch, no grid re-run, no stored cell modified. Full test suite: **273 passed**. Toolchain importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3. Git tree clean except untracked `scripts/stored_trade_integrity_audit.py` and `results/20261205_stored_trade_integrity_audit/`.
+
+Wakeup rescheduled for gate-open time `2026-12-06T22:03:10.910314+00:00`.
