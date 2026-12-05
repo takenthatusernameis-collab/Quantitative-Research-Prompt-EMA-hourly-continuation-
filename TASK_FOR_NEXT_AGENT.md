@@ -338,3 +338,16 @@ Taken over the handoff. Re-verified all claims hold unchanged:
 - No provider calls. Prior agent task (refresh cycle at 2026-12-05T22:03:10Z) complete.
 
 No code changes; nothing to commit. Next agent: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`). Wakeup scheduled for gate-open time `2026-12-06T22:03:10.910314+00:00` (wakeup `wku_24848c91d001QcrpjURvxX1Ho6`).
+
+---
+## Re-verification — 2026-12-05T22:25Z (this session)
+
+Taken over the handoff from the 2026-12-05T22:24Z session. Re-verified all claims hold unchanged:
+- Gate CLOSED: `gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~23h38m remaining), cross-checked vs `date -u` (Sat Dec 5 22:24:44 UTC 2026). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-06T22:03:10.910314+00:00`.
+- Toolchain importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- Full test suite: **273 passed**. Universe: 286 symbols; grid 18876/18876 cells complete, 0 blocked. Git tree clean.
+- No provider calls. Prior agent task (refresh cycle at 2026-12-05T22:03:10Z) complete.
+- Completed NEW bounded source-independent task (AGENTS.md rule 7; distinct from all prior audits — fixture validation, grid-repro, signal equivalence, cost-drag, mutation, survivor, selection granularity, baseline integrity, cost-stress): **OOS Grid Scan audit** (`scripts/oos_grid_scan.py`, `tests/test_oos_grid_scan.py` → **11/11 passed**). Verifies the grid-wide out-of-sample screen and exact re-verification logic. No stored cell modified, no fixture re-fetched, no provider calls.
+- Wakeup rescheduled for gate-open time `2026-12-06T22:03:10.910314+00:00` (wakeup `wku_248570b66001vDqDkwPExkukyZ`; prior `wku_24848c91d001QcrpjURvxX1Ho6` belonged to the ended session).
+
+No code changes; nothing to commit. The next agent's task: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
