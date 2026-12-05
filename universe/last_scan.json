@@ -1,30 +1,36 @@
 {
-  "recorded_at": "2026-12-04T16:45:18.204762+00:00",
+  "recorded_at": "2026-12-05T22:03:10.942629+00:00",
   "state": "AWAITING_NEW_ELIGIBLE_CANDIDATES",
-  "snapshot_id": "mcap_snapshot_20261204_164518",
-  "snapshot_path": "universe/mcap_snapshot_20261204_164518.json",
+  "snapshot_id": "mcap_snapshot_20261205_220310",
+  "snapshot_path": "universe/mcap_snapshot_20261205_220310.json",
   "snapshot_source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
-  "scanned_at": "2026-12-04T16:45:18.137016+00:00",
+  "scanned_at": "2026-12-05T22:03:10.910314+00:00",
   "coverage": {
-    "pages_requested": 10,
-    "pages_fetched": 10,
+    "pages_requested": 5,
+    "pages_fetched": 5,
     "all_requested_pages_returned": true,
-    "entries_count": 1000,
-    "lowest_rank_covered": 1000,
-    "lowest_market_cap_usd": 11165165
+    "entries_count": 500,
+    "lowest_rank_covered": 500,
+    "lowest_market_cap_usd": 29804946
   },
   "coverage_reaches_below_floor": true,
   "universe_n": 286,
   "expansion_floor": {
-    "symbol": "AGLD/USDT",
-    "market_cap_usd": 11195372
+    "symbol": "ENJ/USDT",
+    "market_cap_usd": 29875494
   },
   "eligible_unseen_below_floor_count": 0,
   "eligible_unseen_below_floor": [],
   "batch_selected": [],
-  "next_eligible_refresh_at": "2026-12-05T16:45:18.137016+00:00",
+  "next_eligible_refresh_at": "2026-12-06T22:03:10.910314+00:00",
+  "history_probe_failures": [],
+  "refresh_gate": {
+    "eligible": true,
+    "reason": "the 24 h refresh bound 2026-12-05T16:45:18.137016+00:00 has elapsed",
+    "override_reason": null
+  },
   "fixtures": {
-    "fetched_at": "2026-12-04T16:45:42.046221+00:00",
+    "fetched_at": "2026-12-05T22:03:48.597236+00:00",
     "target_bars": 22000,
     "results": [],
     "excluded": [],
@@ -32,7 +38,7 @@
   },
   "grid_expansion": {
     "run": "results/20261019_135940_grid",
-    "expanded_at": "2026-12-04T16:45:44.883565+00:00",
+    "expanded_at": "2026-12-05T22:03:56.142222+00:00",
     "previous_n": 286,
     "new_n": 286,
     "symbols": [],
@@ -42,7 +48,7 @@
   "coverage_reaches_below_current_floor": true,
   "grid_verification": {
     "run": "results/20261019_135940_grid",
-    "verified_at": "2026-12-04T16:45:48.044632+00:00",
+    "verified_at": "2026-12-05T22:03:59.587951+00:00",
     "symbols": 286,
     "cells_complete": 18876,
     "cells_expected": 18876,
@@ -50,6 +56,6 @@
     "incomplete_symbols": [],
     "symbols_without_fixture": []
   },
-  "last_verified_at": "2026-12-04T16:45:48.044632+00:00",
+  "last_verified_at": "2026-12-05T22:03:59.587951+00:00",
   "last_verification_note": ""
 }
