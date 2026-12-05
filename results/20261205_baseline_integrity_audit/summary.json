@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-05T13:58:18.294376+00:00",
+  "grid_run": "results/20261019_135940_grid",
+  "mcap_rank": "universe/mcap_rank.json",
+  "fixture_base": "data/fixtures",
+  "n_symbols": 286,
+  "checks": {
+    "config": {
+      "config_path": "config/default.json",
+      "config": {
+        "ema_fast": 50,
+        "ema_slow": 100,
+        "rr": 1.0,
+        "taker_fee_bps": 10.0,
+        "slippage_bps": 2.0,
+        "warmup_bars": 100,
+        "risk_pathological_threshold": 1e-10
+      },
+      "mismatches": {},
+      "engine_mismatches": {},
+      "ok": true
+    },
+    "period_set": {
+      "engine_periods": [
+        8,
+        12,
+        20,
+        21,
+        26,
+        34,
+        50,
+        55,
+        89,
+        100,
+        144,
+        200
+      ],
+      "prompt_periods": [
+        8,
+        12,
+        20,
+        21,
+        26,
+        34,
+        50,
+        55,
+        89,
+        100,
+        144,
+        200
+      ],
+      "period_set_ok": true,
+      "n_pairs": 66,
+      "expected_pairs": 66,
+      "pairs_ok": true,
+      "ok": true
+    },
+    "grid": {
+      "n_symbol_dirs": 286,
+      "n_expected_symbols": 286,
+      "missing_symbols": [],
+      "extra_symbols": [],
+      "symbols_with_missing_cells": [],
+      "symbols_with_extra_cells": [],
+      "n_cells_on_disk": 18876,
+      "expected_cells": 18876,
+      "ok": true
+    },
+    "universe": {
+      "mcap_rank_path": "universe/mcap_rank.json",
+      "n_symbols_field": 286,
+      "n_symbols_listed": 286,
+      "n_unique": 286,
+      "duplicates": [],
+      "n_symbols_used": 286,
+      "missing_fixtures": [],
+      "ok": true
+    },
+    "cost_lines": {
+      "n_cells_checked": 18876,
+      "expected_line": "**Costs:** 10.0 bps taker + 2.0 bps slippage per side",
+      "n_mismatch": 0,
+      "mismatches": [],
+      "ok": true
+    },
+    "progress": {
+      "progress_path": "results/20261019_135940_grid/progress.json",
+      "completed_cells": 18876,
+      "expected_cells": 18876,
+      "n_symbols": 286,
+      "all_symbols_processed": true,
+      "next_cell": null,
+      "stopped": false,
+      "ok": true
+    }
+  },
+  "ok": true
+}

@@ -272,3 +272,27 @@ Taken over the handoff. Re-verified all claims hold unchanged:
 - Wakeup rescheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (wakeup `wku_2467bde25001MMNYAKu0FPpyTP`; prior `wku_2467a3410001pR9vbKks36xKDf` belonged to ended session).
 
 No code changes; nothing to commit. Refresh cycle pending gate open; `INITIAL_TASK_FOR_NEXT_AGENT.md` updated with new wakeup id and timestamp.
+
+---
+
+## Re-verification — 2026-12-05T14:00:42Z (this session)
+
+Taken over the handoff from the 2026-12-05T13:53:59Z session. Re-verified all claims hold unchanged:
+
+- Gate still CLOSED: `gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00`, now `2026-12-05T13:55:22Z` (~2h50m remaining). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261204_164518`, floor `AGLD/USDT` $11,195,372, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-05T16:45:18.137016+00:00`.
+- Toolchain importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- Universe: 286 symbols (`mcap_rank.json`, all unique). Grid `results/20261019_135940_grid` `completed_cells=18876` (286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked.
+- Git tree: clean apart from this session's new untracked files (see below). `results/FINAL_DECISION.md` preserved. EMA signal/fill/cost assumptions unchanged. No provider calls made this session.
+
+Completed NEW bounded source-independent task (AGENTS.md rule 7; distinct from all prior audits — fixture validation, grid-repro audit, signal equivalence, cost-drag, mutation, survivor, selection granularity): **Baseline Integrity & Grid-Completeness Audit** (`scripts/audit_baseline_integrity.py`, tests `tests/test_audit_baseline_integrity.py` → 10/10 passed). It re-derives the frozen baseline from the sources of truth and checks the on-disk grid against it, reading local files only (no provider calls, no fixture re-fetch, no grid re-run, no stored cell modified). Artifact `results/20261205_baseline_integrity_audit/summary.json` + `summary.md` → **all 6 checks PASS**:
+  1. Config-defaults consistency — `config/default.json` == frozen baseline (EMA 50/100, RR 1.0, 10 bps taker + 2 bps slippage, warmup 100) == grid engine defaults; 0 mismatches.
+  2. Period-set & grid completeness — engine periods == PROMPT §1.1 `[8,12,20,21,26,34,50,55,89,100,144,200]` → 66 pairs; on-disk grid has exactly 286 symbol dirs × 66 pair dirs, 0 missing / 0 extra.
+  3. Universe integrity — 286/286 unique, 0 missing fixtures.
+  4. Cost-line uniformity — all 18876 `summary.md` files carry the config cost line; 0 mismatches.
+  5. Progress consistency — `completed_cells=18876` == 286×66, `all_symbols_processed=true`, `next_cell=null`, `stopped=false`.
+
+Full test suite: **273 passed** (263 prior + 10 new audit tests).
+
+Wakeup rescheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (wakeup `wku_24681ab74001A3K17wGPu5uBhJ`, due `2026-12-05T16:46:00Z`; prior `wku_2467bde25001MMNYAKu0FPpyTP` belonged to the ended session).
+
+No changes to existing files; only new files added (`scripts/audit_baseline_integrity.py`, `tests/test_audit_baseline_integrity.py`, `results/20261205_baseline_integrity_audit/`). Nothing committed. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-05T16:45:18Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
