@@ -309,3 +309,20 @@ Full test suite: **273 passed** (263 prior + 10 new audit tests).
 Wakeup rescheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (wakeup `wku_24681ab74001A3K17wGPu5uBhJ`, due `2026-12-05T16:46:00Z`; prior `wku_2467bde25001MMNYAKu0FPpyTP` belonged to the ended session).
 
 No changes to existing files; only new files added (`scripts/audit_baseline_integrity.py`, `tests/test_audit_baseline_integrity.py`, `results/20261205_baseline_integrity_audit/`). Nothing committed. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-05T16:45:18Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
+
+---
+
+## Re-verification — 2026-12-05T22:13Z (this session)
+
+Taken over the handoff from the prior session. Re-verified all claims hold unchanged:
+
+- Gate still CLOSED: `gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~23h47m remaining), cross-checked vs `date -u` (Sat Dec 5 22:13:43 UTC 2026). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-06T22:03:10.910314+00:00`.
+- Toolchain importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- Full test suite: **273 passed**.
+- Universe: 286 symbols (`mcap_rank.json`). Grid `results/20261019_135940_grid` `completed_cells=18876` (286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked.
+- Prior agent task complete: refresh cycle executed at 2026-12-05T22:03:10Z (snapshot `mcap_snapshot_20261205_220310`, 0 eligible unseen below floor, new bound 2026-12-06T22:03:10Z). No provider calls after the single ranking pass; no orders.
+- Completed NEW bounded source-independent task (AGENTS.md rule 7, distinct from all prior audits — fixture validation, grid-repro, signal equivalence, cost-drag, mutation, survivor, selection granularity, baseline integrity): **Cost-stress test** (`scripts/cost_stress.py`, --n 10, 1x vs 2x fees/slippage) → artifact `results/20261205_221612_cost_stress/`: base net PF 0.3997 → stress net PF 0.1922; net win rate 0.4324 → 0.3510; trade count unchanged 6501; max drawdown 0.9493 → 0.9942. No stored cell modified, no fixture re-fetched, no provider calls.
+- Git tree: clean except untracked `results/20261205_221612_cost_stress/` (prior audit artifacts also untracked). `results/FINAL_DECISION.md` preserved. EMA signal/fill/cost assumptions unchanged.
+- Wakeup scheduled for gate-open time `2026-12-06T22:03:10Z` (wakeup `wku_24848c91d001QcrpjURvxX1Ho6`).
+
+No code changes made; nothing to commit. The next agent's task: verify the gate is closed, make no provider calls, append one gate-check row, and stop cleanly (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).

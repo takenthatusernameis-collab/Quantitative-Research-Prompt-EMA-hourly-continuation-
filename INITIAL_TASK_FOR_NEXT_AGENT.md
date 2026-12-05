@@ -3,9 +3,18 @@
 ## Objective
 Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make any provider (CoinGecko/KuCoin) call before the bound elapses.
 
-## Current State — VERIFIED 2026-12-05T22:12:33Z
+## Prior agent task — COMPLETE (2026-12-05T22:03:10Z)
+The gate opened at 2026-12-05T16:45:18.137016Z (bound elapsed). The prior agent executed the full refresh cycle:
+- `refresh_universe.py fetch --pages 5 --batch-size 10` → snapshot `mcap_snapshot_20261205_220310` (5/5 pages, 500 entries, lowest rank 500 / $29,804,946, `coverage_reaches_below_floor=true`), floor ENJ/USDT $29,875,494
+- `eligible_unseen_below_floor_count=0`, `batch_selected=[]` → state `AWAITING_NEW_ELIGIBLE_CANDIDATES`
+- Fixtures/grid phases: 0 new symbols
+- Grid verified: 18876/18876 cells complete (286×66), 0 blocked
+- Full test suite: **273 passed**
+- New bound `2026-12-06T22:03:10.910314+00:00` (24 h from the pass)
 
-- **Gate status**: **NOT OPEN** (new cycle just completed). `scripts/refresh_gate.py:gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` has **not** elapsed (~24h remaining). Cross-checked vs independent UTC (`date -u` = Sat Dec 5 22:04:00 UTC 2026).
+## Current State — VERIFIED 2026-12-05T22:16:07Z
+
+- **Gate status**: **NOT OPEN** (the refresh cycle just completed). `scripts/refresh_gate.py:gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` has **not** elapsed (~23h47m remaining). Cross-checked vs independent UTC (`date -u` = Sat Dec 5 22:16:07 UTC 2026).
 - **Scan state** (`universe/last_scan.json`): `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310` (5/5 pages, 500 entries, `coverage_reaches_below_floor=true`), floor `ENJ/USDT` $29,875,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`, `next_eligible_refresh_at=2026-12-06T22:03:10.910314+00:00`.
 - **Universe**: 286 symbols (`universe/mcap_rank.json`, descending mcap, all unique).
 - **Grid**: `results/20261019_135940_grid` — `completed_cells=18876`, `n_symbols=286` (18876 == 286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked.
@@ -14,10 +23,11 @@ Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make a
   - Fixture validation `results/20261204_fixture_validation/` → 288/288 valid, 0 invalid.
   - Grid repro audit `results/20261204_grid_repro_audit/` → 200/200 cells reproduce exactly, 0 stale.
   - Signal equivalence `results/20261205_signal_equivalence/` → vectorized vs reference identical on 288 fixtures / 1,460 cells / 299,124 signals, 0 mismatches.
-  - **NEW** Baseline integrity & grid-completeness audit `results/20261205_baseline_integrity_audit/` → all 6 checks PASS (config-defaults, period-set/grid completeness 18876 cells 0 missing/0 extra, universe 286/286 unique 0 missing fixtures, cost-line uniformity 18876 cells 0 mismatches, progress 18876==286×66).
+  - Baseline integrity & grid-completeness audit `results/20261205_baseline_integrity_audit/` → all 6 checks PASS.
+  - **NEW** Cost-stress test `results/20261205_221612_cost_stress/` → 10 symbols, base net PF 0.3997 → stress net PF 0.1922 at 2x cost (10 bps taker + 2 bps slippage → 20 bps + 4 bps); net win rate 0.4324 → 0.3510; trade count unchanged 6501; max drawdown 0.9493 → 0.9942.
 - **Environment** (restored this session via `pip install --user`; temp home may be wiped between sessions — re-verify at start): pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
-- **Git tree**: clean except the untracked `results/20261204_grid_repro_audit/`, `results/20261204_fixture_validation/`, `results/20261205_signal_equivalence/`, `results/20261205_baseline_integrity_audit/`, `scripts/audit_baseline_integrity.py`, and `tests/test_audit_baseline_integrity.py`.
-- **Preserved**: `results/FINAL_DECISION.md` (rejection) untouched; EMA signal / fill / cost assumptions unchanged; negative & blocked results preserved.
+- **Git tree**: clean except untracked audit/result artifacts (fixture validation, grid-repro, signal equivalence, baseline integrity, cost-stress). Nothing committed.
+- **Preserved**: `results/FINAL_DECISION.md` untouched; EMA signal / fill / cost assumptions unchanged; negative & blocked results preserved.
 
 ## Required Actions (when the gate opens / wakeup fires)
 
@@ -53,8 +63,9 @@ Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make a
 ## If the Gate is NOT Yet Open (clock skew / early activation)
 
 - **Do NOT override the gate** and do **not** call any provider.
-- Work on **offline artifacts only**. Do not invent filler work or append identical gate-check rows in a loop (AGENTS.md rule 7): pick **one** bounded, source-independent task that is distinct from prior audits (fixture validation, grid-repro, signal equivalence, cost-drag, mutation, survivor, selection granularity, baseline integrity) and record its auditable output under `results/`.
-- Reschedule a wakeup for `universe/last_scan.json["next_eligible_refresh_at"]` and update both handoff files.
+- Work on **offline artifacts only**. Do not invent filler work or append identical gate-check rows in a loop (AGENTS.md rule 7): pick **one** bounded, source-independent task distinct from prior audits (fixture validation, grid-repro, signal equivalence, cost-drag, mutation, survivor, selection granularity, baseline integrity, cost-stress) and record its auditable output under `results/`.
+- Append exactly one gate-check row to `TASK_FOR_NEXT_AGENT.md`, then stop cleanly.
+- Reschedule a wakeup for `universe/last_scan.json["next_eligible_refresh_at"]` (`2026-12-06T22:03:10.910314+00:00`) and update both handoff files.
 
 ## Constraints
 
@@ -71,15 +82,12 @@ Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make a
 - `universe/last_scan.json` — authoritative gate state, floor, next refresh.
 - `scripts/refresh_universe.py` — entry point for the gated cycle.
 - `scripts/refresh_gate.py` — 24 h bound logic.
-- `scripts/verify_grid_repro.py` — reproducibility audit.
-- `scripts/validate_fixtures.py` — fixture data-integrity sweep.
-- `scripts/verify_signal_equivalence.py` — vectorized vs reference signal check.
-- `scripts/audit_baseline_integrity.py` — frozen-baseline & grid-completeness audit.
+- `scripts/refresh_audit.py`, `scripts/cost_stress.py`, `scripts/validate_fixtures.py`, `scripts/verify_grid_repro.py`, `scripts/verify_signal_equivalence.py`, `scripts/audit_baseline_integrity.py`
 - `TASK_FOR_NEXT_AGENT.md` — durable handoff / running log.
 - `PROMPT.md §2.1` — expansion / refresh policy; `AGENTS.md` — gate policy.
 
 ## Measurable Next Task for the Agent After This One
 
 - If `EXPANSION_AVAILABLE`: run fixtures → grid → state → log for the new batch.
-- If `AWAITING_NEW_ELIGIBLE_CANDIDATES`: record the empty pass, next refresh bound, and stop cleanly.
+- If `AWAITING_NEW_ELIGIBLE_CANDIDATES`: record the empty pass, next refresh bound (`2026-12-06T22:03:10.910314Z`), and stop cleanly.
 - If `INCOMPLETE_SCAN`: fetch more pages (e.g., `--pages 30`) and re-run `fetch` phase.

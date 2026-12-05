@@ -1,0 +1,43 @@
+{
+  "base_taker_fee_bps": 10.0,
+  "base_slippage_bps": 2.0,
+  "stress_taker_fee_bps": 20.0,
+  "stress_slippage_bps": 4.0,
+  "stress_multiplier": 2.0,
+  "base": {
+    "trade_count": 6501,
+    "net_profit_factor": 0.399746110190699,
+    "net_win_rate": 0.43239501615136133,
+    "sharpe_ratio": -18.621118671897136,
+    "sortino_ratio": -15.80461712702587,
+    "max_drawdown": 0.9493487115428714,
+    "cagr": -0.6939849288468598,
+    "net_avg_win": 22.517702101387858,
+    "net_avg_loss": -42.911559923887076,
+    "exposure": 0.15577272727272728,
+    "avg_hold_time_bars": 5.53361021381326
+  },
+  "stress": {
+    "trade_count": 6501,
+    "net_profit_factor": 0.19222776574600792,
+    "net_win_rate": 0.3510229195508383,
+    "sharpe_ratio": -24.175815581673,
+    "sortino_ratio": -18.440456405137905,
+    "max_drawdown": 0.9941610517476637,
+    "cagr": -0.8706514444172261,
+    "net_avg_win": 10.367655492518866,
+    "net_avg_loss": -29.172292140828635,
+    "exposure": 0.15577272727272728,
+    "avg_hold_time_bars": 5.53361021381326
+  },
+  "delta": {
+    "net_profit_factor": -0.20751834444469108,
+    "net_win_rate": -0.08137209660052303,
+    "sharpe_ratio": -5.554696909775863,
+    "sortino_ratio": -2.6358392781120354,
+    "max_drawdown": 0.0448123402047923,
+    "cagr": -0.17666651557036628,
+    "net_avg_win": -12.150046608868992,
+    "net_avg_loss": 13.739267783058441
+  }
+}
