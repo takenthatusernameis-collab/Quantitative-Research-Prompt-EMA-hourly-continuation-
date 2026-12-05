@@ -228,6 +228,19 @@ Taken over the handoff from the 2026-12-05T04:52:24Z session. Re-verified all cl
 - Universe: 286 symbols (`mcap_rank.json`). Grid `results/20261019_135940_grid` `completed_cells=18876` (286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked.
 - Git tree: clean (untracked `results/20261204_grid_repro_audit/` and `results/20261204_fixture_validation/` preserved). `results/FINAL_DECISION.md` preserved. EMA signal/fill/cost assumptions unchanged. No provider calls made this session.
 
-Wakeup already scheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (wakeup `wku_2448e1fb4001wLcCIYblD4GPwH`).
+No code changes made; nothing to commit. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-05T16:45:18Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
+
+---
+
+## Re-verification — 2026-12-05T13:43:31Z (this session)
+
+Taken over the handoff from the 2026-12-05T04:56:52Z session. Re-verified all claims hold unchanged:
+
+- Gate still CLOSED: `gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` not elapsed (~3h02m remaining), cross-checked vs `date -u` (2026-12-05T13:43:31 UTC). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261204_164518`, floor `AGLD/USDT` $11,195,372, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-05T16:45:18.137016+00:00`.
+- Toolchain restored via `pip install --user`: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- Universe: 286 symbols (`mcap_rank.json`). Grid `results/20261019_135940_grid` `completed_cells=18876` (286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked.
+- Git tree: clean (untracked `results/20261204_grid_repro_audit/` and `results/20261204_fixture_validation/` preserved). `results/FINAL_DECISION.md` preserved. EMA signal/fill/cost assumptions unchanged. No provider calls made this session.
+
+Wakeup rescheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (wakeup `wku_2467442b2001XcI2hwLYW77G6I`; prior `wku_2448e1fb4001wLcCIYblD4GPwH` belonged to an ended session).
 
 No code changes made; nothing to commit. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-05T16:45:18Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
