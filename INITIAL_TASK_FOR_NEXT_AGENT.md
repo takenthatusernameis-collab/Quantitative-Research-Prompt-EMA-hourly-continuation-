@@ -3,9 +3,9 @@
 ## Objective
 Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make any provider (CoinGecko/KuCoin) call before the bound elapses.
 
-## Current State — VERIFIED 2026-12-05T04:52:24Z
+## Current State — VERIFIED 2026-12-05T04:56:52Z
 
-- **Gate status**: **NOT OPEN**. `scripts/refresh_gate.py:gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has **not** elapsed (~11h53m remaining). Cross-checked vs independent UTC (`date -u` = Sat Dec 5 04:52:24 UTC 2026).
+- **Gate status**: **NOT OPEN**. `scripts/refresh_gate.py:gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has **not** elapsed (~11h48m remaining). Cross-checked vs independent UTC (`date -u` = Sat Dec 5 04:56:38 UTC 2026).
 - **Wakeup scheduled**: `wku_2448e1fb4001wLcCIYblD4GPwH` for gate-open time `2026-12-05T16:45:18.137016+00:00`. When it fires, the gate should be open and this task begins.
 - **Scan state** (`universe/last_scan.json`): `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261204_164518` (10/10 pages, 1000 entries, `coverage_reaches_below_floor=true`), floor `AGLD/USDT` $11,195,372, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`, `next_eligible_refresh_at=2026-12-05T16:45:18.137016+00:00`.
 - **Universe**: 286 symbols (`universe/mcap_rank.json`, descending mcap).
