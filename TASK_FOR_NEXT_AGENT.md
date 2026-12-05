@@ -267,7 +267,16 @@ Wakeup rescheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (wakeup
 No code changes made; nothing to commit. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-05T16:45:18Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
 ---
 
-## Re-verification — 2026-12-05T13:53:59Z (this session)
+## Re-verification — 2026-12-05T14:04:50Z (this session)
+
+Taken over the handoff from the 2026-12-05T14:00:42Z session. Re-verified all claims hold unchanged:
+
+- Gate still CLOSED: `gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` not elapsed (~2h40m remaining), cross-checked vs `date -u` (Sat Dec 5 14:04:50 UTC 2026). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261204_164518`, floor `AGLD/USDT` $11,195,372, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-05T16:45:18.137016+00:00`.
+- Toolchain importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- Universe: 286 symbols; grid 18876/18876 cells complete, 0 blocked. Git tree clean.
+- Wakeup rescheduled for gate-open time `2026-12-05T16:45:18.137016+00:00` (wakeup `wku_24685c68e001KOPaam393pKmOX`; prior `wku_24681ab74001A3K17wGPu5uBhJ` belonged to the ended session).
+
+No code changes; nothing to commit. Refresh cycle pending gate open; `INITIAL_TASK_FOR_NEXT_AGENT.md` updated with new wakeup id and timestamp.
 
 Taken over the handoff. Re-verified all claims hold unchanged:
 - Gate still CLOSED: `gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` not elapsed (~2h51m remaining), cross-checked vs `date -u` (Sat Dec 5 13:53:59 UTC 2026).
