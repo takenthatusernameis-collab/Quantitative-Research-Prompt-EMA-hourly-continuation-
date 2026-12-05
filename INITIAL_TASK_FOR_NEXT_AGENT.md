@@ -3,16 +3,16 @@
 ## Objective
 Run a full universe refresh cycle **once the 24-hour gate opens**. Do not make any provider (CoinGecko/KuCoin) call before the bound elapses.
 
-## Current State — VERIFIED 2026-12-05T04:56:52Z
+## Current State — VERIFIED 2026-12-05T13:46:19Z
 
-- **Gate status**: **NOT OPEN**. `scripts/refresh_gate.py:gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has **not** elapsed (~11h48m remaining). Cross-checked vs independent UTC (`date -u` = Sat Dec 5 04:56:38 UTC 2026).
-- **Wakeup scheduled**: `wku_2467442b2001XcI2hwLYW77G6I` for gate-open time `2026-12-05T16:45:18.137016+00:00`. When it fires, the gate should be open and this task begins.
+- **Gate status**: **NOT OPEN**. `scripts/refresh_gate.py:gate_status` → `eligible=false`, bound `2026-12-05T16:45:18.137016+00:00` has **not** elapsed (~2h58m remaining). Cross-checked vs independent UTC (`date -u` = Sat Dec 5 13:46:50 UTC 2026).
+- **Wakeup scheduled**: `wku_2467a3410001pR9vbKks36xKDf` for gate-open time `2026-12-05T16:45:18.137016+00:00`. When it fires, the gate should be open and this task begins.
 - **Scan state** (`universe/last_scan.json`): `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261204_164518` (10/10 pages, 1000 entries, `coverage_reaches_below_floor=true`), floor `AGLD/USDT` $11,195,372, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`, `next_eligible_refresh_at=2026-12-05T16:45:18.137016+00:00`.
 - **Universe**: 286 symbols (`universe/mcap_rank.json`, descending mcap).
 - **Grid**: `results/20261019_135940_grid` — `completed_cells=18876`, `n_symbols=286` (18876 == 286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked.
-- **Offline verification**: full test suite **263 passed** (pytest 9.2.0). Fixture validation `results/20261204_fixture_validation/` → 288/288 valid, 0 invalid. Grid repro audit `results/20261204_grid_repro_audit/` → 200/200 cells reproduce exactly, 0 stale.
+- **Offline verification**: full test suite **263 passed** (pytest 9.2.0). Fixture validation `results/20261204_fixture_validation/` → 288/288 valid, 0 invalid. Grid repro audit `results/20261204_grid_repro_audit/` → 200/200 cells reproduce exactly, 0 stale. Signal equivalence `results/20261205_signal_equivalence/` → vectorized vs reference identical on 288 fixtures / 1,460 cells / 299,124 signals, 0 mismatches.
 - **Environment** (restored this session via `pip install --user`; temp home may be wiped between sessions — re-verify at start): pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
-- **Git tree**: clean except the untracked `results/20261204_grid_repro_audit/` and `results/20261204_fixture_validation/`.
+- **Git tree**: clean except the untracked `results/20261204_grid_repro_audit/`, `results/20261204_fixture_validation/`, and `results/20261205_signal_equivalence/`.
 - **Preserved**: `results/FINAL_DECISION.md` (rejection) untouched; EMA signal / fill / cost assumptions unchanged; negative & blocked results preserved.
 
 ## Required Actions (when the gate opens / wakeup fires)
