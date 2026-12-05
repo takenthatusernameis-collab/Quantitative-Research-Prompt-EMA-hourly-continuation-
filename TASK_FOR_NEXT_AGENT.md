@@ -386,3 +386,10 @@ No code changes; nothing to commit. Next agent: run the full universe refresh cy
 - Universe: 286 symbols; grid 18876/18876 cells complete, 0 blocked.
 - Offline verification: full test suite 273 passed (pytest 9.2.0). Env present: pandas 3.1.2 / numpy 2.5.5 / pytest 9.2.0 / requests 2.31.0, python 3.12.3.
 - No apply, no fixtures, no grid rerun, no orders, no wakeups.
+
+## Gate check — 2026-12-05T22:57Z (offline only)
+- Gate: `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~23h06m remaining); no provider calls.
+- State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`.
+- Universe: 286 symbols; grid 18876/18876 cells complete, 0 blocked.
+- Offline verification: full test suite 273 passed. Env present: pandas 3.1.2 / numpy 2.5.5 / pytest 9.2.0 / requests 2.31.0, python 3.12.3.
+- No apply, no fixtures, no grid rerun, no orders, no wakeups.
