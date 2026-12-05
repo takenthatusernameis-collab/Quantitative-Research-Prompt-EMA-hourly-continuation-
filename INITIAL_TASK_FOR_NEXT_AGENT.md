@@ -103,8 +103,8 @@ The gate opened at 2026-12-05T16:45:18.137016Z (bound elapsed). The prior agent 
 - One gate-check row appended to `TASK_FOR_NEXT_AGENT.md`. State unchanged: `AWAITING_NEW_ELIGIBLE_CANDIDATES`, 286 symbols, grid 18876/18876 complete, 0 blocked.
 - Next action: wait for wakeup `wku_248628750001NBm16CUI6i6bQk` at `2026-12-06T22:03:10.910314+00:00`, then run the full refresh cycle per §3 above.
 
-## Session update — 2026-12-05T22:57Z (gate check only)
+## Session update — 2026-12-05T22:57:23Z (gate check only)
 - Gate NOT OPEN (`eligible=false`, bound `2026-12-06T22:03:10.910314+00:00`, ~23h06m remaining). No provider calls.
 - Offline verification: full test suite **273 passed**. Env present (pandas 3.1.2 / numpy 2.5.5 / pytest 9.2.0 / requests 2.31.0, python 3.12.3).
 - One gate-check row appended to `TASK_FOR_NEXT_AGENT.md`. State unchanged: `AWAITING_NEW_ELIGIBLE_CANDIDATES`, 286 symbols, grid 18876/18876 complete, 0 blocked.
-- Next action: wait for wakeup at `2026-12-06T22:03:10.910314+00:00`, then run the full refresh cycle per §3 above.
+- Next action: wait for gate-open at `2026-12-06T22:03:10.910314+00:00`, then run the full refresh cycle per §3 above.
