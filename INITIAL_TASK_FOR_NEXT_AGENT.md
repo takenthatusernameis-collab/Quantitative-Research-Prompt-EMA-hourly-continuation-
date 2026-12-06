@@ -1,9 +1,9 @@
 # Initial Task for Next Agent — EMA Hourly Continuation
 
-## Current State (2026-12-06T11:00:36Z)
+## Current State (2026-12-06T11:01:43Z)
 
 - **Gate status:** NOT ELIGIBLE (24 h refresh bound not elapsed)
-- **Next eligible refresh:** 2026-12-06T22:03:10.910314+00:00 (~11h 02m remaining as of 2026-12-06T11:00Z)
+- **Next eligible refresh:** 2026-12-06T22:03:10.910314+00:00 (~10h 01m remaining as of 2026-12-06T11:01Z)
 - **Program state:** `AWAITING_NEW_ELIGIBLE_CANDIDATES`
 - **Last snapshot:** `mcap_snapshot_20261205_220310` (5/5 pages, 500 entries, lowest rank 500 / $29,804,946)
 - **Expansion floor:** ENJ/USDT $29,875,494
