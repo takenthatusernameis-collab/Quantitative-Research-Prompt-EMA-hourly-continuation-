@@ -3,7 +3,7 @@
 ## Current State (2026-12-06T11:11:21Z)
 
 - **Gate status:** NOT ELIGIBLE (24 h refresh bound not elapsed)
-- **Next eligible refresh:** 2026-12-06T22:03:10.910314+00:00 (~10h 51m remaining as of 2026-12-06T11:11Z)
+- **Next eligible refresh:** 2026-12-06T22:03:10.910314+00:00 (~10h 48m remaining as of 2026-12-06T11:15Z)
 - **Program state:** `AWAITING_NEW_ELIGIBLE_CANDIDATES`
 - **Last snapshot:** `mcap_snapshot_20261205_220310` (5/5 pages, 500 entries, lowest rank 500 / $29,804,946)
 - **Expansion floor:** ENJ/USDT $29,875,494
@@ -14,9 +14,9 @@
 - **Environment:** requests 2.31.0, python 3.12.3 — **pandas / numpy / pytest NOT importable** (temp home wiped this session; `refresh_universe.py plan` and pytest/grid work need them reinstalled)
 - **Git:** clean (no uncommitted changes)
 
-## Prior Agent Task — COMPLETE (2026-12-06T11:11:21Z)
+## Prior Agent Task — COMPLETE (2026-12-06T11:15:15Z)
 
-Offline gate check only. Gate `eligible=false` (bound `2026-12-06T22:03:10.910314+00:00` not elapsed, ~10h51m49s remaining), state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`. Universe 286 symbols, grid 18876/18876 complete (286×66), 0 blocked, fixtures 289 files. `refresh_universe.py plan` not runnable (pandas/numpy/pytest missing; stdlib gate tooling ran OK). Appended one gate-check row to `NEXT_AGENT_TASK.md`. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders, no wakeups. Git clean; `results/FINAL_DECISION.md` preserved.
+Offline gate check only. Gate `eligible=false` (bound `2026-12-06T22:03:10.910314+00:00` not elapsed, ~10h47m56s remaining), state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`. Universe 286 symbols, grid 18876/18876 complete (286×66), 0 blocked, fixtures 289 files. `scripts/refresh_universe.py plan` not runnable (pandas/numpy/pytest missing; stdlib gate tooling ran OK via `scripts/refresh_gate.py:gate_status`). Appended exactly one gate-check row to `NEXT_AGENT_TASK.md`. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders, no wakeups scheduled. Git clean; `results/FINAL_DECISION.md` preserved.
 
 ## Your Task (One Measurable Action)
 
