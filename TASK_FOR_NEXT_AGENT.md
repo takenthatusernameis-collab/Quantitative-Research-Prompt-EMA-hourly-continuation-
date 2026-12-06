@@ -400,3 +400,13 @@ No code changes; nothing to commit. Next agent: run the full universe refresh cy
 - Universe: 286 symbols; grid 18876/18876 cells complete, 0 blocked.
 - Offline verification: full test suite 273 passed. Env present: pandas 3.1.2 / numpy 2.5.5 / pytest 9.2.0 / requests 2.31.0, python 3.12.3.
 - No apply, no fixtures, no grid rerun, no orders, no wakeups.
+
+## Gate check — 2026-12-06T02:44Z (this session, offline only)
+- Gate: `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~19h18m remaining); cross-checked vs `date -u` (Sun Dec 6 02:44:40 UTC 2026). No provider calls.
+- State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`.
+- Universe: 286 symbols; grid 18876/18876 cells complete, 0 blocked.
+- Offline verification: full test suite **273 passed** (pytest 9.2.0). Env restored via `pip install --user`: pandas 3.1.2 / numpy 2.5.5 / pytest 9.2.0 / requests 2.31.0, python 3.12.3.
+- Bounded source-independent task (AGENTS.md rule 7; distinct from all prior audits — fixture validation, grid-repro, signal equivalence, cost-drag, mutation, survivor, selection granularity, baseline integrity, cost-stress, OOS grid scan, stored-trade integrity): **Equity-curve risk-metric recomputation audit** (`scripts/equity_risk_metrics_audit.py --symbols 12`, stdlib-only) → `results/20261206_equity_risk_metrics_audit/`: **792/792 cells pass, 0 failures**. Recomputes sharpe_ratio, sortino_ratio, max_drawdown, cagr, exposure from each cell's `equity.csv.gz` (formulas mirror `metrics/metrics.py`: population std ddof=0, HOURLY_PERIODS_PER_YEAR=24*365, returns barred at non-positive equity) and matches `summary.json` exactly. Distinct from the stored-trade audit (which recomputed PF/win rate from the blotter). Source-independent: reads local grid results only; no provider calls, no fixture re-fetch, no grid re-run, no stored cell modified.
+- Git tree: clean except untracked `scripts/equity_risk_metrics_audit.py` and `results/20261206_equity_risk_metrics_audit/`. Nothing committed.
+- Wakeup rescheduled for gate-open time `2026-12-06T22:03:10.910314+00:00` (wakeup `wku_249433a06001dHWO10gjavNGyN`; prior `wku_248570b66001vDqDkwPExkukyZ` belonged to an ended session).
+- Next agent: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).

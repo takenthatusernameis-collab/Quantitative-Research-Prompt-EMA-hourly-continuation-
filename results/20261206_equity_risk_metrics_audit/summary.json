@@ -1,0 +1,31 @@
+{
+  "symbols_audited": 12,
+  "symbols": [
+    "BTC/USDT",
+    "ETH/USDT",
+    "SOL/USDT",
+    "BNB/USDT",
+    "XRP/USDT",
+    "TRX/USDT",
+    "ZEC/USDT",
+    "DOGE/USDT",
+    "XMR/USDT",
+    "LINK/USDT",
+    "ADA/USDT",
+    "NEAR/USDT"
+  ],
+  "cells_audited": 792,
+  "cells_passed": 792,
+  "cells_failed": 0,
+  "total_failures": 0,
+  "all_passed": true,
+  "metrics_recomputed": [
+    "sharpe_ratio",
+    "sortino_ratio",
+    "max_drawdown",
+    "cagr",
+    "exposure"
+  ],
+  "periods_per_year": 8760,
+  "note": "stdlib-only; mirrors metrics/metrics.py (population std, ddof=0); reads local grid results only; no provider calls, no fixture re-fetch, no grid re-run, no stored cell modified."
+}
