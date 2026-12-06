@@ -1,6 +1,6 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Current state (2026-12-06T19:10Z):** Gate **NOT ELIGIBLE** — 24 h refresh bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~2h53m remaining). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`. Universe 286 symbols, grid 18876/18876 cells (286×66) complete, 0 blocked. Env: requests 2.31.0, python 3.12.3; pandas/numpy/pytest NOT importable (temp home wiped). One gate-check row appended to `NEXT_AGENT_TASK.md` at 2026-12-06T19:10:35Z; no provider calls, no apply, no fixtures, no candles, no grid rerun, no orders, no wakeups.
+**Current state (2026-12-06T19:15Z):** Gate **NOT ELIGIBLE** — 24 h refresh bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~2h48m remaining). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`. Universe 286 symbols, grid 18876/18876 cells (286×66) complete, 0 blocked. Env: requests 2.31.0, python 3.12.3; pandas/numpy/pytest NOT importable (temp home wiped). One gate-check row appended to `NEXT_AGENT_TASK.md` at 2026-12-06T19:15:11Z; no provider calls, no apply, no fixtures, no candles, no grid rerun, no orders, no wakeups.
 
 ## Your task (one measurable task)
 
