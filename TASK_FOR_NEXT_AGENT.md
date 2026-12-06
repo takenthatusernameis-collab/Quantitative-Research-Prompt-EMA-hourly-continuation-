@@ -420,3 +420,16 @@ Taken over the handoff. Re-verified all claims hold unchanged:
 - Full test suite: **273 passed**. Universe: 286 symbols; grid 18876/18876 cells complete, 0 blocked. Git tree clean.
 - Appended exactly one gate-check row to `NEXT_AGENT_TASK.md`. No provider calls.
 - No code changes; nothing to commit. Next agent: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
+
+---
+
+## Re-verification — 2026-12-06T11:11:21Z (this session)
+
+Taken over the handoff. Re-verified all claims hold unchanged:
+- Gate CLOSED: `gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~10h51m49s / 39,109s remaining), cross-checked vs `date -u` (Sun Dec 6 11:11:21 UTC 2026) and `datetime.now(timezone.utc)` (2026-12-06T11:11:21.627087+00:00). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`, `next_eligible_refresh_at=2026-12-06T22:03:10.910314+00:00`.
+- `scripts/refresh_universe.py plan` NOT runnable this session: pandas/numpy/pytest not importable (temp home wiped). Gate tooling is stdlib-only and ran OK. Env: requests 2.31.0, python 3.12.3.
+- Universe: 286 symbols (`mcap_rank.json`, all unique). Grid `results/20261019_135940_grid` `completed_cells=18876` (286×66), `all_symbols_processed=true`, `next_cell=null`, `stopped=false`, 0 blocked. Fixtures 289 files.
+- Git tree: clean. `results/FINAL_DECISION.md` preserved. EMA signal/fill/cost assumptions unchanged. No provider calls made this session.
+- Appended exactly one gate-check row to `NEXT_AGENT_TASK.md`. No apply, no fixtures, no candles, no grid rerun, no orders, no wakeups.
+
+No code changes; nothing to commit. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
