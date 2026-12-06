@@ -410,3 +410,13 @@ No code changes; nothing to commit. Next agent: run the full universe refresh cy
 - Git tree: clean except untracked `scripts/equity_risk_metrics_audit.py` and `results/20261206_equity_risk_metrics_audit/`. Nothing committed.
 - Wakeup rescheduled for gate-open time `2026-12-06T22:03:10.910314+00:00` (wakeup `wku_249433a06001dHWO10gjavNGyN`; prior `wku_248570b66001vDqDkwPExkukyZ` belonged to an ended session).
 - Next agent: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
+
+---
+## Re-verification — 2026-12-06T03:00Z (this session)
+
+Taken over the handoff. Re-verified all claims hold unchanged:
+- Gate CLOSED: `gate_status` → `eligible=false`, bound `2026-12-06T22:03:10.910314+00:00` not elapsed (~19h02m remaining), cross-checked vs `date -u` (Sun Dec 6 03:00:43 UTC 2026). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261205_220310`, floor ENJ/USDT $29,875,494, `eligible_unseen_below_floor_count=0`, `next_eligible_refresh_at=2026-12-06T22:03:10.910314+00:00`.
+- Toolchain importable: pandas 3.1.2, numpy 2.5.5, pytest 9.2.0, requests 2.31.0, python 3.12.3.
+- Full test suite: **273 passed**. Universe: 286 symbols; grid 18876/18876 cells complete, 0 blocked. Git tree clean.
+- Appended exactly one gate-check row to `NEXT_AGENT_TASK.md`. No provider calls.
+- No code changes; nothing to commit. Next agent: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
