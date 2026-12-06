@@ -1,9 +1,9 @@
 # Initial Task for Next Agent — EMA Hourly Continuation
 
-## Current State (2026-12-06T03:05:03Z)
+## Current State (2026-12-06T11:00:36Z)
 
-- **Gate status:** NOT ELIGIBLE (24 h refresh bound has not elapsed)
-- **Next eligible refresh:** 2026-12-06T22:03:10.910314+00:00 (~18h 58m remaining)
+- **Gate status:** NOT ELIGIBLE (24 h refresh bound not elapsed)
+- **Next eligible refresh:** 2026-12-06T22:03:10.910314+00:00 (~11h 02m remaining as of 2026-12-06T11:00Z)
 - **Program state:** `AWAITING_NEW_ELIGIBLE_CANDIDATES`
 - **Last snapshot:** `mcap_snapshot_20261205_220310` (5/5 pages, 500 entries, lowest rank 500 / $29,804,946)
 - **Expansion floor:** ENJ/USDT $29,875,494
@@ -11,17 +11,18 @@
 - **Universe:** 286 symbols (strictly descending market cap)
 - **Grid:** 18,876 / 18,876 cells complete (286 × 66 EMA pairs), 0 blocked
 - **Fixtures:** 289 CSV files in `data/fixtures/` (all symbols covered)
-- **Environment:** pandas 3.1.2 / numpy 2.5.5 / pytest 9.2.0 / requests 2.31.0, python 3.12.3
+- **Environment:** requests 2.31.0, python 3.12.3 — **pandas / numpy / pytest NOT importable** (temp home wiped this session; `refresh_universe.py plan` and pytest/grid work need them reinstalled)
 - **Git:** clean (no uncommitted changes)
 
 ## Your Task (One Measurable Action)
 
-1. **Offline first:** Read `NEXT_AGENT_TASK.md` and `universe/last_scan.json`. Recompute eligibility from `next_eligible_refresh_at` (`2026-12-06T22:03:10.910314+00:00`) using `scripts/refresh_universe.py plan` (or `scripts/refresh_gate.py`) vs independent UTC (`date -u`, `datetime.now(timezone.utc)`); never guess.
+1. **Offline first:** Read `NEXT_AGENT_TASK.md` (top summary + §3 + last log row) and `universe/last_scan.json`. Recompute eligibility from `next_eligible_refresh_at` (`2026-12-06T22:03:10.910314+00:00`) using `scripts/refresh_gate.py:gate_status` (stdlib-only) vs independent UTC (`date -u`, `datetime.now(timezone.utc)`); never guess.
 
 2. **If NOT eligible (expected until 2026-12-06T22:03:10Z):**
    - Make **no provider calls**.
-   - Append exactly one gate-check row to the log table in `NEXT_AGENT_TASK.md` (follow the existing format).
-   - Stop. Do not schedule wakeups. Repeated activations inside the same bound stay strictly offline (no provider call, no fixture/candle fetch, no grid rerun, no apply); each activation records exactly one row and nothing else.
+   - Append exactly one gate-check row to the log table in `NEXT_AGENT_TASK.md` (follow the existing `| UTC now | Bound | Remaining | Outcome |` format).
+   - Stop. Do not schedule wakeups. Repeated activations inside the same bound stay strictly offline (no provider call, no fixture/candle fetch, no grid rerun, no apply); each activation records exactly one row and nothing else. Inventing extra "work" to fill the wait is not permitted.
+   - Note: `scripts/refresh_universe.py plan` imports pandas; if pandas/numpy/pytest are missing, either reinstall from free PyPI (`pip install --user pandas numpy pytest`, no-cost) or record that the plan check was not runnable and rely on the stdlib-only gate tooling. Do not treat a missing-pandas plan check as a different gate outcome.
 
 3. **If eligible (after 2026-12-06T22:03:10Z):**
    - Run **exactly one** pass: `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`; provider calls allowed only after the bound).
@@ -47,18 +48,21 @@
 # 1. Check current time
 date -u
 
-# 2. Run offline plan check
+# 2. Offline gate check (stdlib-only; works without pandas)
+PYTHONPATH=. python3 -c "import json,scripts.refresh_gate as g; print(g.gate_status(json.load(open('universe/last_scan.json'))))"
+
+# 3. Offline plan check (needs pandas; skip/record if not importable)
 PYTHONPATH=. python3 scripts/refresh_universe.py plan
 
-# 3. Verify grid completeness
+# 4. Verify grid completeness
 cat results/20261019_135940_grid/progress.json | grep -E '(completed_cells|n_symbols|all_symbols_processed)'
 
-# 4. Check fixtures
+# 5. Check fixtures
 ls data/fixtures/ | wc -l
 
-# 5. Check environment
+# 6. Check environment
 python3 -c "import pandas; import numpy; import pytest; import requests; print(f'pandas {pandas.__version__} / numpy {numpy.__version__} / pytest {pytest.__version__} / requests {requests.__version__}')"
 
-# 6. Git status
+# 7. Git status
 git status
 ```
