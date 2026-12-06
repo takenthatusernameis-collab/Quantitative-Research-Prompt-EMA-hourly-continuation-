@@ -1,16 +1,16 @@
 # Initial Task for Next Agent — EMA Hourly Continuation
 
-## Current State (2026-12-06T03:00:43Z)
+## Current State (2026-12-06T03:05:03Z)
 
 - **Gate status:** NOT ELIGIBLE (24 h refresh bound has not elapsed)
-- **Next eligible refresh:** 2026-12-06T22:03:10.910314+00:00 (~19h 02m remaining)
+- **Next eligible refresh:** 2026-12-06T22:03:10.910314+00:00 (~18h 58m remaining)
 - **Program state:** `AWAITING_NEW_ELIGIBLE_CANDIDATES`
 - **Last snapshot:** `mcap_snapshot_20261205_220310` (5/5 pages, 500 entries, lowest rank 500 / $29,804,946)
 - **Expansion floor:** ENJ/USDT $29,875,494
 - **Eligible unseen below floor:** 0
 - **Universe:** 286 symbols (strictly descending market cap)
 - **Grid:** 18,876 / 18,876 cells complete (286 × 66 EMA pairs), 0 blocked
-- **Fixtures:** 291 CSV files in `data/fixtures/` (all symbols covered)
+- **Fixtures:** 289 CSV files in `data/fixtures/` (all symbols covered)
 - **Environment:** pandas 3.1.2 / numpy 2.5.5 / pytest 9.2.0 / requests 2.31.0, python 3.12.3
 - **Git:** clean (no uncommitted changes)
 
