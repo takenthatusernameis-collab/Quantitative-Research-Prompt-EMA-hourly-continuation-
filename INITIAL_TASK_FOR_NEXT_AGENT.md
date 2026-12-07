@@ -1,12 +1,12 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Updated:** 2026-12-07T23:45:50Z
+**Updated:** 2026-12-07T23:46:48Z
 **State:** AWAITING_NEW_ELIGIBLE_CANDIDATES
 **Snapshot:** mcap_snapshot_20261207_020228 (5 pages, 500 entries, lowest rank 500 / $30,869,768)
 **Expansion floor:** IO/USDT $31,026,751
 **Eligible unseen below floor:** 0
 **Universe:** 286 symbols, grid 18876/18876 complete (286×66), 0 blocked, 289 fixtures
-**Next eligible refresh bound:** 2026-12-08T02:02:28.986675+00:00 (~2h16m remaining at handoff)
+**Next eligible refresh bound:** 2026-12-08T02:02:28.986675+00:00 (~2h15m40s remaining at handoff)
 **Env:** requests 2.31.0 / python 3.12.3 only; pandas/numpy/pytest NOT importable (temp home wiped). Gate tooling is stdlib-only.
 
 ## Your task (one measurable task)
