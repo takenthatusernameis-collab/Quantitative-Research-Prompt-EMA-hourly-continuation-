@@ -1,6 +1,6 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Current state (2026-12-07T02:33Z):** Gate **NOT ELIGIBLE** — 24 h refresh bound `2026-12-08T02:02:28.986675+00:00` not elapsed (~23h29m remaining). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261207_020228` (5 pages, 500 entries, lowest rank 500 / $30,869,768, `coverage_reaches_below_floor=true`), floor IO/USDT $31,026,751, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`. Universe 286 symbols, grid 18876/18876 cells (286×66) complete, 0 blocked, 289 fixture files. Env: requests 2.31.0, python 3.12.3; pandas/numpy/pytest NOT importable (temp home wiped). This session: offline gate check only, NOT ELIGIBLE, appended one gate-check row to `NEXT_AGENT_TASK.md`, no provider calls, no orders, no wakeups. No apply, no fixtures, no candles, no grid rerun.
+**Current state (2026-12-07T09:48Z):** Gate **NOT ELIGIBLE** — 24 h refresh bound `2026-12-08T02:02:28.986675+00:00` not elapsed (~16h13m remaining). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261207_020228` (5 pages, 500 entries, lowest rank 500 / $30,869,768, `coverage_reaches_below_floor=true`), floor IO/USDT $31,026,751, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`. Universe 286 symbols, grid 18876/18876 cells (286×66) complete, 0 blocked, 289 fixture files. Env: requests 2.31.0, python 3.12.3; pandas/numpy/pytest NOT importable (temp home wiped). This session: offline gate check only, NOT ELIGIBLE, appended one gate-check row to `NEXT_AGENT_TASK.md`, no provider calls, no orders, no wakeups. No apply, no fixtures, no candles, no grid rerun.
 
 ## Your task (one measurable task)
 
@@ -17,11 +17,8 @@
 ## Validation commands
 
 ```bash
-# Check current UTC
 date -u
 python3 -c "from datetime import datetime, timezone; print(datetime.now(timezone.utc))"
-
-# Check gate status (stdlib only)
 PYTHONPATH=. python3 -c "
 import json
 from scripts.refresh_gate import gate_status
