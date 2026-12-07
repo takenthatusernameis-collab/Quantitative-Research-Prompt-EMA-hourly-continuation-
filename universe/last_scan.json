@@ -1,61 +1,26 @@
 {
-  "recorded_at": "2026-12-05T22:03:10.942629+00:00",
+  "recorded_at": "2026-12-07T02:02:29.020559+00:00",
   "state": "AWAITING_NEW_ELIGIBLE_CANDIDATES",
-  "snapshot_id": "mcap_snapshot_20261205_220310",
-  "snapshot_path": "universe/mcap_snapshot_20261205_220310.json",
+  "snapshot_id": "mcap_snapshot_20261207_020228",
+  "snapshot_path": "universe/mcap_snapshot_20261207_020228.json",
   "snapshot_source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
-  "scanned_at": "2026-12-05T22:03:10.910314+00:00",
+  "scanned_at": "2026-12-07T02:02:28.986675+00:00",
   "coverage": {
     "pages_requested": 5,
     "pages_fetched": 5,
     "all_requested_pages_returned": true,
     "entries_count": 500,
     "lowest_rank_covered": 500,
-    "lowest_market_cap_usd": 29804946
+    "lowest_market_cap_usd": 30869768
   },
   "coverage_reaches_below_floor": true,
   "universe_n": 286,
   "expansion_floor": {
-    "symbol": "ENJ/USDT",
-    "market_cap_usd": 29875494
+    "symbol": "IO/USDT",
+    "market_cap_usd": 31026751
   },
   "eligible_unseen_below_floor_count": 0,
   "eligible_unseen_below_floor": [],
   "batch_selected": [],
-  "next_eligible_refresh_at": "2026-12-06T22:03:10.910314+00:00",
-  "history_probe_failures": [],
-  "refresh_gate": {
-    "eligible": true,
-    "reason": "the 24 h refresh bound 2026-12-05T16:45:18.137016+00:00 has elapsed",
-    "override_reason": null
-  },
-  "fixtures": {
-    "fetched_at": "2026-12-05T22:03:48.597236+00:00",
-    "target_bars": 22000,
-    "results": [],
-    "excluded": [],
-    "conflicts": []
-  },
-  "grid_expansion": {
-    "run": "results/20261019_135940_grid",
-    "expanded_at": "2026-12-05T22:03:56.142222+00:00",
-    "previous_n": 286,
-    "new_n": 286,
-    "symbols": [],
-    "outcomes": []
-  },
-  "history_probe_failure_count": 0,
-  "coverage_reaches_below_current_floor": true,
-  "grid_verification": {
-    "run": "results/20261019_135940_grid",
-    "verified_at": "2026-12-05T22:03:59.587951+00:00",
-    "symbols": 286,
-    "cells_complete": 18876,
-    "cells_expected": 18876,
-    "cells_blocked": 0,
-    "incomplete_symbols": [],
-    "symbols_without_fixture": []
-  },
-  "last_verified_at": "2026-12-05T22:03:59.587951+00:00",
-  "last_verification_note": ""
+  "next_eligible_refresh_at": "2026-12-08T02:02:28.986675+00:00"
 }

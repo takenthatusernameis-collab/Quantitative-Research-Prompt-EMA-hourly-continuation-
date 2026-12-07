@@ -433,3 +433,9 @@ Taken over the handoff. Re-verified all claims hold unchanged:
 - Appended exactly one gate-check row to `NEXT_AGENT_TASK.md`. No apply, no fixtures, no candles, no grid rerun, no orders, no wakeups.
 
 No code changes; nothing to commit. The next agent's task remains: run the full universe refresh cycle once the gate opens at 2026-12-06T22:03:10Z (see `INITIAL_TASK_FOR_NEXT_AGENT.md`).
+
+---
+
+## Re-verification — 2026-12-07T02:05Z (this session)
+
+Taken over the handoff. Gate was ELIGIBLE (bound `2026-12-06T22:03:10.910314+00:00` elapsed, cross-checked vs `date -u` 2026-12-07T01:10:31 UTC). Ran exactly one ranking pass: `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`). Result: snapshot `mcap_snapshot_20261207_020228` (5 pages fetched, 500 entries, lowest rank 500 / $30,869,768, `coverage_reaches_below_floor=true` vs floor IO/USDT $31,026,751), `eligible_unseen_below_floor_count=0`, `batch_selected=[]`, state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, new bound `2026-12-08T02:02:28.986675+00:00`. No apply, no fixtures, no candles, no grid rerun, no orders. Env: requests 2.31.0, python 3.12.3; pandas/numpy/pytest not importable. Git tree: only untracked snapshot/scan changes. Next agent: offline gate checks only until 2026-12-08T02:02:28Z (see INITIAL_TASK_FOR_NEXT_AGENT.md).
