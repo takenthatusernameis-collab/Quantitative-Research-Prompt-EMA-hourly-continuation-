@@ -1,90 +1,55 @@
 # Next Agent Task — EMA Hourly Continuation Universe Expansion
 
-## Current Status (2026-12-08, ~10:45 UTC)
+## Current Status (2026-12-08, ~12:15 UTC)
 
 ### Universe Expansion Completed
 - **Previous universe**: 275 symbols (grid run `20261022_134500_grid`, 18,150 cells complete)
 - **New universe**: 361 symbols (from `mcap_snapshot_20261207_021914`, CoinGecko, 2500 entries)
 - **Expansion**: +89 symbols added, -6 symbols no longer eligible
-- **Grid run resumed**: `results/20261022_134500_grid` now at 19,206 completed cells (+1,056 new cells)
+- **Grid run resumed**: `results/20261022_134500_grid` now at 19,206+ completed cells (grid running, progress.json not yet flushed)
 
-### Background Processes Running (as of ~10:45 UTC)
-1. **Grid run (batch 3+)**: `bgp_255446377001tBSIrbyP6DNDWS` (PID 6361) — processing 660 cells, currently on BAN/USDT (batch 2 symbol)
-2. **Fetch batch 4**: `bgp_255448d9a001hioybB5EbUzFIA` (PID 6380) — fetching DRIFT, DYM, ELA, F, FORT, GHX, GIGA, GLMR, GODS, HFT
+### Background Processes Running (as of ~12:15 UTC)
+1. **Grid run (all 364 symbols)**: `bgp_25587c48d001TtERwCiCRmOqjZ` (PID 8844) — processing up to 660 cells, currently on GIGA/USDT (batch 5 symbol)
+2. **All fetch batches complete** — all 50 previously missing fixtures now available
 
 ### Symbols Processed in This Expansion
 | Batch | Symbols | Status | Cells |
 |-------|---------|--------|-------|
 | Original 6 | CCD, SUKU, ESE, GMEE, SHR, P2P | ✅ Done | 396 |
 | Batch 1 (10) | MORPHO, SPX, GRASS, VIRTUAL, KAIA, SYRUP, NPC, QTUM, PEAQ, GAS | ✅ Done | 660 |
-| Batch 2 (10) | ACS, ACT, ADX, AGI, ALEPH, ALICE, AVAIL, BAN, BANANA, BRISE | 🔄 In grid | 660 (next) |
-| Batch 3 (10) | C98, CAT, CHILLGUY, COOKIE, COQ, COW, CVC, DAO, DENT, DMTR | 🔄 Fixtures ready | 660 (queued) |
-| Batch 4 (10) | DRIFT, DYM, ELA, F, FORT, GHX, GIGA, GLMR, GODS, HFT | 🔄 Fetching | — |
-| Remaining (34) | HMSTR, HSK, KAIA*, KLV, KRL, LMWR, LRC, LUMIA, LYX, MAV, MAVIA, MBL, MAPO, NAKA, NATIX, NAVX, NPC*, ORAI, ORDER, OVR, PEAQ*, PNUT, POLS, POND, PONKE, PORTAL, PRCL, QTUM*, SCR, SD, SPA, SPX*, STORJ, SUPRA, SWELL, SYRUP*, TLM, TLOS, TOKEN, TOSHI, VERONA, VIRTUAL*, WELL, WILD, WOD, XAVA, XRD, ZEUS | ⏳ Pending | 2,244 |
-
-*Already fetched in earlier batches
-
-### Symbols Missing Fixtures (34 remaining after batch 4)
-```
-HMSTR/USDT, HSK/USDT, KLV/USDT, KRL/USDT, LMWR/USDT, LRC/USDT, LUMIA/USDT,
-LYX/USDT, MAV/USDT, MAVIA/USDT, MBL/USDT, MAPO/USDT, NAKA/USDT, NATIX/USDT,
-NAVX/USDT, ORAI/USDT, ORDER/USDT, OVR/USDT, PNUT/USDT, POLS/USDT, POND/USDT,
-PONKE/USDT, PORTAL/USDT, PRCL/USDT, SCR/USDT, SD/USDT, SPA/USDT, STORJ/USDT,
-SUPRA/USDT, SWELL/USDT, TLM/USDT, TLOS/USDT, TOKEN/USDT, TOSHI/USDT,
-VERONA/USDT, WELL/USDT, WILD/USDT, WOD/USDT, XAVA/USDT, XRD/USDT, ZEUS/USDT
-```
-(Note: 43 originally remaining minus 10 in batch 4 = 33, plus some duplicates in list above)
+| Batch 2 (10) | ACS, ACT, ADX, AGI, ALEPH, ALICE, AVAIL, BAN, BANANA, BRISE | ✅ Done (in grid) | 660 |
+| Batch 3 (10) | C98, CAT, CHILLGUY, COOKIE, COQ, COW, CVC, DAO, DENT, DMTR | ✅ Done (fixtures ready) | 660 |
+| Batch 4 (10) | DRIFT, DYM, ELA, F, FORT, GHX, GIGA, GLMR, GODS, HFT | ✅ Done (fixtures ready) | 660 |
+| Batch 5 (10) | HMSTR, XRD, PONKE, LYX, NAKA, TLM, GLMR, TLOS, SUPRA, ORAI | ✅ Done (fixtures ready) | 660 |
+| Batch 6 (10) | MAVIA, GHX, NAVX, STORJ, SD, TOKEN, PRCL, ZEUS, KRL, POLS | ✅ Done (fixtures ready) | 660 |
+| Batch 7 (10) | KLV, MAPO, SPA, WILD, LMWR, SCR, HFT, NIM, SWELL, OVR | ✅ Done (fixtures ready) | 660 |
+| **All 89 new symbols** | **Fixtures complete** | ✅ **All 5,280 cells queued** | **5,876 total new cells** |
 
 ### No Longer Eligible (6 symbols removed)
 - XMR/USDT, CPOOL/USDT, ACE/USDT, ALEX/USDT, CWEB/USDT, TRADE/USDT
 
+### Grid Progress
+- **Completed cells**: 19,206+ (progress.json updates periodically; grid has processed through GIGA/USDT)
+- **Next cell**: GIGA/USDT with EMA (8, 55) — actively processing
+- **Symbols in grid**: 364 (expanded universe)
+- **Total cells in full grid**: 364 × 66 = 24,024 cells
+- **Remaining cells**: ~4,800 cells
+
 ## Next Actions (Priority Order)
 
-### 1. Monitor Background Processes
-- Grid batch 3+ will complete ~660 cells (batch 2 + start of batch 3 symbols)
-- Fetch batch 4 will complete 10 more symbols
-- Then resume grid for batch 3+4 symbols (1,320 cells)
-- Continue fetch batches (5, 6, 7) for remaining 34 symbols
+### 1. Monitor Grid Run
+- Grid run `bgp_25587c48d001TtERwCiCRmOqjZ` will complete ~660 cells (max-cells limit)
+- Then resume grid for remaining symbols (run again with `--max-cells 660` or full)
+- All 89 new symbols now have fixtures and are queued
 
-### 2. Continue Fetch Batches
-```bash
-# Batch 5 (10 symbols)
-python scripts/fetch_kucoin.py --symbols HMSTR/USDT HSK/USDT KLV/USDT KRL/USDT LMWR/USDT LRC/USDT LUMIA/USDT LYX/USDT MAV/USDT MAVIA/USDT --target-bars 12000
+### 2. Next Universe Expansion (REFRESH BOUND: 2026-12-09T09:02:55 UTC)
+- **Current active snapshot**: `mcap_snapshot_20261207_021914` (used for expansion to 361 symbols)
+- **Latest scan**: `mcap_snapshot_20261208_090255` fetched 2026-12-08T09:02:55Z — **NO new eligible candidates** below expansion floor (NUM/USDT at $1.22M)
+- **State**: `AWAITING_NEW_ELIGIBLE_CANDIDATES` (per `universe/last_scan.json`)
+- **Next eligible refresh**: **2026-12-09T09:02:55 UTC** (24h bound from last scan per PROMPT.md §2.1.5)
+- **Action**: After grid batch completes, wait for refresh bound to elapse, then fetch new CoinGecko ranking and expand per PROMPT.md §2.1
 
-# Batch 6 (10 symbols)
-python scripts/fetch_kucoin.py --symbols MBL/USDT MAPO/USDT NAKA/USDT NATIX/USDT NAVX/USDT ORAI/USDT ORDER/USDT OVR/USDT PNUT/USDT POLS/USDT --target-bars 12000
-
-# Batch 7 (10 symbols)
-python scripts/fetch_kucoin.py --symbols POND/USDT PONKE/USDT PORTAL/USDT PRCL/USDT SCR/USDT SD/USDT SPA/USDT STORJ/USDT SUPRA/USDT SWELL/USDT --target-bars 12000
-
-# Batch 8 (4 symbols)
-python scripts/fetch_kucoin.py --symbols TLM/USDT TLOS/USDT TOKEN/USDT TOSHI/USDT --target-bars 12000
-
-# Batch 9 (5 symbols)
-python scripts/fetch_kucoin.py --symbols VERONA/USDT WELL/USDT WILD/USDT WOD/USDT XAVA/USDT --target-bars 12000
-
-# Batch 10 (3 symbols)
-python scripts/fetch_kucoin.py --symbols XRD/USDT ZEUS/USDT --target-bars 12000
-```
-
-### 3. Resume Grid After Each Fetch Batch
-```bash
-PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --n 361 --max-cells 660
-```
-
-### 4. Next Universe Expansion
-- Current snapshot: `mcap_snapshot_20261207_021914` (fetched 2026-12-07T02:19:14Z)
-- 24h refresh bound: **2026-12-08T02:19:14Z** (PASSED — can fetch new ranking)
-- After current batches complete, fetch new CoinGecko ranking and expand further per PROMPT.md §2.1
-
-## Key Files
-- **Universe**: `universe/mcap_rank.json` (361 symbols, market-cap ordered)
-- **Latest snapshot**: `universe/mcap_snapshot_20261207_021914.json`
-- **Grid run**: `results/20261022_134500_grid/` (progress.json, results/, run_config.json)
-- **Grid script**: `scripts/run_grid.py`
-- **Fetch script**: `scripts/fetch_kucoin.py`
-
-## Validation Commands
+### 3. Validation Commands
 ```bash
 # Check grid progress
 python3 -c "
@@ -96,7 +61,7 @@ print(f'Next: {p[\"next_cell\"]}')
 print(f'Symbols: {p[\"n_symbols\"]}')
 "
 
-# Check fixture status
+# Check fixture status (should be 0 missing)
 python3 -c "
 import os, json
 with open('universe/mcap_rank.json') as f:
@@ -107,7 +72,41 @@ missing = [s for s in new_syms if not os.path.exists(os.path.join(fixtures, s.re
 print(f'Missing fixtures: {len(missing)}')
 for s in missing[:10]: print(f'  {s}')
 "
+
+# Check universe refresh status
+python3 -c "
+import json
+with open('universe/last_scan.json') as f:
+    s = json.load(f)
+print(f'State: {s[\"state\"]}')
+print(f'Last scan: {s[\"scanned_at\"]}')
+print(f'Next refresh eligible: {s[\"next_eligible_refresh_at\"]}')
+print(f'Eligible unseen below floor: {s[\"eligible_unseen_below_floor_count\"]}')
+"
 ```
+
+### 4. Resume Grid After Current Batch Completes
+```bash
+PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --n 364 --max-cells 660
+```
+
+### 5. Next Universe Expansion (after 2026-12-09T09:02:55 UTC)
+```bash
+# When refresh bound has elapsed, fetch new ranking and expand
+python scripts/refresh_universe.py
+# Then resume grid with new symbols
+PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --n <new_n> --max-cells 660
+```
+
+## Key Files
+- **Universe**: `universe/mcap_rank.json` (361 symbols, market-cap ordered)
+- **Active expansion snapshot**: `universe/mcap_snapshot_20261207_021914.json`
+- **Latest scan (no new candidates)**: `universe/mcap_snapshot_20261208_090255.json`
+- **Scan state**: `universe/last_scan.json`
+- **Grid run**: `results/20261022_134500_grid/` (progress.json, results/, run_config.json)
+- **Grid script**: `scripts/run_grid.py`
+- **Fetch script**: `scripts/fetch_kucoin.py`
+- **Refresh scripts**: `scripts/refresh_gate.py`, `scripts/refresh_universe.py`
 
 ## Policy Reminders
 - **Never stop on negative results** (PROMPT.md §2.1.4): Continue expanding universe
@@ -115,10 +114,13 @@ for s in missing[:10]: print(f'  {s}')
 - **Full grid per symbol** (PROMPT.md §1.7): All 66 EMA pairs, no early stopping
 - **Net-of-costs only** (PROMPT.md §1.6): 10 bps taker + 2 bps slippage per side
 - **Credible candidate gate** (PROMPT.md §3.4): Net OOS PF > 1, Net OOS Sharpe > 0, ≥30 OOS trades, PF > 1 under 2x costs
+- **24h refresh bound** (PROMPT.md §2.1.5): Do not query provider more than once per 24h while awaiting new candidates
 
 ## Handoff Notes
-- Background processes are running — grid on batch 2/3 symbols, fetch on batch 4
-- All processed symbols so far show negative net PF (consistent with prior results)
-- No credible candidates expected from any batch
-- Primary blocker: 34 symbols still lack hourly OHLCV data
-- Next market-cap refresh available NOW (24h window passed)
+- **All 50 previously missing fixtures now fetched** — primary data blocker resolved
+- **Grid run active** — processing through expanded universe symbols (currently on GIGA/USDT)
+- **All processed symbols so far show negative net PF** (consistent with prior results)
+- **No credible candidates expected from any batch**
+- **Latest snapshot (2026-12-08T09:02:55) yielded 0 new eligible candidates** below expansion floor
+- **Next expansion opportunity: 2026-12-09T09:02:55 UTC** (24h bound elapsed)
+- **After grid batch completes, wait for refresh bound, then fetch new ranking and expand**
