@@ -30,6 +30,26 @@
     "file": "data/fixtures/ACE_USDT.csv"
   },
   {
+    "symbol": "ACS/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12099,
+    "start": "2025-07-22 07:00:00+00:00",
+    "end": "2026-12-08 09:00:00+00:00",
+    "file": "data/fixtures/ACS_USDT.csv"
+  },
+  {
+    "symbol": "ACT/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/ACT_USDT.csv"
+  },
+  {
     "symbol": "ADA/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -38,6 +58,16 @@
     "start": "2024-04-15 22:00:00+00:00",
     "end": "2026-10-19 13:00:00+00:00",
     "file": "data/fixtures/ADA_USDT.csv"
+  },
+  {
+    "symbol": "ADX/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/ADX_USDT.csv"
   },
   {
     "symbol": "AERO/USDT",
@@ -58,6 +88,16 @@
     "start": "2024-04-13 01:00:00+00:00",
     "end": "2026-10-20 19:00:00+00:00",
     "file": "data/fixtures/AEVO_USDT.csv"
+  },
+  {
+    "symbol": "AGI/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/AGI_USDT.csv"
   },
   {
     "symbol": "AGLD/USDT",
@@ -90,6 +130,16 @@
     "file": "data/fixtures/AKT_USDT.csv"
   },
   {
+    "symbol": "ALEPH/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/ALEPH_USDT.csv"
+  },
+  {
     "symbol": "ALEX/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -108,6 +158,16 @@
     "start": "2024-04-16 03:00:00+00:00",
     "end": "2026-10-19 18:00:00+00:00",
     "file": "data/fixtures/ALGO_USDT.csv"
+  },
+  {
+    "symbol": "ALICE/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/ALICE_USDT.csv"
   },
   {
     "symbol": "ALPINE/USDT",
@@ -290,6 +350,16 @@
     "file": "data/fixtures/AVA_USDT.csv"
   },
   {
+    "symbol": "AVAIL/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/AVAIL_USDT.csv"
+  },
+  {
     "symbol": "AVAX/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -338,6 +408,26 @@
     "start": "2024-04-12 08:00:00+00:00",
     "end": "2026-10-20 02:00:00+00:00",
     "file": "data/fixtures/BABYDOGE_USDT.csv"
+  },
+  {
+    "symbol": "BAN/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/BAN_USDT.csv"
+  },
+  {
+    "symbol": "BANANA/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12097,
+    "start": "2025-07-22 07:00:00+00:00",
+    "end": "2026-12-08 07:00:00+00:00",
+    "file": "data/fixtures/BANANA_USDT.csv"
   },
   {
     "symbol": "BAND/USDT",
@@ -470,6 +560,16 @@
     "file": "data/fixtures/BRETT_USDT.csv"
   },
   {
+    "symbol": "BRISE/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/BRISE_USDT.csv"
+  },
+  {
     "symbol": "BSV/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -500,6 +600,16 @@
     "file": "data/fixtures/BTT_USDT.csv"
   },
   {
+    "symbol": "C98/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/C98_USDT.csv"
+  },
+  {
     "symbol": "CAKE/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -518,6 +628,16 @@
     "start": "2024-10-10 08:00:00+00:00",
     "end": "2026-10-20 17:00:00+00:00",
     "file": "data/fixtures/CARV_USDT.csv"
+  },
+  {
+    "symbol": "CAT/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/CAT_USDT.csv"
   },
   {
     "symbol": "CATI/USDT",
@@ -610,6 +730,16 @@
     "file": "data/fixtures/CGPT_USDT.csv"
   },
   {
+    "symbol": "CHILLGUY/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/CHILLGUY_USDT.csv"
+  },
+  {
     "symbol": "CHR/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -650,6 +780,26 @@
     "file": "data/fixtures/COMP_USDT.csv"
   },
   {
+    "symbol": "COOKIE/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/COOKIE_USDT.csv"
+  },
+  {
+    "symbol": "COQ/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/COQ_USDT.csv"
+  },
+  {
     "symbol": "COTI/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -658,6 +808,16 @@
     "start": "2024-04-16 23:00:00+00:00",
     "end": "2026-10-20 14:00:00+00:00",
     "file": "data/fixtures/COTI_USDT.csv"
+  },
+  {
+    "symbol": "COW/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12097,
+    "start": "2025-07-22 07:00:00+00:00",
+    "end": "2026-12-08 07:00:00+00:00",
+    "file": "data/fixtures/COW_USDT.csv"
   },
   {
     "symbol": "CPOOL/USDT",
@@ -720,6 +880,16 @@
     "file": "data/fixtures/CTSI_USDT.csv"
   },
   {
+    "symbol": "CVC/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/CVC_USDT.csv"
+  },
+  {
     "symbol": "CVX/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -758,6 +928,16 @@
     "start": "2024-04-17 03:00:00+00:00",
     "end": "2026-10-20 18:00:00+00:00",
     "file": "data/fixtures/DAG_USDT.csv"
+  },
+  {
+    "symbol": "DAO/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/DAO_USDT.csv"
   },
   {
     "symbol": "DASH/USDT",
@@ -810,6 +990,16 @@
     "file": "data/fixtures/DEGEN_USDT.csv"
   },
   {
+    "symbol": "DENT/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/DENT_USDT.csv"
+  },
+  {
     "symbol": "DEXE/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -838,6 +1028,16 @@
     "start": "2024-04-13 02:00:00+00:00",
     "end": "2026-10-20 20:00:00+00:00",
     "file": "data/fixtures/DIA_USDT.csv"
+  },
+  {
+    "symbol": "DMTR/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/DMTR_USDT.csv"
   },
   {
     "symbol": "DODO/USDT",
@@ -1150,6 +1350,16 @@
     "file": "data/fixtures/GALA_USDT.csv"
   },
   {
+    "symbol": "GAS/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/GAS_USDT.csv"
+  },
+  {
     "symbol": "GLM/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -1198,6 +1408,16 @@
     "start": "2024-04-15 23:00:00+00:00",
     "end": "2026-10-19 14:00:00+00:00",
     "file": "data/fixtures/GRAM_USDT.csv"
+  },
+  {
+    "symbol": "GRASS/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/GRASS_USDT.csv"
   },
   {
     "symbol": "GRT/USDT",
@@ -1398,6 +1618,16 @@
     "start": "2024-04-16 03:00:00+00:00",
     "end": "2026-10-19 18:00:00+00:00",
     "file": "data/fixtures/JUP_USDT.csv"
+  },
+  {
+    "symbol": "KAIA/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12099,
+    "start": "2025-07-22 07:00:00+00:00",
+    "end": "2026-12-08 09:00:00+00:00",
+    "file": "data/fixtures/KAIA_USDT.csv"
   },
   {
     "symbol": "KAS/USDT",
@@ -1690,6 +1920,16 @@
     "file": "data/fixtures/MOODENG_USDT.csv"
   },
   {
+    "symbol": "MORPHO/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/MORPHO_USDT.csv"
+  },
+  {
     "symbol": "MOVR/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -1758,6 +1998,16 @@
     "start": "2024-05-16 12:00:00+00:00",
     "end": "2026-10-20 11:00:00+00:00",
     "file": "data/fixtures/NOT_USDT.csv"
+  },
+  {
+    "symbol": "NPC/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/NPC_USDT.csv"
   },
   {
     "symbol": "NUM/USDT",
@@ -1878,6 +2128,16 @@
     "start": "2024-05-17 09:00:00+00:00",
     "end": "2026-11-20 00:00:00+00:00",
     "file": "data/fixtures/P2P_USDT.csv"
+  },
+  {
+    "symbol": "PEAQ/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/PEAQ_USDT.csv"
   },
   {
     "symbol": "PENDLE/USDT",
@@ -2028,6 +2288,16 @@
     "start": "2024-04-16 00:00:00+00:00",
     "end": "2026-10-19 15:00:00+00:00",
     "file": "data/fixtures/QNT_USDT.csv"
+  },
+  {
+    "symbol": "QTUM/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12000,
+    "start": "2025-07-26 11:00:00+00:00",
+    "end": "2026-12-08 10:00:00+00:00",
+    "file": "data/fixtures/QTUM_USDT.csv"
   },
   {
     "symbol": "RAY/USDT",
@@ -2240,6 +2510,16 @@
     "file": "data/fixtures/SOL_USDT.csv"
   },
   {
+    "symbol": "SPX/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12099,
+    "start": "2025-07-22 07:00:00+00:00",
+    "end": "2026-12-08 09:00:00+00:00",
+    "file": "data/fixtures/SPX_USDT.csv"
+  },
+  {
     "symbol": "SQD/USDT",
     "source": "KuCoin public API /api/v1/market/candles",
     "interval": "1hour",
@@ -2358,6 +2638,16 @@
     "start": "2024-04-16 20:00:00+00:00",
     "end": "2026-10-20 11:00:00+00:00",
     "file": "data/fixtures/SYN_USDT.csv"
+  },
+  {
+    "symbol": "SYRUP/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12099,
+    "start": "2025-07-22 07:00:00+00:00",
+    "end": "2026-12-08 09:00:00+00:00",
+    "file": "data/fixtures/SYRUP_USDT.csv"
   },
   {
     "symbol": "T/USDT",
@@ -2548,6 +2838,16 @@
     "start": "2024-04-16 05:00:00+00:00",
     "end": "2026-10-19 20:00:00+00:00",
     "file": "data/fixtures/VET_USDT.csv"
+  },
+  {
+    "symbol": "VIRTUAL/USDT",
+    "source": "KuCoin public API /api/v1/market/candles",
+    "interval": "1hour",
+    "timezone": "UTC",
+    "rows": 12099,
+    "start": "2025-07-22 07:00:00+00:00",
+    "end": "2026-12-08 09:00:00+00:00",
+    "file": "data/fixtures/VIRTUAL_USDT.csv"
   },
   {
     "symbol": "VR/USDT",

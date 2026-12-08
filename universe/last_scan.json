@@ -1,26 +1,26 @@
 {
-  "recorded_at": "2026-12-07T02:02:29.020559+00:00",
+  "recorded_at": "2026-12-08T09:02:56.573611+00:00",
   "state": "AWAITING_NEW_ELIGIBLE_CANDIDATES",
-  "snapshot_id": "mcap_snapshot_20261207_020228",
-  "snapshot_path": "universe/mcap_snapshot_20261207_020228.json",
+  "snapshot_id": "mcap_snapshot_20261208_090255",
+  "snapshot_path": "universe/mcap_snapshot_20261208_090255.json",
   "snapshot_source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
-  "scanned_at": "2026-12-07T02:02:28.986675+00:00",
+  "scanned_at": "2026-12-08T09:02:55.832538+00:00",
   "coverage": {
-    "pages_requested": 5,
-    "pages_fetched": 5,
+    "pages_requested": 25,
+    "pages_fetched": 25,
     "all_requested_pages_returned": true,
-    "entries_count": 500,
-    "lowest_rank_covered": 500,
-    "lowest_market_cap_usd": 30869768
+    "entries_count": 2500,
+    "lowest_rank_covered": 2500,
+    "lowest_market_cap_usd": 1198618
   },
   "coverage_reaches_below_floor": true,
   "universe_n": 286,
   "expansion_floor": {
-    "symbol": "IO/USDT",
-    "market_cap_usd": 31026751
+    "symbol": "NUM/USDT",
+    "market_cap_usd": 1225202
   },
   "eligible_unseen_below_floor_count": 0,
   "eligible_unseen_below_floor": [],
   "batch_selected": [],
-  "next_eligible_refresh_at": "2026-12-08T02:02:28.986675+00:00"
+  "next_eligible_refresh_at": "2026-12-09T09:02:55.832538+00:00"
 }
