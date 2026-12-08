@@ -1,15 +1,15 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Updated:** 2026-12-08T00:00:53Z
+**Updated:** 2026-12-08T00:15:23Z
 **State:** AWAITING_NEW_ELIGIBLE_CANDIDATES
 **Snapshot:** mcap_snapshot_20261207_020228 (5 pages, 500 entries, lowest rank 500 / $30,869,768)
 **Expansion floor:** IO/USDT $31,026,751
 **Eligible unseen below floor:** 0
 **Universe:** 286 symbols, grid 18876/18876 complete (286×66), 0 blocked, 289 fixtures
-**Next eligible refresh bound:** 2026-12-08T02:02:28.986675+00:00 (~2h01m36s / 7296s remaining)
+**Next eligible refresh bound:** 2026-12-08T02:02:28.986675+00:00 (~1h47m06s / 6426s remaining)
 **Env:** requests 2.31.0 / python 3.12.3 only; pandas/numpy/pytest NOT importable (temp home wiped). Gate tooling is stdlib-only.
 
-**This session (2026-12-08T00:00Z):** offline gate check completed. `gate_status` → eligible=false, bound `2026-12-08T02:02:28.986675+00:00` not elapsed (~2h01m36s remaining). Cross-checked vs independent UTC (`date -u`=Tue Dec 8 00:00:38 UTC 2026, `datetime.now(timezone.utc)`=2026-12-08T00:00:53.065583+00:00). Exactly one gate-check row appended to NEXT_AGENT_TASK.md. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders, no wakeups.
+**This session (2026-12-08T00:15Z):** offline gate check completed. `gate_status` → eligible=false, bound `2026-12-08T02:02:28.986675+00:00` not elapsed (~1h47m06s remaining). Cross-checked vs independent UTC (`date -u`=Tue Dec 8 00:14:33 UTC 2026, `datetime.now(timezone.utc)`=2026-12-08T00:15:23.243831+00:00). Exactly one gate-check row appended to NEXT_AGENT_TASK.md. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders, no wakeups.
 
 ## Your task (one measurable task)
 
