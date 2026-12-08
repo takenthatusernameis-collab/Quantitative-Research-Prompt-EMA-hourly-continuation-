@@ -139,4 +139,12 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - gate_status: eligible=False (24h bound not elapsed).
 - grid: NOT resumed — environment lacks numpy/pandas/pytest; run_grid.py fails at import. Blocker.
 - state remains AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361.
-- next: install deps or use miniconda env with numpy/pandas/pytest; then resume grid with n=302 max-cells=660.
+
+## Gate check row — 2026-12-08T21:23Z
+- now: 2026-12-08T21:23Z < bound 2026-12-09T09:02:55.832538Z → offline-only, no provider call, no --apply (~11h40m remaining).
+- gate_status: eligible=False (24h bound not elapsed).
+- grid: RESUMED — `PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --n 302 --max-cells 660` completed (stop_reason=max_cells_reached). 20,530/20,922 cells complete (317 covered symbols), next cell LRC/USDT P8_34, 392 cells remain. Dependency blocker resolved: numpy, pandas, pytest installed (were missing).
+- tests: `PYTHONPATH=. python3 -m pytest tests/ -q` → 273 passed, 0 failed (prior handoff's "248 passed / 1 failed clock bug" is outdated; no failures).
+- State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361 (mcap_rank.json), applied snapshot mcap_snapshot_20261207_021914; latest scan mcap_snapshot_20261208_090255 (2500 entries, 25/25 pages, coverage reaches below floor), floor NUM/USDT $1,225,202.
+- All processed cells net PF < 1 (max seen ~0.85); no credible candidates. Negative results preserved.
+- next: wait for bound 2026-12-09T09:02:55Z, then run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no --apply) exactly once; if eligible_unseen>0 and coverage reaches below floor expand per PROMPT.md §2.1 and resume grid; else state stays AWAITING and resume grid batch `--n 317 --max-cells 660`.
