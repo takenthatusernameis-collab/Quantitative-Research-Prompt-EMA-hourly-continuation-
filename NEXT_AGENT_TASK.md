@@ -181,5 +181,13 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - now: 2026-12-08T22:10Z < bound 2026-12-09T09:02:55.832538Z → offline-only, no provider call, no --apply (~10h52m remaining).
 - gate_status: eligible=False (24h bound not elapsed).
 - grid: RESUMED batch `--n 332 --max-cells 660` running (bgp_257b53b32001szR3HKLFq82tFB); started from 21,190/24,024, processing DYM/USDT→...; ~2,834 cells remain. Tests: 273 passed.
-- State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361; fixtures 372.
+- State AWAITING_NEW_ELIGIBLE_CANDIDATES; universe 361; fixtures 372.
 - next: let grid batch finish, then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
+
+## Gate check row — 2026-12-08T22:18Z
+- now: 2026-12-08T22:18:27Z < bound 2026-12-09T09:02:55.832538Z → offline-only, no provider call, no --apply (~10h44m remaining).
+- gate_status: eligible=False (24h bound not elapsed).
+- grid: prior batch `--n 332 --max-cells 660` finished (stopped=true, max_cells_reached); progress.json 21,190/21,912 cells, next_cell HMSTR/USDT P8_34, ~722 cells remain. Resume batch `--n 332 --max-cells 660` (pid 19616, bgp_257c1c069001BQynMXJPA3d1G4) COMPLETED at 20261208_222405: 21,850/22,902 cells, next_cell DRIFT/USDT P8_34, 1,052 cells remain, stopped=max_cells_reached. Cells remain → resume again: `PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --n 332 --max-cells 660`.
+- tests: `PYTHONPATH=. python3 -m pytest tests/ -q` → 273 passed, 0 failed. All processed cells net PF < 1 (max seen ~0.85); no credible candidates. Negative results preserved.
+- State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361 (mcap_rank.json, updated 2026-12-08T09:19:00Z); applied snapshot mcap_snapshot_20261207_021914; latest scan mcap_snapshot_20261208_090255; floor NUM/USDT $1,225,202; fixtures 371.
+- next: resume grid batch (cells remain), then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
