@@ -191,3 +191,11 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - tests: `PYTHONPATH=. python3 -m pytest tests/ -q` → 273 passed, 0 failed. All processed cells net PF < 1 (max seen ~0.85); no credible candidates. Negative results preserved.
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361 (mcap_rank.json, updated 2026-12-08T09:19:00Z); applied snapshot mcap_snapshot_20261207_021914; latest scan mcap_snapshot_20261208_090255; floor NUM/USDT $1,225,202; fixtures 371.
 - next: resume grid batch (cells remain), then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
+
+## Gate check row — 2026-12-08T22:39Z
+- now: 2026-12-08T22:39:29Z < bound 2026-12-09T09:02:55.832538Z -> offline-only, no provider call, no --apply (~10h23m remaining).
+- gate_status: eligible=False (24h bound not elapsed).
+- grid: RESUMED batch `--n 332 --max-cells 660` in background (pid 21426 / bgp_257e400e9001xpIjV61j9Yvc5R), started 22:39Z. progress.json (flushed 22:36Z): 21,850/22,902 cells (347 covered symbols x 66 pairs), next_cell DRIFT/USDT P8_34, stopped=true (max_cells_reached), all_symbols_processed=false. ~1,052 cells remain across covered universe; 62 within symbols 0-331 (this batch), ~990 in symbols 332-346 (need --n 347+ next).
+- tests: `PYTHONPATH=. python3 -m pytest tests/ -q` -> 273 passed, 0 failed. All processed cells net PF < 1 (max ~0.85); no credible candidates. Negative results preserved.
+- State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361 (mcap_rank.json, updated 2026-12-08T09:19:00Z); applied snapshot mcap_snapshot_20261207_021914; latest scan mcap_snapshot_20261208_090255 (2500 entries, 25/25 pages, coverage reaches below floor); floor NUM/USDT $1,225,202; fixtures 371.
+- next: confirm background grid batch finished (progress.json), then resume with --n 347 --max-cells 660 to finish symbols 332-346; repeat until all_symbols_processed=true; then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
