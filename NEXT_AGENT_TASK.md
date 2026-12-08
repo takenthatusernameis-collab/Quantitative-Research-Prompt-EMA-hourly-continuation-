@@ -128,3 +128,8 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - Grid resumed PID 10757, max-cells 660; progress 19206/24024 completed; next COW/USDT (8,12).
 - Offline only: bound 2026-12-09T09:02:55.832538+00:00 not elapsed; no provider calls.
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0.
+
+## Gate-check row (2026-12-08T20:46Z)
+- Grid progress: 19870/24024 cells completed; next F/USDT (8, 34); 302 symbols in grid.
+- Offline only: bound 2026-12-09T09:02:55.832538+00:00 not elapsed (~12h16m remaining); no provider calls, no apply.
+- State AWAITING_NEW_ELIGIBLE_CANDIDATES; snapshot mcap_snapshot_20261208_090255; floor NUM/USDT $1,225,202; eligible_unseen=0; universe 361 (applied mcap_snapshot_20261207_021914); fixtures 372.
