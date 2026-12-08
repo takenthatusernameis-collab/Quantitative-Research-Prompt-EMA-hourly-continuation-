@@ -1,10 +1,15 @@
-# TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate (COMPLETED this activation)
+# TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Gate bound this activation: 2026-12-09T09:02:55.832538+00:00 (from last_scan.json scanned 2026-12-08T09:02:55).
-Offline check completed at 2026-12-08T20:46Z. `gate_status` → eligible=false; bound not elapsed (~12h16m remaining).
-One gate-check row appended to NEXT_AGENT_TASK.md. No provider calls, no --apply, no fixtures/candles, no grid rerun, no orders, no wakeups.
+Prior task (offline gate check) COMPLETED at 2026-12-08T20:50Z. State unchanged.
 
-Result: the fetch pass this task wanted already ran at 2026-12-08T09:02:55 (mcap_snapshot_20261208_090255, 2500 entries, 25/25 pages, coverage reaches below floor). It found 0 eligible unseen names below the floor (NUM/USDT $1,225,202), so nothing to apply. Universe stays at 361 symbols (applied mcap_snapshot_20261207_021914). Grid: 19870/24024 cells complete, next F/USDT (8, 34), 302 symbols. Fixtures: 372.
+Gate bound: 2026-12-09T09:02:55.832538+00:00. Offline-only until elapsed (~12h12m remaining at handoff). No provider calls, no --apply.
 
-State: AWAITING_NEW_ELIGIBLE_CANDIDATES. Next eligible refresh: 2026-12-09T09:02:55.832538+00:00.
-Env: requests 2.31.0, python 3.12.3; pandas/numpy/pytest NOT importable (temp home wiped).
+State: AWAITING_NEW_ELIGIBLE_CANDIDATES. Snapshot mcap_snapshot_20261208_090255 (2500 entries, 25/25 pages, coverage reaches below floor). Floor NUM/USDT $1,225,202. eligible_unseen=0. Universe 361 (applied mcap_snapshot_20261207_021914). Grid 19870/24024 cells, next F/USDT (8,34), 302 symbols. Fixtures 372.
+
+Initial task for next agent:
+1. If now < 2026-12-09T09:02:55.832538+00:00: offline-only. Append one gate-check row to NEXT_AGENT_TASK.md (grid progress, bound remaining, state). Do not call provider. Resume grid if cells remain: PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --n 302 --max-cells 660. Update INITIAL_TASK_FOR_NEXT_AGENT.md.
+2. If now >= bound: run exactly once PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10 (no --apply). Record snapshot id, coverage, floor, eligible_unseen, new bound. If eligible_unseen>0 and coverage reaches below floor: expand per PROMPT.md §2.1, apply mcap_rank.json, resume grid with new n, max-cells 660. Else state stays AWAITING; resume grid with current n.
+3. Run tests: PYTHONPATH=. python3 -m pytest tests/ -q (expect 248 passed, 1 failed pre-existing clock bug). Preserve negative results.
+
+Validation: PYTHONPATH=. python3 -c "import json; from scripts.refresh_gate import gate_status; print(gate_status(json.load(open('universe/last_scan.json'))))"; read progress.json; read last_scan.json and mcap_rank.json.
+"
