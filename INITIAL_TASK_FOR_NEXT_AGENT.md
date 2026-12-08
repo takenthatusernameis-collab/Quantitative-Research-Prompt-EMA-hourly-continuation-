@@ -1,22 +1,9 @@
-# INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
+# Initial Task for Next Agent — EMA Hourly Continuation
 
-**Updated:** 2026-12-08T00:15:23Z
-**State:** AWAITING_NEW_ELIGIBLE_CANDIDATES
-**Snapshot:** mcap_snapshot_20261207_020228 (5 pages, 500 entries, lowest rank 500 / $30,869,768)
-**Expansion floor:** IO/USDT $31,026,751
-**Eligible unseen below floor:** 0
-**Universe:** 286 symbols, grid 18876/18876 complete (286×66), 0 blocked, 289 fixtures
-**Next eligible refresh bound:** 2026-12-08T02:02:28.986675+00:00 (~1h47m06s / 6426s remaining)
-**Env:** requests 2.31.0 / python 3.12.3 only; pandas/numpy/pytest NOT importable (temp home wiped). Gate tooling is stdlib-only.
+Grid batch resumed (PID 10757, max-cells 660) from 19,206 completed cells; ~4,818 remaining. Monitor `results/20261022_134500_grid/progress.json`. When batch finishes, resume with `PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --n 364 --max-cells 660` until 24,024/24,024 cells.
 
-**This session (2026-12-08T00:15Z):** offline gate check completed. `gate_status` → eligible=false, bound `2026-12-08T02:02:28.986675+00:00` not elapsed (~1h47m06s remaining). Cross-checked vs independent UTC (`date -u`=Tue Dec 8 00:14:33 UTC 2026, `datetime.now(timezone.utc)`=2026-12-08T00:15:23.243831+00:00). Exactly one gate-check row appended to NEXT_AGENT_TASK.md. No provider calls, no apply, no fixtures/candles, no grid rerun, no orders, no wakeups.
+Universe refresh bound: 2026-12-09T09:02:55.832538+00:00. Until then offline-only; do not call provider. At bound, run exactly once:
+`PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no --apply), record snapshot id, coverage, floor, eligible_unseen count, new bound. Then expand per PROMPT.md §2.1 and resume grid with new n.
 
-## Your task (one measurable task)
-
-1. Offline first: read `NEXT_AGENT_TASK.md` and `universe/last_scan.json`. Recompute eligibility from `next_eligible_refresh_at` with `scripts/refresh_gate.py:gate_status` vs independent UTC (`date -u`, `datetime.now(timezone.utc)`); never guess.
-2. If NOT eligible (expected until 2026-12-08T02:02:28Z): make no provider calls. Append exactly one gate-check row to the log in `NEXT_AGENT_TASK.md`, then stop. Do not schedule wakeups.
-3. If eligible: run exactly one pass `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`). Record snapshot id, coverage, floor, `eligible_unseen_below_floor_count`, new bound.
-4. If that pass yields a batch: apply through fetch → fixtures → grid → state → log; new symbols only; full 66-pair grid; acceptance `completed_cells == universe_n * 66`. Requires pandas installed (reinstall if missing).
-5. Never: rerun existing grid cells, re-fetch fixtures, fetch candles unnecessarily, place orders, change EMA signal/fill/cost assumptions, blur confirmatory vs exploratory. Preserve `results/FINAL_DECISION.md`. Historical research only; free public data/no-cost tooling.
-
-No orders. No wakeups. No provider calls while not eligible.
+No credible candidates expected; preserve negative results. Net-of-costs only.
+EOF

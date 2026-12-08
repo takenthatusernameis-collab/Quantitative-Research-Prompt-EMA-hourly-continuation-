@@ -124,3 +124,7 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - **Latest snapshot (2026-12-08T09:02:55) yielded 0 new eligible candidates** below expansion floor
 - **Next expansion opportunity: 2026-12-09T09:02:55 UTC** (24h bound elapsed)
 - **After grid batch completes, wait for refresh bound, then fetch new ranking and expand**
+## Gate-check row (2026-12-08T13:05Z)
+- Grid resumed PID 10757, max-cells 660; progress 19206/24024 completed; next COW/USDT (8,12).
+- Offline only: bound 2026-12-09T09:02:55.832538+00:00 not elapsed; no provider calls.
+- State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0.
