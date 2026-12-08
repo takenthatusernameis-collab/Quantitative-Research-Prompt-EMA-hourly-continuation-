@@ -33,3 +33,6 @@
 - Preserve all negative/blocked results; never claim edge without auditable net-of-cost results.
 
 EOF
+
+## Update 2026-12-08T20:52Z
+Environment blocker: numpy/pandas/pytest unavailable in default python and miniconda; grid/tests cannot run. Resolve dependencies before resuming grid (n=302, max-cells=660) or tests (expect 248 passed/1 pre-existing clock failure). Gate remains offline until 2026-12-09T09:02:55.832538Z.

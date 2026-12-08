@@ -133,3 +133,10 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - Grid progress: 19870/24024 cells completed; next F/USDT (8, 34); 302 symbols in grid.
 - Offline only: bound 2026-12-09T09:02:55.832538+00:00 not elapsed (~12h16m remaining); no provider calls, no apply.
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; snapshot mcap_snapshot_20261208_090255; floor NUM/USDT $1,225,202; eligible_unseen=0; universe 361 (applied mcap_snapshot_20261207_021914); fixtures 372.
+
+## Gate check row — 2026-12-08T20:52Z
+- now: 2026-12-08T20:52:06Z < bound 2026-12-09T09:02:55.832538Z → offline-only, no provider call.
+- gate_status: eligible=False (24h bound not elapsed).
+- grid: NOT resumed — environment lacks numpy/pandas/pytest; run_grid.py fails at import. Blocker.
+- state remains AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361.
+- next: install deps or use miniconda env with numpy/pandas/pytest; then resume grid with n=302 max-cells=660.
