@@ -155,3 +155,10 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - grid: RESUMED batch `--n 317 --max-cells 660` running (PID 10934); processing LRC/USDT→XAVA/USDT; progress.json not yet flushed (still 20,530/20,922).
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361; fixtures 372.
 - next: let grid batch finish, then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
+
+## Gate check row — 2026-12-08T21:33Z
+- now: 2026-12-08T21:33Z < bound 2026-12-09T09:02:55.832538Z → offline-only, no provider call, no --apply (~11h29m remaining).
+- gate_status: eligible=False (24h bound not elapsed).
+- grid: RESUMED batch `--n 317 --max-cells 660` running (PID 12861); progress.json not yet flushed (still 20,530/20,922), processing MAV/USDT; ~392 cells remain.
+- State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361; fixtures 372.
+- next: let grid batch finish, then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
