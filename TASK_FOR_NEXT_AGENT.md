@@ -1,8 +1,8 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Prior task (offline gate check) COMPLETED at 2026-12-09T06:39Z. State unchanged.
+Prior task (offline gate check) COMPLETED at 2026-12-09T07:41Z. State unchanged.
 
-Gate bound: 2026-12-09T09:02:55.832538+00:00. Offline-only until elapsed (~2h23m remaining at handoff). No provider calls, no --apply.
+Gate bound: 2026-12-09T09:02:55.832538+00:00. Offline-only until elapsed (~1h22m remaining at handoff). No provider calls, no --apply.
 
 State: AWAITING_NEW_ELIGIBLE_CANDIDATES. Snapshot mcap_snapshot_20261208_090255 (2500 entries, 25/25 pages, coverage reaches below floor). Floor NUM/USDT $1,225,202. eligible_unseen=0. Universe 361 (applied mcap_snapshot_20261207_021914). Grid 24024/24024 cells complete (364 symbols × 66 pairs), all_symbols_processed=true. Fixtures 371.
 
