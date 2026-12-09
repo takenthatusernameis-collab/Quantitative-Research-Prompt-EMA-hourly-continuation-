@@ -379,3 +379,22 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - next: wait for bound 2026-12-09T09:02:55Z; then run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply); record snapshot id, coverage, floor, eligible_unseen, new bound; if eligible_unseen>0 and coverage reaches below floor expand per PROMPT.md §2.1 and resume grid with new n, max-cells 660, else state stays AWAITING (grid already complete; no resume needed).
 
 (End of file - total 363 lines)
+## Gate check row — 2026-12-09T09:36Z
+- now: 2026-12-09T09:36:31Z > bound 2026-12-09T09:02:55.832538Z → gate OPEN; provider fetch completed exactly once.
+- fetch: snapshot mcap_snapshot_20261209_092908 (2500 entries, 25/25 pages, lowest covered rank 2500, $1,189,623); coverage reaches below floor.
+- expansion: eligible_unseen=4 (TT, NUM, NS, CERE); applied via --apply-from (no second provider call). Universe now 365 symbols (mcap_rank.json updated 2026-12-09T09:34:24Z); floor now CERE/USDT $1,189,994.
+- new bound: 2026-12-10T09:29:08.594146Z. State AWAITING_NEW_ELIGIBLE_CANDIDATES (eligible_unseen=0 after apply).
+- grid: FULLY COMPLETE 24,024/24,024 cells (364 symbols). Need resume with --n 365 --max-cells 660 to process 4 new symbols (4 × 66 = 264 cells).
+- tests: 273 passed (last verified). All processed cells net PF < 1 (max ~1.04); no credible candidates. Negative results preserved.
+- next: run `PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --n 365 --max-cells 660` to process 4 new symbols; then wait for new bound 2026-12-10T09:29:08Z, fetch once, expand/resume per gate.
+
+## Gate check row — 2026-12-09T10:04Z
+- now: 2026-12-09T10:04:00Z > bound 2026-12-09T09:02:55.832538Z → gate was OPEN; fetch+apply completed.
+- fetch: snapshot mcap_snapshot_20261209_092908 (2500 entries, 25/25 pages, lowest covered rank 2500, $1,189,623); coverage reaches below floor.
+- expansion: eligible_unseen=4 (TT, NUM, NS, CERE); applied via --apply-from. Universe now 365 symbols (mcap_rank.json updated 2026-12-09T09:34:24Z); floor now CERE/USDT $1,189,994.
+- new bound: 2026-12-10T09:29:08.594146Z. State AWAITING_NEW_ELIGIBLE_CANDIDATES (eligible_unseen=0 after apply).
+- grid: RESUMED batch --n 365 --max-cells 660 COMPLETED (bgp_25a37f628001r23IZevTyMi7N4). Progress: 24,222/24,288 cells (368 symbols × 66 pairs, includes duplicates in invocation list), next_cell=None, all_symbols_processed=true. 4 new symbols processed (TT, NUM, NS, CERE). All processed cells net PF < 1 (max seen ~1.04); no credible candidates. Negative results preserved.
+- tests: `PYTHONPATH=. python3 -m pytest tests/ -q` → 273 passed in 139.90s, 0 failed (verified 2026-12-09T09:43Z).
+- next: wait for bound 2026-12-10T09:29:08Z; then run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply); record snapshot id, coverage, floor, eligible_unseen, new bound; if eligible_unseen>0 and coverage reaches below floor expand per PROMPT.md §2.1 and resume grid with new n, max-cells 660, else state stays AWAITING (grid already complete for current universe; no resume needed).
+
+(End of file - total 403 lines)
