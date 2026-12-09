@@ -421,3 +421,10 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - tests: `PYTHONPATH=. python3 -m pytest tests/ -q` → 273 passed in 139.69s, 0 failed (verified 2026-12-09T10:46Z). All processed cells net PF < 1 (max seen ~1.04); no credible candidates. Negative results preserved.
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 365 (mcap_rank.json, updated 2026-12-09T09:34:24Z); applied snapshot mcap_snapshot_20261209_092908; latest scan mcap_snapshot_20261209_092908 (2500 entries, 25/25 pages, coverage reaches below floor); floor CERE/USDT $1,189,994; fixtures 371.
 - next: wait for bound 2026-12-10T09:29:08Z; then run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply); record snapshot id, coverage, floor, eligible_unseen, new bound; if eligible_unseen>0 and coverage reaches below floor expand per PROMPT.md §2.1 and resume grid with new n, max-cells 660, else state stays AWAITING (grid already complete for current universe; no resume needed).
+
+## Gate check — 2026-12-09T18:53Z (offline; bound not elapsed)
+
+- Grid: 24,222/24,288 completed cells; all_symbols_processed=true; next_cell=null; 365 symbols; no resume needed.
+- Bound: 2026-12-10T09:29:08.594146+00:00 NOT elapsed (~14h36m remaining).
+- State: AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; coverage_reaches_below_floor=true; floor CERE/USDT $1,189,994.
+- Provider calls: none. No --apply. pytest not available in environment; tests not run this pass.
