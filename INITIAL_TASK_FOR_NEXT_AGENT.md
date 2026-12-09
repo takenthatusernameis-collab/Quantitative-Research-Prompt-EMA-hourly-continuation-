@@ -1,10 +1,10 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Handoff updated:** 2026-12-09T10:32Z (gate check completed, bound not elapsed). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5), `NEXT_AGENT_TASK.md`, `universe/last_scan.json` and `universe/mcap_rank.json` first.
+**Handoff updated:** 2026-12-09T10:38Z (gate check completed, bound not elapsed). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5), `NEXT_AGENT_TASK.md`, `universe/last_scan.json` and `universe/mcap_rank.json` first.
 
 ## 1. Status at handoff
 
-- **Gate:** bound `2026-12-10T09:29:08.594146+00:00` NOT elapsed (~22h 56m remaining at handoff). Offline-only until elapsed. No provider calls, no --apply.
+- **Gate:** bound `2026-12-10T09:29:08.594146+00:00` NOT elapsed (~22h 51m remaining at handoff). Offline-only until elapsed. No provider calls, no --apply.
 - **Prior task COMPLETED:** fetch (no --apply), apply (--apply-from), grid resumed with `--n 365 --max-cells 660` and completed all 4 new symbols (24,222/24,288 cells, all_symbols_processed=true).
 - Grid was FULLY COMPLETE at 24,024/24,024 cells (364 symbols). Resumed batch for 4 new symbols completed.
 - Tests: `PYTHONPATH=. python3 -m pytest tests/ -q` → **273 passed, 0 failed** (verified 2026-12-09T10:32Z).
