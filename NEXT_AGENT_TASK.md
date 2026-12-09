@@ -213,3 +213,10 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - grid: resumed batch `--n 361 --max-cells 660` running; progress.json not yet flushed (still 21,850/24,024), actively processing GHX/USDT→...; ~2,174 cells remain. No credible candidates (all net PF < 1, max ~1.04). Tests: 273 passed, 0 failed.
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361; fixtures 371.
 - next: let grid batch finish and confirm progress.json flushed; repeat resume with --n 361 --max-cells 660 until all_symbols_processed=true; then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
+
+## Gate check row — 2026-12-08T23:55Z
+- now: 2026-12-08T23:55:29Z < bound 2026-12-09T09:02:55.832538Z → offline-only, no provider call, no --apply (~9h07m remaining).
+- gate_status: eligible=False (24h bound not elapsed).
+- grid: resumed batch `--n 361 --max-cells 660` running (bgp_258199e5a001GXYNVETn4y7mou, PID 29474); progress.json not yet flushed (still 21,850/24,024); processing COQ/USDT; ~2,174 cells remain. No credible candidates (all net PF < 1, max ~1.04). Tests: 273 passed, 0 failed.
+- State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361; fixtures 371.
+- next: let grid batch finish and confirm progress.json flushed; repeat resume with --n 361 --max-cells 660 until all_symbols_processed=true; then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
