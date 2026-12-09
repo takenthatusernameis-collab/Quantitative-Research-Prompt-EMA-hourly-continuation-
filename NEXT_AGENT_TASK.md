@@ -228,3 +228,10 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - All processed cells net PF < 1 (max seen ~1.04); no credible candidates. Negative results preserved.
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361 (mcap_rank.json, updated 2026-12-08T09:19:00Z); applied snapshot mcap_snapshot_20261207_021914; latest scan mcap_snapshot_20261208_090255 (2500 entries, 25/25 pages, coverage reaches below floor); floor NUM/USDT $1,225,202; fixtures 371.
 - next: resume grid batch with --n 364 --max-cells 660 until all_symbols_processed=true; then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
+
+## Gate check row — 2026-12-09T05:08Z
+- now: 2026-12-09T05:08:10Z < bound 2026-12-09T09:02:55.832538Z → offline-only, no provider call, no --apply (~3h54m remaining).
+- gate_status: eligible=False (24h bound not elapsed).
+- grid: resume `--n 364 --max-cells 660` started from 22,660/24,024 (next STORJ/USDT P20_26); process hit 120s timeout mid-batch, progress.json not yet flushed; ~1,364 cells remain. All processed cells net PF < 1 (max ~1.04). No credible candidates. Negative results preserved.
+- tests: not rerun this turn (273 passed last verified). State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 361; fixtures 371.
+- next: resume grid batch `--n 364 --max-cells 660` until all_symbols_processed=true; then wait for bound 2026-12-09T09:02:55Z; run fetch_mcap_snapshot exactly once; expand/resume per gate.
