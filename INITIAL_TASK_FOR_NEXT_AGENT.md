@@ -1,10 +1,10 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Handoff updated:** 2026-12-09T18:53Z (offline gate re-check completed; bound not elapsed). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5), `NEXT_AGENT_TASK.md`, `universe/last_scan.json` and `universe/mcap_rank.json` first.
+**Handoff updated:** 2026-12-09T18:56Z (offline gate re-check completed; bound not elapsed). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5), `NEXT_AGENT_TASK.md`, `universe/last_scan.json` and `universe/mcap_rank.json` first.
 
 ## 1. Status at handoff
 
-- **Gate:** bound `2026-12-10T09:29:08.594146+00:00` NOT elapsed (~14h36m remaining at handoff). Offline-only until elapsed. No provider calls, no --apply.
+- **Gate:** bound `2026-12-10T09:29:08.594146+00:00` NOT elapsed (~14h33m remaining at handoff). Offline-only until elapsed. No provider calls, no --apply.
 - **Grid:** 24,222/24,288 completed cells; all_symbols_processed=true; 365 symbols; no resume needed.
 - **Tests:** pytest not available in this environment; last verified 273 passed, 0 failed (2026-12-09T10:46Z).
 - **State:** AWAITING_NEW_ELIGIBLE_CANDIDATES. eligible_unseen=0; coverage_reaches_below_floor=true; floor CERE/USDT $1,189,994.
