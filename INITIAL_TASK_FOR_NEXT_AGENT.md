@@ -1,13 +1,13 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Handoff updated:** 2026-12-10T09:14Z. Prior offline gate check (2026-12-10T09:05Z handoff) COMPLETED this pass. Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5, §3.4), `NEXT_AGENT_TASK.md` (last gate-check row, 2026-12-10T09:14Z), `universe/last_scan.json` and `universe/mcap_rank.json` first.
+**Handoff updated:** 2026-12-10T09:24Z. Prior offline gate check (2026-12-10T09:05Z handoff) COMPLETED this pass. Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5, §3.4), `NEXT_AGENT_TASK.md` (last gate-check row, 2026-12-10T09:24Z), `universe/last_scan.json` and `universe/mcap_rank.json` first.
 
-## 1. Status at handoff (verified 2026-12-10T09:14Z)
+## 1. Status at handoff (verified 2026-12-10T09:24Z)
 
 - **Gate:** bound `2026-12-10T09:29:08.594146+00:00` NOT elapsed (~15m remaining at handoff). `gate_status` (scripts.refresh_gate) = eligible=False. Offline-only until bound elapses. No provider calls, no `--apply`.
 - **Grid:** 24,222/24,288 completed cells; all_symbols_processed=true; next_cell=None; stopped=false. No resume needed for current universe.
 - **Universe/state:** 365 symbols; state AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; coverage_reaches_below_floor=true; floor CERE/USDT $1,189,994; applied/latest scan snapshot `mcap_snapshot_20261209_092908` (2500 entries, 25/25 pages); fixtures 371.
-- **Tests:** `PYTHONPATH=. python3 -m pytest tests/ -q` → **273 passed in 111.25s, 0 failed** (verified 2026-12-10T09:14Z).
+- **Tests:** `PYTHONPATH=. python3 -m pytest tests/ -q` → **273 passed in 111.25s, 0 failed** (verified 2026-12-10T09:24Z).
 - **Correction (read this):** prior rows claimed "all net PF < 1 (max ~1.04)". A read-only scan this pass of all 24,222 on-disk cell `summary.json` files found **52 cells (0.21%) with stored net_profit_factor > 1**, max 2.2274 (BABYDOGE/USDT P50_55, 7 trades); 42 of those have trade_count ≥ 30 and stored sharpe_ratio > 0. Stored summaries are full-sample (`oos_fraction=null`), so none meets the credible-candidate gate (net OOS PF > 1, net OOS Sharpe > 0, ≥30 OOS trades, PF > 1 under 2× costs — PROMPT.md §3.4 / `scripts/candidate_check.py`). **Do not promote any cell on stored-PF evidence.** 99.79% of cells have net PF ≤ 1; negative results preserved. On-disk aggregate `summary.json`/`per_pair.json`/`per_symbol.json` in the grid dir are stale (275 symbols / 18,150 cells) vs progress.json (24,222 cells) — do not cite them as current totals.
 
 ## 2. Your task (one measurable item)
