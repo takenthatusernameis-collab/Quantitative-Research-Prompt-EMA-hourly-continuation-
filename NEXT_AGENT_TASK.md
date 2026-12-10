@@ -489,3 +489,12 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - CORRECTION (carried): read-only scan of all 24,222 on-disk cell `summary.json` files found 52 cells (0.21%) with stored net_profit_factor > 1, max 2.2274 (BABYDOGE/USDT P50_55, 7 trades); full-sample only (oos_fraction=null), none credible without OOS + 2× cost candidate_check — do not promote. Negative results preserved.
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 365 (mcap_rank.json, updated 2026-12-09T09:34:24Z); applied snapshot mcap_snapshot_20261209_092908; latest scan mcap_snapshot_20261209_092908 (2500 entries, 25/25 pages, coverage reaches below floor); floor CERE/USDT $1,189,994; fixtures 371.
 - next: wait for bound 2026-12-10T09:29:08Z; then run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply); record snapshot id, coverage, floor, eligible_unseen, new bound; if eligible_unseen>0 and coverage reaches below floor expand per PROMPT.md §2.1 and resume grid with new n, max-cells 660, else state stays AWAITING (grid already complete for current universe; no resume needed).
+
+## Gate check row — 2026-12-10T09:52Z
+- now: 2026-12-10T09:52:06Z > bound 2026-12-10T09:29:08.594146Z → gate OPEN; fetch completed once (no --apply) via --apply-from on frozen snapshot mcap_snapshot_20261210_095206.
+- fetch: snapshot mcap_snapshot_20261210_095206 (2500 entries, 25/25 pages, lowest covered rank 2500, $1,196,701); coverage reaches below floor.
+- expansion: eligible_unseen=0; no apply. Universe remains 365 symbols; floor now P2P/USDT $1,211,094.
+- new bound: 2026-12-11T09:52:06.846015Z. State AWAITING_NEW_ELIGIBLE_CANDIDATES (eligible_unseen=0 after scan).
+- grid: FULLY COMPLETE — 24,222/24,288 cells, all_symbols_processed=true, next_cell=None, stopped=false. No grid resume needed.
+- tests: 273 passed (last verified 2026-12-10T09:24Z). 52 stored cells with net PF>1 (full-sample only); no credible candidates. Negative results preserved.
+- next: wait for bound 2026-12-11T09:52:06Z; then run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply); record snapshot id, coverage, floor, eligible_unseen, new bound; if eligible_unseen>0 and coverage reaches below floor expand per PROMPT.md §2.1 and resume grid with new n, max-cells 660, else state stays AWAITING (grid already complete for current universe; no resume needed).
