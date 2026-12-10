@@ -1,6 +1,6 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Handoff updated:** 2026-12-10T12:09Z. Prior offline gate check COMPLETED this pass (row `2026-12-10T12:09Z` in `NEXT_AGENT_TASK.md`). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5, §3.4), `NEXT_AGENT_TASK.md` (last gate-check row, 2026-12-10T12:09Z), `universe/last_scan.json` and `universe/mcap_rank.json` first.
+**Handoff updated:** 2026-12-10T12:31Z. Prior offline gate check COMPLETED this pass (row `2026-12-10T12:31Z` in `NEXT_AGENT_TASK.md`). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5, §3.4), `NEXT_AGENT_TASK.md` (last gate-check row, 2026-12-10T12:31Z), `universe/last_scan.json` and `universe/mcap_rank.json` first.
 ## 1. Status at handoff (verified 2026-12-10T12:09Z)
 
 - **Gate:** bound `2026-12-11T09:52:06.846015+00:00` NOT elapsed (~21h42m remaining at 2026-12-10T12:09:36Z). `gate_status` (scripts.refresh_gate, verified 2026-12-10T12:09:36Z) = eligible=False. Offline-only until bound elapses. No provider calls, no `--apply`. The fetch that opened the previous bound already ran once on 2026-12-10T09:52:06Z (snapshot `mcap_snapshot_20261210_095206`); do not re-run it before the new bound.
