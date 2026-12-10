@@ -1,19 +1,28 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Handoff updated:** 2026-12-09T18:56Z (offline gate re-check completed; bound not elapsed). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5), `NEXT_AGENT_TASK.md`, `universe/last_scan.json` and `universe/mcap_rank.json` first.
+**Handoff updated:** 2026-12-10T08:23Z. Prior task (offline gate check from the 2026-12-09T18:56Z handoff) COMPLETED this pass. Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5, §3.4), `NEXT_AGENT_TASK.md` (last gate-check row, 2026-12-10T08:23Z), `universe/last_scan.json` and `universe/mcap_rank.json` first.
 
-## 1. Status at handoff
+## 1. Status at handoff (verified 2026-12-10T08:23Z)
 
-- **Gate:** bound `2026-12-10T09:29:08.594146+00:00` NOT elapsed (~14h33m remaining at handoff). Offline-only until elapsed. No provider calls, no --apply.
-- **Grid:** 24,222/24,288 completed cells; all_symbols_processed=true; 365 symbols; no resume needed.
-- **Tests:** pytest not available in this environment; last verified 273 passed, 0 failed (2026-12-09T10:46Z).
-- **State:** AWAITING_NEW_ELIGIBLE_CANDIDATES. eligible_unseen=0; coverage_reaches_below_floor=true; floor CERE/USDT $1,189,994.
-- All processed cells net PF < 1 (max ~1.04); no credible candidates. Negative results preserved.
+- **Gate:** bound `2026-12-10T09:29:08.594146+00:00` NOT elapsed (~1h06m remaining at handoff). `gate_status` (scripts.refresh_gate) = eligible=False. Offline-only until bound elapses. No provider calls, no `--apply`.
+- **Grid:** 24,222/24,288 completed cells; all_symbols_processed=true; next_cell=None; stopped=false. No resume needed for current universe.
+- **Universe/state:** 365 symbols; state AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; coverage_reaches_below_floor=true; floor CERE/USDT $1,189,994; applied/latest scan snapshot `mcap_snapshot_20261209_092908` (2500 entries, 25/25 pages); fixtures 371.
+- **Tests:** `PYTHONPATH=. python3 -m pytest tests/ -q` → **273 passed in 108.95s, 0 failed** (verified 2026-12-10T08:22Z). Note: pytest/numpy/pandas were absent in this environment and were pip-installed (`--user`) to run them; a fresh environment may need the same.
+- **Correction (read this):** prior rows claimed "all net PF < 1 (max ~1.04)". A read-only scan this pass of all 24,222 on-disk cell `summary.json` files found **52 cells (0.21%) with stored net_profit_factor > 1**, max 2.2274 (BABYDOGE/USDT P50_55, 7 trades); 42 of those have trade_count ≥ 30 and stored sharpe_ratio > 0. Stored summaries are full-sample (`oos_fraction=null`), so none meets the credible-candidate gate (net OOS PF > 1, net OOS Sharpe > 0, ≥30 OOS trades, PF > 1 under 2× costs — PROMPT.md §3.4 / `scripts/candidate_check.py`). **Do not promote any cell on stored-PF evidence.** 99.79% of cells have net PF ≤ 1; negative results preserved. On-disk aggregate `summary.json`/`per_pair.json`/`per_symbol.json` in the grid dir are stale (275 symbols / 18,150 cells) vs progress.json (24,222 cells) — do not cite them as current totals.
 
-## 2. Your task (measurable, one item)
+## 2. Your task (one measurable item)
 
-1. If now < 2026-12-10T09:29:08.594146+00:00: offline-only. Append one gate-check row to NEXT_AGENT_TASK.md (grid progress, bound remaining, state). Grid is complete — no grid resume needed. Do not call provider. Update this file.
-2. If now >= bound: run exactly once `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`). Record snapshot id, coverage, floor, eligible_unseen, new bound. If eligible_unseen>0 and coverage reaches below floor: expand per PROMPT.md §2.1, apply mcap_rank.json, resume grid with new n, max-cells 660. Else state stays AWAITING (grid already complete; no resume needed).
-3. Run tests: `PYTHONPATH=. python3 -m pytest tests/ -q` (expect 273 passed, 0 failed). Preserve negative results.
+1. **If now < 2026-12-10T09:29:08.594146+00:00:** offline-only. Append one gate-check row to `NEXT_AGENT_TASK.md` (grid progress, bound remaining, state, tests status). Grid is complete — no resume. Do not call any provider. Update this file with the new timestamp/state.
+2. **If now ≥ bound:** run exactly once `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`). Record snapshot id, coverage (pages/entries/lowest rank & mcap), floor, eligible_unseen count, and new bound in `NEXT_AGENT_TASK.md` + this file. If eligible_unseen > 0 AND coverage reaches below floor: expand per PROMPT.md §2.1 (append-only, market-cap descending), apply to `universe/mcap_rank.json`, then resume grid with the new n and `--max-cells 660`. Else: state stays AWAITING (grid already complete for current universe; no resume needed).
+3. Run tests: `PYTHONPATH=. python3 -m pytest tests/ -q` (expect 273 passed, 0 failed; install pytest/numpy/pandas `--user` first if missing). Preserve all negative/blocked results; never select a winner on these full-sample summaries.
 
-Validation: `PYTHONPATH=. python3 -c "import json; from scripts.refresh_gate import gate_status; print(gate_status(json.load(open('universe/last_scan.json'))))"`; read progress.json; read last_scan.json and mcap_rank.json.
+## 3. Validation commands
+
+```bash
+PYTHONPATH=. python3 -c "import json; from scripts.refresh_gate import gate_status; print(gate_status(json.load(open('universe/last_scan.json'))))"
+python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress.json')); print(p['completed_cells'], p['all_symbols_processed'], p['next_cell'])"
+cat universe/last_scan.json
+PYTHONPATH=. python3 -m pytest tests/ -q
+```
+
+Historical research only; no live/paper trading, no paid services, no provider calls before the bound (AGENTS.md / PROMPT.md §2.1.5).
