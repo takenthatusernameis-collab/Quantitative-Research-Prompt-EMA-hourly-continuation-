@@ -1,16 +1,16 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-**Handoff updated:** 2026-12-11T19:15Z. Last completed pass: offline gate check (row `2026-12-11T19:15Z` in `NEXT_AGENT_TASK.md`). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5, §3.4), `NEXT_AGENT_TASK.md` (last three rows, 2026-12-11T18:03Z, 18:20Z and 19:15Z), `universe/last_scan.json` and `universe/mcap_rank.json` first.
+**Handoff updated:** 2026-12-11T19:55Z. Last completed pass: offline gate check (row `2026-12-11T19:55Z` in `NEXT_AGENT_TASK.md`). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5, §3.4), `NEXT_AGENT_TASK.md` (last three rows, 2026-12-11T18:03Z, 18:20Z and 19:55Z), `universe/last_scan.json` and `universe/mcap_rank.json` first.
 
-## 1. Status at handoff (verified 2026-12-11T19:15Z)
+## 1. Status at handoff (verified 2026-12-11T19:55Z)
 
-- **Gate: CLOSED.** Bound `2026-12-12T16:58:23.951388+00:00` NOT elapsed (~21h43m remaining at 2026-12-11T19:15Z). `gate_status` (scripts.refresh_gate, verified 2026-12-11T18:53Z) = eligible=False. Offline-only until the bound elapses: **no provider calls, no `--apply`, and do not re-run the fetch.**
+- **Gate: CLOSED.** Bound `2026-12-12T16:58:23.951388+00:00` NOT elapsed (~21h03m remaining at 2026-12-11T19:55Z). `gate_status` (scripts.refresh_gate, verified 2026-12-11T19:55Z) = eligible=False. Offline-only until the bound elapses: **no provider calls, no `--apply`, and do not re-run the fetch.**
 - **Why no fetch:** the fetch for the previous elapsed bound already ran exactly once at 2026-12-11T16:58:23Z and produced snapshot `mcap_snapshot_20261211_165823`; it was recorded offline at 2026-12-11T17:57Z via `fetch_mcap_snapshot.py --apply-from` (see 18:03Z row). The earlier 16:56Z row ("network unavailable, no snapshot") is **superseded** — do not retry on its basis.
 - **Latest scan / universe:** state AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; coverage_reaches_below_floor=true; 365 symbols in `universe/mcap_rank.json` (unchanged; applied snapshot `mcap_snapshot_20261209_092908`); latest scan `mcap_snapshot_20261211_165823` (2500 entries, 25/25 pages, lowest covered rank 2500 at $1,168,040); expansion floor P2P/USDT $1,191,827 (fixture-resolved Sentinel P2P entry in the fresh snapshot — the rank-1500 "P2P Protocol" entry is a different asset; SHR/USDT and NS/USDT unmatched in the fresh snapshot); fixtures 371.
 - **Grid:** 24,222 completed cells in `results/20261022_134500_grid/progress.json`; all_symbols_processed=true; next_cell=None; stopped=false, stop_reason=null. Grid is complete for the current universe — no resume needed unless a future expansion adds symbols.
-- **Tests:** `PYTHONPATH=. python3 -m pytest tests/ -q` → **273 passed in 61.68s, 0 failed** (verified 2026-12-11T19:15Z; install pytest/numpy/pandas `--user` first if missing in a fresh environment).
+- **Tests:** `PYTHONPATH=. python3 -m pytest tests/ -q` → **273 passed in 60.58s, 0 failed** (verified 2026-12-11T19:55Z; install pytest/numpy/pandas `--user` first if missing in a fresh environment).
 - **Correction:** a read-only scan of all 24,222 on-disk cell `summary.json` files found **52 cells (0.21%) with stored net_profit_factor > 1**, max 2.227366213741068 (BABYDOGE/USDT P50_55, 7 trades; earlier rows transposed digits as 2.2273632137 — use the exact value); 42 of those have trade_count ≥ 30 and stored sharpe_ratio > 0. Stored summaries are full-sample (`oos_fraction=null`), so none meets the credible-candidate gate (net OOS PF > 1, net OOS Sharpe > 0, ≥30 OOS trades, PF > 1 under 2× costs — PROMPT.md §3.4 / `scripts/candidate_check.py`). **Do not promote any cell on stored-PF evidence.** 99.79% of cells have net PF ≤ 1; negative results preserved. On-disk aggregate `summary.json`/`per_pair.json`/`per_symbol.json` in the grid dir are stale (275 symbols / 18,150 cells) vs progress.json (24,222 cells) — do not cite them as current totals.
-- **Uncommitted state:** `NEXT_AGENT_TASK.md` (18:03Z + 18:20Z + 19:15Z rows) and `universe/last_scan.json` (17:57Z recording) are modified in the working tree — preserve them, do not revert. The snapshot file `universe/mcap_snapshot_20261211_165823.json` itself is tracked.
+- **Uncommitted state:** `NEXT_AGENT_TASK.md` (18:03Z + 18:20Z + 19:15Z + 19:55Z rows) and `universe/last_scan.json` (17:57Z recording) are modified in the working tree — preserve them, do not revert. The snapshot file `universe/mcap_snapshot_20261211_165823.json` itself is tracked.
 
 ## 2. Your task (one measurable item)
 
@@ -28,3 +28,5 @@ PYTHONPATH=. python3 -m pytest tests/ -q
 ```
 
 Historical research only; no live/paper trading, no paid services, no provider calls before the bound or more than once per bound (AGENTS.md / PROMPT.md §2.1.5). Never label a current-universe snapshot as point-in-time historical truth or confirmatory evidence.
+
+(End of file - total 30 lines)
