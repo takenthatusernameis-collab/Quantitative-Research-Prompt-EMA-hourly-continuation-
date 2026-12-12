@@ -1,30 +1,22 @@
-# INITIAL_TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
+Resume the EMA hourly continuation universe-refresh gate.
 
-**Handoff updated:** 2026-12-12T11:03:15Z. Last completed pass: offline gate check (row `2026-12-12T11:03Z` in `NEXT_AGENT_TASK.md`, superseding the 10:51Z row). Read `README.md`, `AGENTS.md`, `PROMPT.md` (§2.1.2, §2.1.5, §3.4), `NEXT_AGENT_TASK.md` (last rows), `universe/last_scan.json` and `universe/mcap_rank.json` first.
+**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md`.
 
-## 1. Status at handoff (verified 2026-12-12T11:03:15Z)
+**Current state (as of 2026-12-12T11:25:00Z):**
+- Gate `next_eligible_refresh_at` = `2026-12-12T16:58:23.951388+00:00`. NOT ELIGIBLE until then (~5h33m remaining). Verified via direct read of `universe/last_scan.json` (JSON valid, file unchanged) and independent time comparison at env time `2026-12-12T11:24:59Z`. Gate status re-derived via `scripts.refresh_gate.gate_status(state)` (PYTHONPATH=.): eligible=false, bound=`2026-12-12T16:58:23.951388+00:00`, reason="the 24 h refresh bound has not elapsed yet". State unchanged: snapshot_id=`mcap_snapshot_20261211_165823`, scanned_at=`2026-12-11T16:58:23.951388+00:00`, universe_n=365, expansion_floor=`P2P/USDT` $1,191,827, eligible_unseen_below_floor_count=0, batch_selected=[].
+- State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261211_165823`, snapshot_path `universe/mcap_snapshot_20261211_165823.json`, scanned_at `2026-12-11T16:58:23.951388+00:00`, recorded_at `2026-12-11T17:57:05.723677+00:00`, snapshot_source `CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)`.
+- Coverage: pages_requested=25, pages_fetched=25, all_requested_pages_returned=true, entries_count=2500, lowest_rank_covered=2500, lowest_market_cap_usd=1168040, coverage_reaches_below_floor=true.
+- Universe_n=365, expansion floor `P2P/USDT` $1,191,827, eligible_unseen_below_floor_count=0, batch_selected=[].
+- Baseline grid `results/20261022_134500_grid` complete (24222/24222 cells, 365 symbols × 66 pairs, all_symbols_processed=true, stopped=false, next_cell=null). Git tree clean (`git status --short` empty, `git diff --stat` empty).
+- Fixtures: 372 files in `data/fixtures/` (verified this pass).
+- Tests: 273 passed in 82.44s (verified 2026-12-12T11:25Z).
 
-- **Gate: CLOSED.** Bound `2026-12-12T16:58:23.951388+00:00` NOT elapsed (~5h55m remaining at 2026-12-12T11:03Z). `gate_status` (scripts.refresh_gate, verified 2026-12-12T11:02:19.563229+00:00) = eligible=False. Offline-only until the bound elapses: **no provider calls, no `--apply`, and do not re-run the fetch.**
-- **Why no fetch:** the fetch for the previous elapsed bound already ran exactly once at 2026-12-11T16:58:23Z and produced snapshot `mcap_snapshot_20261211_165823`; it was recorded offline at 2026-12-11T17:57Z via `fetch_mcap_snapshot.py --apply-from` (see 18:03Z row). The earlier 16:56Z row ("network unavailable, no snapshot") is **superseded** — do not retry on its basis.
-- **Latest scan / universe:** state AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; coverage_reaches_below_floor=true; 365 symbols in `universe/mcap_rank.json` (unchanged; applied snapshot `mcap_snapshot_20261209_092908`, updated 2026-12-09T09:34:24Z); latest scan `mcap_snapshot_20261211_165823` (2500 entries, 25/25 pages, lowest covered rank 2500 at $1,168,040); expansion floor P2P/USDT $1,191,827 (fixture-resolved Sentinel P2P entry in the fresh snapshot — the rank-1500 "P2P Protocol" entry is a different asset; SHR/USDT and NS/USDT unmatched in the fresh snapshot; re-verified offline this pass via `included_market_caps`/`expansion_floor`/`select_expansion_candidates(snapshot, symbols, floor_mcap)`); fixtures 371 (verified this pass in `data/fixtures`).
-- **Grid:** 24,222 completed cells in `results/20261022_134500_grid/progress.json`; all_symbols_processed=true; next_cell=None; stopped=false, stop_reason=null. Grid is complete for the current universe — no resume needed unless a future expansion adds symbols.
-- **Tests:** `PYTHONPATH=. python3 -m pytest tests/ -q` → **273 passed in 83.98s, 0 failed** (verified this pass, 2026-12-12T11:03Z; install pytest/numpy/pandas `--user` first if missing in a fresh environment).
-- **Correction (carried, not re-scanned this pass):** a read-only scan of all 24,222 on-disk cell `summary.json` files found **52 cells (0.21%) with stored net_profit_factor > 1**, max 2.227366213741068 (BABYDOGE/USDT P50_55, 7 trades; earlier rows transposed digits as 2.2273632137 — use the exact value); 42 of those have trade_count ≥ 30 and stored sharpe_ratio > 0. Stored summaries are full-sample (`oos_fraction=null`), so none meets the credible-candidate gate (net OOS PF > 1, net OOS Sharpe > 0, ≥30 OOS trades, PF > 1 under 2× costs — PROMPT.md §3.4 / `scripts/candidate_check.py`). **Do not promote any cell on stored-PF evidence.** 99.79% of cells have net PF ≤ 1; negative results preserved. On-disk aggregate `summary.json`/`per_pair.json`/`per_symbol.json` in the grid dir are stale (275 symbols / 18,150 cells) vs progress.json (24,222 cells) — do not cite them as current totals.
-- **Uncommitted state (this pass):** working tree was clean at pass start; this pass modifies only `NEXT_AGENT_TASK.md` (new 11:03Z row), this file, and `TASK_FOR_NEXT_AGENT.md` — preserve them, do not revert. `universe/last_scan.json` (17:57Z recording on 2026-12-11) was unchanged this pass. The snapshot file `universe/mcap_snapshot_20261211_165823.json` itself is tracked.
+**What to do:**
+1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-12T16:58:23.951388+00:00`).
+2. If still not eligible: do nothing but record the offline check in `NEXT_AGENT_TASK.md`, update this handoff if needed, and await the scheduler wakeup. No provider calls.
+3. If eligible: run at most one 25-page snapshot pass (`PYTHONPATH=. timeout 900 python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`), recompute the floor, inspect the below-floor band, update `universe/last_scan.json`, then review any new candidate(s) for fixture/grid coverage before any `--apply`. Do NOT apply without coverage.
+4. Never: rerun grids, fetch candles, change costs/fills, or blur confirmatory vs exploratory.
 
-## 2. Your task (one measurable item)
+**Constraints:** historical research only; no orders/live/paper trading; preserve EMA signal/fill/cost assumptions; no fixtures as market evidence; separate exploratory from confirmatory; preserve negative/blocked results; follow AGENTS.md gate policy.
 
-1. **If now < 2026-12-12T16:58:23.951388+00:00:** offline-only. Append one gate-check row to `NEXT_AGENT_TASK.md` (bound remaining, `gate_status`, grid progress, state, tests result). Grid is complete — no resume. Make no provider calls and no `--apply`. Update this file and `TASK_FOR_NEXT_AGENT.md` with the new timestamp/state.
-2. **If now ≥ bound:** run exactly once `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`). Record snapshot id, coverage (pages/entries/lowest rank & mcap), floor, eligible_unseen count, and new bound in `NEXT_AGENT_TASK.md` + this file. If eligible_unseen > 0 AND coverage reaches below floor: expand per PROMPT.md §2.1 (append-only, market-cap descending), apply to `universe/mcap_rank.json`, then resume grid with the new n and `--max-cells 660`. Else: state stays AWAITING (grid already complete for current universe; no resume needed). Never fetch more than once per bound.
-3. Run tests: `PYTHONPATH=. python3 -m pytest tests/ -q` (expect 273 passed, 0 failed; install pytest/numpy/pandas `--user` first if missing). Preserve all negative/blocked results; never select a winner on these full-sample summaries.
-
-## 3. Validation commands
-
-```bash
-PYTHONPATH=. python3 -c "import json; from scripts.refresh_gate import gate_status; print(gate_status(json.load(open('universe/last_scan.json'))))"
-python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress.json')); print(p['completed_cells'], p['all_symbols_processed'], p['next_cell'])"
-cat universe/last_scan.json
-PYTHONPATH=. python3 -m pytest tests/ -q
-```
-
-Historical research only; no live/paper trading, no paid services, no provider calls before the bound or more than once per bound (AGENTS.md / PROMPT.md §2.1.5). Never label a current-universe snapshot as point-in-time historical truth or confirmatory evidence.
+**Wakeup:** Schedule a wakeup for ~5 min after the gate opens (i.e., `2026-12-12T16:58:23.951388Z` + 5 min ≈ `2026-12-12T17:03:23Z`).
