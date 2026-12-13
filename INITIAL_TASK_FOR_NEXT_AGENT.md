@@ -16,6 +16,8 @@ Resume the EMA hourly continuation universe-refresh gate.
 - Live pass executed this session (the prior task's eligible branch): the bound `2026-12-12T16:58:23.951388+00:00` had elapsed; one 25-page pass ran (`PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`; the task's `timeout 900` could not bound the pass because the script's built-in pacing needs ~17 min). Snapshot `mcap_snapshot_20261213_010429.json`; state AWAITING_NEW_ELIGIBLE_CANDIDATES, eligible_unseen=0, batch_selected=[]; no `--apply` (universe/mcap_rank.json unchanged, 365 symbols).
 - Offline gate check recorded: row `2026-12-13T01:40Z` appended to `NEXT_AGENT_TASK.md` (live 25-page pass executed; no retry).
 
+- Offline gate check recorded this pass (2026-12-13T02:05Z): eligible=false, bound=2026-12-14T01:04:29.313827+00:00; no provider calls; no apply; no grid work. Wakeup scheduled for 2026-12-14T01:05:33Z.
+
 **What to do:**
 1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-14T01:04:29.313827+00:00`).
 2. If still not eligible: record the offline check in `NEXT_AGENT_TASK.md`, update this handoff if needed, and await the scheduler wakeup. No provider calls.

@@ -973,3 +973,7 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - fixtures: 372 files in data/fixtures (incl. fetch_manifest.json) = 371 CSVs on disk, unchanged.
 - tests: `PYTHONPATH=. python3 -m pytest tests/ -q` → 273 passed in 136.03s, 0 failed (deps pytest/pandas/numpy installed in this environment during this session).
 - next: next eligible refresh bound 2026-12-14T01:04:29.313827+00:00 (24 h after the 2026-12-13T01:04:29.313827Z pass); at/after that bound run at most one 25-page snapshot pass (no --apply), recompute floor, inspect the below-floor band, review any new candidate(s) for fixture/grid coverage; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor; do not apply without coverage.
+
+## Gate check row — 2026-12-13T02:05Z
+- now=2026-12-13T02:05:10Z; eligible=false; bound=2026-12-14T01:04:29.313827+00:00; reason="the 24 h refresh bound 2026-12-14T01:04:29.313827+00:00 has not elapsed yet".
+- No provider calls; no apply; no grid work. Awaiting bound 2026-12-14T01:04:29.313827Z.
