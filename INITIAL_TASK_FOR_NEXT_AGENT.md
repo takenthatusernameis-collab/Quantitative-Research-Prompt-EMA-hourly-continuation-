@@ -1,9 +1,9 @@
 Resume the EMA hourly continuation universe-refresh gate.
 
-**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-13T17:28Z`).
+**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-13T17:47Z`).
 
-**Current state (as of 2026-12-13T17:28Z; this turn's pass complete):**
-- Gate `next_eligible_refresh_at` = `2026-12-14T01:04:29.313827+00:00`. NOT ELIGIBLE until then (~7h42m remaining at 17:22Z). Re-verified via `scripts.refresh_gate.gate_status` on `universe/last_scan.json` (PYTHONPATH=.): eligible=false, bound=`2026-12-14T01:04:29.313827+00:00`, reason="the 24 h refresh bound 2026-12-14T01:04:29.313827+00:00 has not elapsed yet" (at 2026-12-13T17:22:06.050531+00:00; same result as the 16:58Z row). Detailed gate row `2026-12-13T17:28Z` appended to `NEXT_AGENT_TASK.md`; no provider calls, no `--apply`, no grid work this turn. Prior row `2026-12-13T17:03Z` (at 16:58:13Z) also recorded in `NEXT_AGENT_TASK.md`.
+**Current state (as of 2026-12-13T17:47Z; this turn's pass complete):**
+- Gate `next_eligible_refresh_at` = `2026-12-14T01:04:29.313827+00:00`. NOT ELIGIBLE until then (~7h17m remaining at 17:47Z). Re-verified via `scripts.refresh_gate.gate_status` on `universe/last_scan.json` (PYTHONPATH=.): eligible=false, bound=`2026-12-14T01:04:29.313827+00:00`, reason="the 24 h refresh bound 2026-12-14T01:04:29.313827+00:00 has not elapsed yet" (at 2026-12-13T17:47:02.823707+00:00; same result as the 17:28Z row). Detailed gate row `2026-12-13T17:47Z` appended to `NEXT_AGENT_TASK.md`; no provider calls, no `--apply`, no grid work this turn. Prior row `2026-12-13T17:28Z` (at 17:22:06Z) also recorded in `NEXT_AGENT_TASK.md`.
 - State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261213_010429`, snapshot_path `universe/mcap_snapshot_20261213_010429.json`, snapshot_source `CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)`.
 - Coverage: pages_requested=25, pages_fetched=25, all_requested_pages_returned=true, entries_count=2500, lowest_rank_covered=2500, lowest_market_cap_usd=1206358, coverage_reaches_below_floor=true (lowest $1,206,358 < floor $1,209,566).
 - Snapshot re-verified offline this pass: `scripts.fetch_mcap_snapshot.included_market_caps(snapshot, symbols, Path('data/fixtures'))`/`expansion_floor(caps)`/`select_expansion_candidates(snapshot, symbols, floor_mcap)` reproduce floor `(1209566, 'NUM/USDT')`, eligible_unseen=[] (0); below-floor band: #2499 MVLLB $1,208,967 and #2500 SN118 $1,206,358, both excluded (no_tradable_kucoin_spot_usdt_pair) → no batch, no `--apply`.
@@ -14,7 +14,7 @@ Resume the EMA hourly continuation universe-refresh gate.
 - Correction (carried, not re-scanned this pass): 52/24,222 stored cells have net PF > 1 (max 2.227366213741068, BABYDOGE/USDT P50_55, 7 trades; 42 with ≥30 trades and stored Sharpe > 0) — full-sample only, none credible without OOS + 2×cost candidate_check; do not promote; grid-dir aggregates stale (275/18,150).
 - Data observation (re-confirmed offline this pass): SHR/USDT and NS/USDT are in the applied universe (mcap_rank.json) but have no entry in the fresh CoinGecko snapshot (unmatched, None mcap; only 2 such symbols).
 - Live pass (prior eligible branch, already done): bound `2026-12-12T16:58:23.951388+00:00` had elapsed; one 25-page pass ran (`PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`) producing snapshot `mcap_snapshot_20261213_010429`; state AWAITING_NEW_ELIGIBLE_CANDIDATES, eligible_unseen=0, batch_selected=[]; no `--apply` (universe unchanged, 365 symbols). Do NOT fetch again until the 2026-12-14 bound.
-- Offline gate check recorded this pass: detailed row `2026-12-13T17:28Z` appended to `NEXT_AGENT_TASK.md` (supersedes the 17:03Z row; same bound, no fetch in between); no provider calls, no apply, no grid work.
+- Offline gate check recorded this pass: detailed row `2026-12-13T17:47Z` appended to `NEXT_AGENT_TASK.md` (supersedes the 17:28Z row; same bound, no fetch in between); no provider calls, no apply, no grid work.
 
 **What to do:**
 1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-14T01:04:29.313827+00:00`).
