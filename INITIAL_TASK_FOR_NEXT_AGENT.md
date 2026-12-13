@@ -2,7 +2,7 @@ Resume the EMA hourly continuation universe-refresh gate.
 
 **Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-13T05:36Z`).
 
-**Current state (as of 2026-12-13T05:36Z; this turn's pass complete):**
+**Current state (as of 2026-12-13T05:48Z; this turn's pass complete):**
 - Gate `next_eligible_refresh_at` = `2026-12-14T01:04:29.313827+00:00`. NOT ELIGIBLE until then (~19h38m remaining at 05:36Z). Re-verified via `scripts.refresh_gate.gate_status` on `universe/last_scan.json` (PYTHONPATH=.): eligible=false, bound=`2026-12-14T01:04:29.313827+00:00`, reason="the 24 h refresh bound 2026-12-14T01:04:29.313827+00:00 has not elapsed yet". Prior pass row `2026-12-13T05:30Z` already appended to `NEXT_AGENT_TASK.md`; no provider calls, no `--apply`, no grid work this turn.
 - State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, snapshot `mcap_snapshot_20261213_010429`, snapshot_path `universe/mcap_snapshot_20261213_010429.json`, snapshot_source `CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)`.
 - Coverage: pages_requested=25, pages_fetched=25, all_requested_pages_returned=true, entries_count=2500, lowest_rank_covered=2500, lowest_market_cap_usd=1206358, coverage_reaches_below_floor=true (lowest $1,206,358 < floor $1,209,566).
