@@ -1344,3 +1344,8 @@ PYTHONPATH=. python scripts/run_grid.py --resume results/20261022_134500_grid --
 - CORRECTION (carried; not re-scanned this pass): 52/24,222 stored cells have net PF > 1 (max 2.227366213741068, BABYDOGE/USDT P50_55, 7 trades; 42 with ≥30 trades and stored Sharpe > 0) — full-sample only, none credible without OOS + 2×cost candidate_check; do not promote; grid-dir aggregates stale (275/18,150).
 - Wakeup: scheduled `wku_2733bdf16001AnGYfdt4YL97Yz` due 2026-12-15T05:19:32Z (~5 min after bound) carried forward (no new wakeup created in this session; the existing wakeup already covers the new bound). If rescheduling in a new session, keep 2026-12-15T05:19:32Z (~5 min after bound 2026-12-15T05:14:32.207616Z).
 - next: wait for bound 2026-12-15T05:14:32.207616Z (wakeup 2026-12-15T05:19:32Z, `wku_2733bdf16001AnGYfdt4YL97Yz`); then run at most one `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no --apply; allow ~17 min pacing, do not kill with short timeout); record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor and fixture/grid coverage exists, else state stays AWAITING. Do not retry more than once per bound.
+
+## Offline gate check 2026-12-14T21:43Z
+- Gate NOT ELIGIBLE: bound 2026-12-15T05:14:32.207616+00:00 not elapsed (now 2026-12-14T21:43:45.965648+00:00).
+- No provider calls, no --apply, no grid work. Tests not rerun this pass (unchanged 273 passed).
+- Awaiting wakeup ~2026-12-15T05:19:32Z then one 25-page snapshot pass if eligible.
