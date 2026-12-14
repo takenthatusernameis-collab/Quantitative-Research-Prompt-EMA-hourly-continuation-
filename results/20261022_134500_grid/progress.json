@@ -1,6 +1,6 @@
 {
   "run_id": "20261022_134500_grid",
-  "timestamp": "20261209_095226",
+  "timestamp": "20261214_053108",
   "symbols": [
     "1INCH/USDT",
     "AAVE/USDT",
@@ -736,7 +736,8 @@
     "TT/USDT",
     "NUM/USDT",
     "NS/USDT",
-    "CERE/USDT"
+    "CERE/USDT",
+    "CWEB/USDT"
   ],
   "n_pairs": 66,
   "n_symbols": 368,
