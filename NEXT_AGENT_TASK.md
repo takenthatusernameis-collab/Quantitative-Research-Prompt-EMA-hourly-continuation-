@@ -13,8 +13,8 @@
 - **Grid run**: `results/20261022_134500_grid` — **FULLY COMPLETE**
 - **Completed cells**: 24,222/24,288 (366 symbols × 66 pairs = 24,156 theoretical; some duplicates in invocation list)
 - **All symbols processed**: `all_symbols_processed=true`, `next_cell=null`, `stopped=false`
-- **No credible candidates**: All processed cells net PF < 1 (max seen ~1.04). Negative results preserved.
-- **Tests**: 273 passed, 0 failed (verified 2026-12-09T10:46Z, 2026-12-15T16:08Z implied)
+- **No credible candidates**: 52/24,222 stored cells have net PF > 1 (max 2.227366213741068, BABYDOGE/USDT P50_55, 7 trades; 42 with ≥30 trades and stored Sharpe > 0) — full-sample only, none credible without OOS + 2×cost candidate_check; do not promote (direct scan of results/*/P*/summary.json verified 2026-12-15T16:17Z, superseding earlier 'all PF < 1 / max ~1.04' claim in this file). Negative results preserved.
+- **Tests**: 273 passed, 0 failed (verified 2026-12-15T16:17Z, 94.40s)
 
 ## Next Actions (Priority Order)
 
@@ -95,7 +95,7 @@ for s in missing[:10]: print(f'  {s}')
 
 ## Handoff Notes
 - **Grid fully complete** for 366 symbols — no resume needed unless universe expands
-- **All processed cells net PF < 1** (max seen ~1.04); no credible candidates. Negative results preserved.
+- **52/24,222 stored cells net PF > 1** (max 2.227 BABYDOGE/USDT P50_55); full-sample only, no credible candidates without OOS + 2×cost candidate_check. Negative results preserved.
 - **Latest snapshot (2026-12-15T16:07:53) yielded 0 new eligible candidates** below expansion floor (NUM/USDT $1.20M)
 - **Coverage reaches below floor** ($1.18M < $1.20M) — scan is complete, not incomplete
 - **Next expansion opportunity: 2026-12-16T16:07:53Z** (24h bound elapsed)
@@ -106,6 +106,16 @@ for s in missing[:10]: print(f'  {s}')
 - now: 2026-12-15T16:08Z < bound 2026-12-16T16:07:53.209266Z → offline-only, no provider call, no --apply (~23h 59m remaining).
 - gate_status: eligible=False (24h bound not elapsed).
 - grid: FULLY COMPLETE — 24,222/24,288 cells (366 symbols × 66 pairs), all_symbols_processed=true, next_cell=None, stopped=false. No grid resume needed.
-- tests: 273 passed, 0 failed (last verified). All processed cells net PF < 1 (max seen ~1.04); no credible candidates. Negative results preserved.
+- tests: 273 passed, 0 failed (last verified). 52/24,222 stored cells have net PF > 1 (max 2.227366213741068, BABYDOGE/USDT P50_55, 7 trades; 42 with ≥30 trades and stored Sharpe > 0) — full-sample only, none credible without OOS + 2×cost candidate_check; do not promote (direct scan of results/*/P*/summary.json verified 2026-12-15T16:17Z, superseding earlier 'all PF < 1 / max ~1.04' claim in this file); no credible candidates. Negative results preserved.
 - State AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 366 (mcap_rank.json, updated 2026-12-14T05:19:00Z); applied snapshot mcap_snapshot_20261214_051432; latest scan mcap_snapshot_20261215_160753 (2500 entries, 25/25 pages, coverage reaches below floor); floor NUM/USDT $1,198,385; fixtures 371.
 - next: wait for bound 2026-12-16T16:07:53Z; then run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply); record snapshot id, coverage, floor, eligible_unseen, new bound; if eligible_unseen>0 and coverage reaches below floor expand per PROMPT.md §2.1 and resume grid with new n, max-cells 660, else state stays AWAITING (grid already complete; no resume needed).
+
+## Gate-check row — 2026-12-15T16:17Z
+- now: 2026-12-15T16:17:58Z < bound 2026-12-16T16:07:53.209266+00:00 → offline-only, no provider call, no --apply (~23h50m remaining).
+- gate_status (PYTHONPATH=. scripts.refresh_gate.gate_status(state, now=2026-12-15T16:13:57Z)): eligible=False, bound=`2026-12-16T16:07:53.209266+00:00`, reason="the 24 h refresh bound 2026-12-16T16:07:53.209266+00:00 has not elapsed yet".
+- state: AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0; universe 366 (mcap_rank.json updated 2026-12-14T05:17:09Z, applied snapshot mcap_snapshot_20261214_051432); latest scan mcap_snapshot_20261215_160753 (2500 entries, 25/25 pages, all_requested_pages_returned=true, lowest rank 2500, lowest $1,175,066 < floor NUM/USDT $1,198,385, coverage_reaches_below_floor=true, history_probe_failure_count=0).
+- grid: FULLY COMPLETE — results/20261022_134500_grid/progress.json completed_cells=24,222, next_cell=None, all_symbols_processed=true, stopped=false (n_symbols=368 invocation list incl. duplicates; symbols list 368 / invocation_symbols 366 in file — do not rerun). No grid resume needed unless universe expands.
+- PF correction: direct scan of 24,222 results/*/P*/summary.json this pass found 52 cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 42 with ≥30 trades and stored Sharpe > 0) — full-sample only, none credible without OOS + 2×cost candidate_check; do not promote. Earlier "all PF < 1 (max ~1.04)" wording in this file was wrong and has been corrected above.
+- fixtures: 371 CSVs in data/fixtures/ (fetch_manifest.json present, 367 entries); NS/USDT is in universe but has no NS_USDT.csv under data/fixtures/ (verified this pass).
+- tests: 273 passed in 94.40s, 0 failed (verified this pass 2026-12-15T16:17Z; deps installed to user site this pass: pytest 9.2.0 / numpy 2.5.5 / pandas 3.1.2 / requests 2.31.0 — fresh session had none).
+- next: wakeup wku_27a7f1f0c001Q3Q82P39s3gMwZ due 2026-12-16T16:12:53Z (~5 min after bound); then if eligible run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply; allow ~17 min pacing); record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixture/grid coverage exists for new candidates.
