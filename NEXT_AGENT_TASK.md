@@ -172,10 +172,25 @@ for s in missing[:10]: print(f'  {s}')
 
 ## Gate-check row — 2026-12-16T08:07Z
 - now: 2026-12-16T08:08:42Z < bound 2026-12-16T16:07:53.209266+00:00 → offline-only, no provider call, no --apply, no grid work (~7h59m remaining).
-- gate_status (PYTHONPATH=. scripts.refresh_gate.gate_status(last_scan, now=2026-12-16T08:08:42.330464+00:00)): eligible=False, bound=`2026-12-16T16:07:53.209266+00:00`, reason="the 24 h refresh bound 2026-12-16T16:07:53.209266+00:00 has not elapsed yet".
+- gate_status (PYTHONPATH=. scripts.refresh_gate.gate_status(state, now=2026-12-16T08:08:42.330464+00:00)): eligible=False, bound=`2026-12-16T16:07:53.209266+00:00`, reason="the 24 h refresh bound 2026-12-16T16:07:53.209266+00:00 has not elapsed yet".
 - state: AWAITING_NEW_ELIGIBLE_CANDIDATES; eligible_unseen=0, batch_selected=[]; universe 366 (mcap_rank.json updated_at=2026-12-14T05:17:09.192131Z, snapshot_id=mcap_snapshot_20261214_051432, last5 TT/USDT, NUM/USDT, NS/USDT, CERE/USDT, CWEB/USDT); latest scan mcap_snapshot_20261215_160753 (2500 entries, 25/25 pages, all_requested_pages_returned=true, lowest rank 2500, lowest $1,175,066 < floor NUM/USDT $1,198,385, coverage_reaches_below_floor=true).
-- grid: FULLY COMPLETE — results/20261022_134500_grid/progress.json completed_cells=24222, next_cell=None, all_symbols_processed=true, stopped=false (n_symbols=368 invocation list incl. duplicates; invocation_symbols=366). No grid resume needed unless universe expands. Do NOT rerun.
+- grid: FULLY COMPLETE — results/20261022_134500_grid/progress.json completed_cells=24222, next_cell=null, all_symbols_processed=true, stopped=false (n_symbols=368 invocation list incl. duplicates; invocation_symbols=366). No grid resume needed unless universe expands. Do NOT rerun.
 - PF: 52/24,222 stored cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 42 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 - fixtures: 371 CSVs in data/fixtures/; fetch_manifest.json present (367 entries); NS/USDT is in universe but has no NS_USDT.csv (only universe symbol missing a fixture).
 - tests: 273 passed in 147.55s, 0 failed (PYTHONPATH=. python3 -m pytest tests -q, verified this pass 2026-12-16T08:07Z).
 - next: wakeup wku_27a82d93b001YmiXq5JMHkXnI7 due 2026-12-16T16:12:53Z (~5 min after bound); then if eligible run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply; allow ~17 min pacing); record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixture/grid coverage exists for new candidates.
+
+## Gate-check row — 2026-12-16T18:55Z
+- now: 2026-12-16T18:55:33Z (gate verified) >= bound 2026-12-16T16:07:53.209266+00:00 → gate eligible; ran exactly one 25-page dry-run fetch (no --apply).
+- gate_status (PYTHONPATH=. scripts.refresh_gate.gate_status(state, now=2026-12-16T18:55:33.149527+00:00)): eligible=True, bound=`2026-12-16T16:07:53.209266+00:00`, reason="the 24 h refresh bound 2026-12-16T16:07:53.209266+00:00 has elapsed".
+- Snapshot `mcap_snapshot_20261216_185532` fetched 2026-12-16T18:55:32.584114Z: 2500 entries, 25/25 pages, all_requested_pages_returned=true, lowest rank 2500, lowest $1,148,730.
+- Floor moved: CWEB/USDT $1,171,778 (was NUM/USDT $1,198,385) — lowest included mcap re-read from fresh snapshot.
+- coverage_reaches_below_floor=true ($1,148,730 < $1,171,778) — scan is complete, not incomplete.
+- eligible_unseen_below_floor_count=0 → no new eligible candidates; state stays AWAITING_NEW_ELIGIBLE_CANDIDATES.
+- Dry run only (no --apply): universe/mcap_rank.json unchanged (366 symbols, applied snapshot mcap_snapshot_20261214_051432).
+- next_eligible_refresh_at=2026-12-17T18:55:32.584114+00:00 (24 h from this pass).
+- Grid: FULLY COMPLETE — results/20261022_134500_grid/progress.json completed_cells=24222, next_cell=null, all_symbols_processed=true, stopped=false (n_symbols=368 invocation list incl. duplicates; invocation_symbols=366). No grid resume needed unless universe expands. Do NOT rerun.
+- PF: 52/24,222 stored cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 42 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
+- fixtures: 371 CSVs in data/fixtures/; fetch_manifest.json present (367 entries); NS/USDT is the only universe symbol with no data/fixtures/NS_USDT.csv.
+- tests: last verified 273 passed, 0 failed (2026-12-16T08:07Z); no code changed this pass, no rerun needed.
+- next: wait for bound 2026-12-17T18:55:32Z; then run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply; allow ~17 min pacing); record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixture/grid coverage exists for new candidates; else state stays AWAITING.
