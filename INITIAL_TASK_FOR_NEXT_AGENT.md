@@ -15,6 +15,7 @@ Resume the EMA hourly continuation universe-refresh gate.
 - Tests: 273 passed in 144.70s, 0 failed (`PYTHONPATH=. python3 -m pytest tests -q`, verified this pass 2026-12-16T07:34Z; prior pass 63.33s).
 - Prior eligible pass (already done, do not repeat): bound 2026-12-15T05:14:32Z elapsed, one 25-page pass ran 2026-12-15T16:07:53Z producing `mcap_snapshot_20261215_160753.json` with eligible_unseen=0; no apply (nothing new to apply). Do NOT fetch again until the 2026-12-16 bound.
 - Offline gate check recorded this pass: detailed row `2026-12-16T07:34Z` appended to `NEXT_AGENT_TASK.md`; no provider calls, no apply, no grid work.
+- Offline gate check re-verified this pass (2026-12-16T07:43Z): `PYTHONPATH=. scripts.refresh_gate.gate_status(state, now=2026-12-16T07:43:49.760312+00:00)` → eligible=False, bound=`2026-12-16T16:07:53.209266+00:00`, reason="the 24 h refresh bound 2026-12-16T16:07:53.209266+00:00 has not elapsed yet"; detailed row `2026-12-16T07:43Z` appended to `NEXT_AGENT_TASK.md`; no provider calls, no apply, no grid work. Tests re-verified: 273 passed in 144.16s, 0 failed (2026-12-16T07:43Z).
 
 **What to do:**
 1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-16T16:07:53.209266+00:00`).
