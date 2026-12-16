@@ -1,6 +1,6 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-16T18:55Z). Offline gate check done: bound 2026-12-16T16:07:53.209266Z HAS ELAPSED; exactly one 25-page dry-run fetch completed (no --apply).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-16T18:58Z). Offline gate check done: bound 2026-12-17T18:55:32.584114Z NOT ELAPSED (now 2026-12-16T18:58:13Z); no provider call, no --apply.
 
 Snapshot `mcap_snapshot_20261216_185532` fetched 2026-12-16T18:55:32.584114Z: 2500 entries, 25/25 pages, lowest rank 2500 ($1,148,730). Floor moved to CWEB/USDT $1,171,778 (was NUM/USDT $1,198,385). coverage_reaches_below_floor=true. eligible_unseen_below_floor_count=0 → no new eligible candidates; state stays AWAITING_NEW_ELIGIBLE_CANDIDATES. Dry run only: universe/mcap_rank.json unchanged (366 symbols, applied snapshot mcap_snapshot_20261214_051432). next_eligible_refresh_at=2026-12-17T18:55:32.584114Z.
 
