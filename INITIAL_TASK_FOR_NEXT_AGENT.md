@@ -1,8 +1,8 @@
 Resume the EMA hourly continuation universe-refresh gate.
 
-**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-16T19:02Z`).
+**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-17T00:19Z`).
 
-**Current state (verified 2026-12-16T19:03Z via direct read of `universe/last_scan.json` and `scripts.refresh_gate.gate_status(state, now=2026-12-16T19:03:15.587152+00:00)`):**
+**Current state (verified 2026-12-17T00:19Z via direct read of `universe/last_scan.json` and `scripts.refresh_gate.gate_status(state, now=2026-12-17T00:22:12.718772+00:00)`):**
 - Gate bound `next_eligible_refresh_at` = `2026-12-17T18:55:32.584114+00:00`. NOT ELIGIBLE until then (~23h52m). No provider calls, no `--apply`, no grid work until the bound elapses.
 - Prior agent task complete: ran exactly one 25-page dry-run fetch (no `--apply`) after bound 2026-12-16T16:07:53Z elapsed → snapshot `mcap_snapshot_20261216_185532` fetched 2026-12-16T18:55:32.584114Z; eligible_unseen=0; state stays AWAITING_NEW_ELIGIBLE_CANDIDATES; `universe/mcap_rank.json` unchanged (366 symbols).
 - State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, eligible_unseen=0, batch_selected=[] (per `universe/last_scan.json`, recorded 2026-12-16T18:55:33.149527Z).
