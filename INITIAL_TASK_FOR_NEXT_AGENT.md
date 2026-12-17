@@ -1,15 +1,14 @@
 Resume the EMA hourly continuation universe-refresh gate.
 
-**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-17T00:40Z`).
+**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-17T00:43Z`).
 
-**Current state (verified 2026-12-17T00:40Z via direct read of `universe/last_scan.json` and `scripts.refresh_gate.gate_status(state, now=2026-12-17T00:40:15+00:00)`):**
-- Gate bound `next_eligible_refresh_at` = `2026-12-17T18:55:32.584114+00:00`. NOT ELIGIBLE until then (~18h15m at 00:40Z). No provider calls, no `--apply`, no grid work until the bound elapses.
-- This pass (2026-12-17T00:40:15Z): offline gate re-check only; gate NOT ELIGIBLE until `2026-12-17T18:55:32.584114+00:00` (~18h15m remaining); no provider call, no `--apply`, no grid work; state unchanged (AWAITING_NEW_ELIGIBLE_CANDIDATES, eligible_unseen=0). Wakeup wku_2816c8fe9001xlzHZ5oskJ4h2B due 2026-12-17T19:00:32Z; on fire, re-verify the gate before any provider call.
-- Prior agent task complete: ran exactly one 25-page dry-run fetch (no `--apply`) after bound 2026-12-16T16:07:53Z elapsed → snapshot `mcap_snapshot_20261216_185532` fetched 2026-12-16T18:55:32.584114Z; eligible_unseen=0; state stays AWAITING_NEW_ELIGIBLE_CANDIDATES; `universe/mcap_rank.json` unchanged (366 symbols).
+**Current state (verified 2026-12-17T00:43Z via `universe/last_scan.json` and `scripts.refresh_gate.gate_status(state, now=2026-12-17T00:43:01+00:00)`):**
+- Gate bound `next_eligible_refresh_at` = `2026-12-17T18:55:32.584114+00:00`. NOT ELIGIBLE until then (~18h12m at 00:43Z). No provider calls, no `--apply`, no grid work until the bound elapses.
+- This pass (2026-12-17T00:43:01Z): offline gate re-check only; gate NOT ELIGIBLE until `2026-12-17T18:55:32.584114+00:00` (~18h12m remaining); no provider call, no `--apply`, no grid work; state unchanged (AWAITING_NEW_ELIGIBLE_CANDIDATES, eligible_unseen=0). Wakeup wku_2816c8fe9001xlzHZ5oskJ4h2B due 2026-12-17T19:00:32Z; on fire, re-verify the gate before any provider call.
 - State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, eligible_unseen=0, batch_selected=[] (per `universe/last_scan.json`, recorded 2026-12-16T18:55:33.149527Z).
 - Latest scan `mcap_snapshot_20261216_185532`, snapshot_path `universe/mcap_snapshot_20261216_185532.json`, scanned_at `2026-12-16T18:55:32.584114+00:00`.
 - Coverage: pages_requested=25, pages_fetched=25, all_requested_pages_returned=true, entries_count=2500, lowest_rank_covered=2500, lowest_market_cap_usd=1148730, coverage_reaches_below_floor=true ($1,148,730 < floor $1,171,778).
-- Floor: CWEB/USDT $1,171,778 (moved from NUM/USDT $1,198,385 on this pass — floor is re-read from the fresh snapshot).
+- Floor: CWEB/USDT $1,171,778 (moved from NUM/USDT $1,198,385 — floor is re-read from the fresh snapshot).
 - Eligible unseen below floor: 0. **No new eligible candidates; state stays AWAITING.**
 - Universe n=366 (`universe/mcap_rank.json` updated_at=2026-12-14T05:17:09.192131Z, snapshot_id=`mcap_snapshot_20261214_051432`). Last 5: TT/USDT, NUM/USDT, NS/USDT, CERE/USDT, CWEB/USDT.
 - Dry run only (no `--apply`): `universe/mcap_rank.json` unchanged (366 symbols). Do NOT apply — eligible_unseen=0.
