@@ -6,4 +6,5 @@ Grid fully complete (24,222 cells, all_symbols_processed=true, next_cell=null, s
 
 Next: wait for bound `2026-12-18T22:23:14Z`; schedule wakeup ~`2026-12-18T22:28:14Z` (~5 min after bound). On fire, re-run `gate_status` with a **datetime** before any provider call (a string raises `TypeError`); if eligible run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no `--apply`; allow ~17 min pacing); record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixture/grid coverage exists; else state stays AWAITING. Do not retry more than once per bound; never rerun the completed grid. Full task text: `INITIAL_TASK_FOR_NEXT_AGENT.md`.
 
+Offline re-check at 2026-12-17T22:33Z confirmed not eligible until bound `2026-12-18T22:23:14Z` (~23h49m remaining); no provider call, no --apply, no grid work.
 Wakeup scheduled: `wku_2861db40a001UI55d7HfyEkBlN` due `2026-12-18T22:28:14Z`.
