@@ -1,10 +1,10 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-17T13:17Z`).
+**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-17T13:18Z`).
 
-## Current state (verified 2026-12-17T13:17:38Z via `universe/last_scan.json` and `scripts.refresh_gate.gate_status(state, now=2026-12-17T13:17:38+00:00)`)
-- Gate bound `next_eligible_refresh_at` = `2026-12-17T18:55:32.584114+00:00`. NOT ELIGIBLE until then (~5h38m at 13:17Z). No provider calls, no `--apply`, no grid work until the bound elapses.
-- This pass (2026-12-17T13:17:38Z): offline gate re-check only; gate NOT ELIGIBLE until `2026-12-17T18:55:32.584114+00:00` (~5h38m remaining); no provider call, no `--apply`, no grid work; state unchanged (`AWAITING_NEW_ELIGIBLE_CANDIDATES`, eligible_unseen=0). New wakeup `wku_284269c80001JlPUTRKDQKmNSm` is scheduled due `2026-12-17T19:00:32Z` (~5 min after bound); on fire, re-verify the gate before any provider call.
+## Current state (verified 2026-12-17T13:18:51Z via `universe/last_scan.json` and `scripts.refresh_gate.gate_status(state, now=2026-12-17T13:18:51+00:00)`)
+- Gate bound `next_eligible_refresh_at` = `2026-12-17T18:55:32.584114+00:00`. NOT ELIGIBLE until then (~5h37m at 13:18Z). No provider calls, no `--apply`, no grid work until the bound elapses.
+- This pass (2026-12-17T13:18:51Z): offline gate re-check only; gate NOT ELIGIBLE until `2026-12-17T18:55:32.584114+00:00` (~5h37m remaining); no provider call, no `--apply`, no grid work; state unchanged (`AWAITING_NEW_ELIGIBLE_CANDIDATES`, eligible_unseen=0). Wakeup `wku_284269c80001JlPUTRKDQKmNSm` is scheduled due `2026-12-17T19:00:32Z` (~5 min after bound); on fire, re-verify the gate before any provider call.
 - State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, eligible_unseen=0, batch_selected=[] (per `universe/last_scan.json`, recorded 2026-12-16T18:55:33.149527Z).
 - Latest scan `mcap_snapshot_20261216_185532`, snapshot_path `universe/mcap_snapshot_20261216_185532.json`, scanned_at `2026-12-16T18:55:32.584114+00:00`.
 - Coverage: pages_requested=25, pages_fetched=25, all_requested_pages_returned=true, entries_count=2500, lowest_rank_covered=2500, lowest_market_cap_usd=1148730, coverage_reaches_below_floor=true ($1,148,730 < floor $1,171,778).
