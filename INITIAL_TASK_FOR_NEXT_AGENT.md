@@ -1,10 +1,10 @@
 Resume the EMA hourly continuation universe-refresh gate.
 
-**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-17T00:24Z`).
+**Read first:** `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-17T00:32Z`).
 
-**Current state (verified 2026-12-17T00:24Z via direct read of `universe/last_scan.json` and `scripts.refresh_gate.gate_status(state, now=2026-12-17T00:24:09.635542+00:00)`):**
-- Gate bound `next_eligible_refresh_at` = `2026-12-17T18:55:32.584114+00:00`. NOT ELIGIBLE until then (~18h31m). No provider calls, no `--apply`, no grid work until the bound elapses.
-- This pass (2026-12-17T00:27:43Z): offline gate re-check only; gate NOT ELIGIBLE until `2026-12-17T18:55:32.584114+00:00` (~18h27m remaining); no provider call, no `--apply`, no grid work; state unchanged (AWAITING_NEW_ELIGIBLE_CANDIDATES, eligible_unseen=0). Wakeup wku_28164e1c4001nloGqzL34VNn4u due 2026-12-17T19:00:32Z; on fire, re-verify the gate before any provider call.
+**Current state (verified 2026-12-17T00:32Z via direct read of `universe/last_scan.json` and `scripts.refresh_gate.gate_status(state, now=2026-12-17T00:32:25.390402+00:00)`):**
+- Gate bound `next_eligible_refresh_at` = `2026-12-17T18:55:32.584114+00:00`. NOT ELIGIBLE until then (~18h23m at 00:32Z). No provider calls, no `--apply`, no grid work until the bound elapses.
+- This pass (2026-12-17T00:32:25Z): offline gate re-check only; gate NOT ELIGIBLE until `2026-12-17T18:55:32.584114+00:00` (~18h23m remaining); no provider call, no `--apply`, no grid work; state unchanged (AWAITING_NEW_ELIGIBLE_CANDIDATES, eligible_unseen=0). Wakeup wku_2816c8fe9001xlzHZ5oskJ4h2B due 2026-12-17T19:00:32Z; on fire, re-verify the gate before any provider call. Stale .bak/.bak2/.bak3 handoff copies (2026-12-13 content) deleted.
 - Prior agent task complete: ran exactly one 25-page dry-run fetch (no `--apply`) after bound 2026-12-16T16:07:53Z elapsed → snapshot `mcap_snapshot_20261216_185532` fetched 2026-12-16T18:55:32.584114Z; eligible_unseen=0; state stays AWAITING_NEW_ELIGIBLE_CANDIDATES; `universe/mcap_rank.json` unchanged (366 symbols).
 - State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, eligible_unseen=0, batch_selected=[] (per `universe/last_scan.json`, recorded 2026-12-16T18:55:33.149527Z).
 - Latest scan `mcap_snapshot_20261216_185532`, snapshot_path `universe/mcap_snapshot_20261216_185532.json`, scanned_at `2026-12-16T18:55:32.584114+00:00`.
@@ -33,4 +33,4 @@ python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress
 PYTHONPATH=. python3 -m pytest tests -q
 ```
 
-**Wakeup:** schedule ~5 min after the then-current bound (`2026-12-17T18:55:32.584114+00:00` → due ~`2026-12-17T19:00:32Z`).
+**Wakeup:** scheduled this session as `wku_2816c8fe9001xlzHZ5oskJ4h2B` due `2026-12-17T19:00:32Z` (~5 min after the bound). The earlier `wku_28164e1c4001nloGqzL34VNn4u` is not pending in this session (cancel_wakeup list returned none), so it is superseded. If rescheduling in a new session, keep that time (or ~5 min after the then-current bound).
