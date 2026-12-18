@@ -2,7 +2,7 @@
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`. **The prior task is COMPLETE**: the 2026-12-18T22:23Z bound elapsed, one dry-run fetch ran (snapshot `mcap_snapshot_20261218_224737`, fetched 2026-12-18T22:47:37.804802Z), 0 new eligible candidates were found, and the next 24 h bound is `2026-12-19T22:47:37.804802Z`. This pass re-verifies the gate is still **NOT ELIGIBLE** (bound not yet elapsed); no provider call is made; wakeup `wku_28b65a19b001394gftGlhMYsT6` is due `2026-12-19T22:52:37Z` (~5 min after bound).
 
-## Current state (verified 2026-12-18T23:22Z)
+## Current state (verified 2026-12-18T23:24Z)
 - Gate was **ELIGIBLE** at bound `2026-12-18T22:23:14.338437Z`. Exactly one 25-page dry-run fetch (no `--apply`) ran: snapshot `mcap_snapshot_20261218_224737`, fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 (MARAX/USDT $1,202,588).
 - Floor recomputed from the fresh snapshot: **P2P/USDT $1,254,664** (was NUM/USDT $1,194,984). NUM/USDT, CWEB/USDT, TT/USDT, SHR/USDT and other included tickers resolve to None market cap in the fresh snapshot (ambiguous/missing CoinGecko entries), so the floor is the lowest non-None included cap. `coverage_reaches_below_floor=true`.
 - `eligible_unseen_below_floor_count=0`; `batch_selected=[]`; state stays **AWAITING_NEW_ELIGIBLE_CANDIDATES**. `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`, last5 TT/USDT, NUM/USDT, NS/USDT, CERE/USDT, CWEB/USDT).
