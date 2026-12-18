@@ -1,8 +1,8 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`. **The prior task is COMPLETE**: the 2026-12-18T22:23Z bound elapsed, one dry-run fetch ran (snapshot `mcap_snapshot_20261218_224737`, fetched 2026-12-18T22:47:37.804802Z), 0 new eligible candidates were found, and the next 24 h bound is `2026-12-19T22:47:37.804802Z`. This pass re-verifies the gate is still **NOT ELIGIBLE** (bound not yet elapsed); no provider call is made; wakeup `wku_28b65a19b001394gftGlhMYsT6` is due `2026-12-19T22:52:37Z` (~5 min after bound).
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`. **The prior task is COMPLETE**: the 2026-12-18T22:23Z bound elapsed, one dry-run fetch ran (snapshot `mcap_snapshot_20261218_224737`, fetched 2026-12-18T22:47:37.804802Z), 0 new eligible candidates were found, and the next 24 h bound is `2026-12-19T22:47:37.804802Z`. This pass re-verified the gate is still **NOT ELIGIBLE** (bound not yet elapsed); no provider call was made. No wakeup was pending at session start, so a NEW wakeup `wku_28b8054d3001Ge943hw814roE0` was scheduled due `2026-12-19T22:52:37Z` (~5 min after bound), superseding stale `wku_28b65a19b001394gftGlhMYsT6`.
 
-## Current state (verified 2026-12-18T23:24Z)
+## Current state (verified 2026-12-18T23:30Z)
 - Gate was **ELIGIBLE** at bound `2026-12-18T22:23:14.338437Z`. Exactly one 25-page dry-run fetch (no `--apply`) ran: snapshot `mcap_snapshot_20261218_224737`, fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 (MARAX/USDT $1,202,588).
 - Floor recomputed from the fresh snapshot: **P2P/USDT $1,254,664** (was NUM/USDT $1,194,984). NUM/USDT, CWEB/USDT, TT/USDT, SHR/USDT and other included tickers resolve to None market cap in the fresh snapshot (ambiguous/missing CoinGecko entries), so the floor is the lowest non-None included cap. `coverage_reaches_below_floor=true`.
 - `eligible_unseen_below_floor_count=0`; `batch_selected=[]`; state stays **AWAITING_NEW_ELIGIBLE_CANDIDATES**. `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`, last5 TT/USDT, NUM/USDT, NS/USDT, CERE/USDT, CWEB/USDT).
@@ -11,12 +11,12 @@ This file is the initial task message for the next agent. Read first: `README.md
 - PF: 52/24,222 stored cells have net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 45 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 - Fixtures: 371 CSVs in `data/fixtures/`; `fetch_manifest.json` present (367 entries). NS/USDT is the only universe symbol with no `data/fixtures/NS_USDT.csv` — check fixture coverage before any future `--apply` involving new symbols.
 - Tests: 273 passed, 0 failed (`PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q`, verified 2026-12-17T18:33Z). Default system python3 lacks pytest/numpy/pandas/requests — create a venv and install them to rerun. No code changes since, so no rerun was required.
-- git at end of pass: clean (checkpoint commits only; latest 5a80eb45fa); no code changes.
-- Wakeup: `wku_28b65a19b001394gftGlhMYsT6` scheduled due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). `cancel_wakeup list` returned none at session start, so verify this wakeup is pending (or schedule one) before relying on it; it supersedes the stale `wku_28b577f51001Q3b8Hj7rVgyCyc`.
+- git at start of pass: clean (checkpoint commits only; latest 5a80eb45fa); no code changes, only handoff/doc edits in this pass.
+- Wakeup: no wakeup was pending at session start (`cancel_wakeup list`: none). A NEW wakeup `wku_28b8054d3001Ge943hw814roE0` was scheduled due `2026-12-19T22:52:37Z` (~5 min after the bound), superseding stale `wku_28b65a19b001394gftGlhMYsT6` and `wku_28b577f51001Q3b8Hj7rVgyCyc` (neither pending). On fire, re-verify the gate with a datetime before any provider call.
 
 ## What to do
 1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-19T22:47:37.804802+00:00`). Pass a **datetime** to `gate_status`, not a string (a string raises `TypeError`).
-2. If still not eligible: record the offline check in `NEXT_AGENT_TASK.md` (append a new `## Gate-check row — <UTC>Z (this pass)`), update `TASK_FOR_NEXT_AGENT.md` and this handoff, and ensure a wakeup is scheduled ~5 min after the bound (use the id above if still pending; otherwise schedule one). No provider calls.
+2. If still not eligible: record the offline check in `NEXT_AGENT_TASK.md` (append a new `## Gate-check row — <UTC>Z (this pass)`), update `TASK_FOR_NEXT_AGENT.md` and this handoff, and ensure the wakeup `wku_28b8054d3001Ge943hw814roE0` (due `2026-12-19T22:52:37Z`) is pending — re-schedule it if expired or lost. No provider calls.
 3. If eligible: run at most one 25-page snapshot dry-run (`PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`; allow ~24 min for the script's built-in 30s/page pacing and 429 retries — do not let a short shell timeout kill it). Record snapshot id, coverage, floor, eligible_unseen, and new bound. Do NOT apply without coverage. Expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixture/grid coverage exists for new candidates. Do not retry more than once per bound.
 4. Never: rerun grids, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading.
 
@@ -29,4 +29,4 @@ python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress
 PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q   # or: python3 -m venv /tmp/kvenv && /tmp/kvenv/bin/pip install pytest numpy pandas requests
 ```
 
-**Wakeup:** `wku_28b65a19b001394gftGlhMYsT6` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
+**Wakeup:** `wku_28b8054d3001Ge943hw814roE0` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
