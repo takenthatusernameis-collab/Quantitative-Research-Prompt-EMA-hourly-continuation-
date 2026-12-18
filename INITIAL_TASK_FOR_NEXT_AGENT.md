@@ -1,10 +1,10 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-18T06:54Z`), and this file.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-18T06:59Z`), and this file.
 
-## Current state (gate verified 2026-12-18T06:54Z; prior dry-run fetch complete 2026-12-17T22:23Z)
+## Current state (gate verified 2026-12-18T07:02Z; prior dry-run fetch complete 2026-12-17T22:23Z)
 - Gate bound `next_eligible_refresh_at` = `2026-12-18T22:23:14.338437+00:00`. NOT ELIGIBLE until then (~20h53m remaining). No provider calls, no `--apply`, no grid work until the bound elapses.
-- This pass (handoff row 2026-12-18T06:54Z; gate verified 06:54Z): gate NOT ELIGIBLE at `2026-12-18T06:54:53.208139+00:00`; offline-only check, no provider call, no `--apply`, no grid work (~20h53m remaining). The prior task (2026-12-17T22:23Z) is COMPLETE: gate was eligible at `2026-12-17T18:55:32.584114+00:00`, exactly one 25-page dry-run fetch (no `--apply`) ran → snapshot `mcap_snapshot_20261217_222314` fetched `2026-12-17T22:23:14.338437+00:00`, eligible_unseen=0, state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`, `universe/mcap_rank.json` unchanged (366 symbols). Handoff updated for the next bound.
+- This pass (handoff row 2026-12-18T06:59Z; gate verified 07:02Z): gate NOT ELIGIBLE at `2026-12-18T07:02:11.924832+00:00`; offline-only check, no provider call, no `--apply`, no grid work (~20h53m remaining). The prior task (2026-12-17T22:23Z) is COMPLETE: gate was eligible at `2026-12-17T18:55:32.584114+00:00`, exactly one 25-page dry-run fetch (no `--apply`) ran → snapshot `mcap_snapshot_20261217_222314` fetched `2026-12-17T22:23:14.338437+00:00`, eligible_unseen=0, state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`, `universe/mcap_rank.json` unchanged (366 symbols). Handoff updated for the next bound.
 - State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, eligible_unseen=0, batch_selected=[] (per `universe/last_scan.json`, recorded `2026-12-17T22:23:14.894743Z`).
 - Latest scan `mcap_snapshot_20261217_222314`, snapshot_path `universe/mcap_snapshot_20261217_222314.json`, scanned_at `2026-12-17T22:23:14.338437+00:00`.
 - Coverage: pages_requested=25, pages_fetched=25, all_requested_pages_returned=true, entries_count=2500, lowest_rank_covered=2500, lowest_market_cap_usd=1194702, coverage_reaches_below_floor=true ($1,194,702 < floor $1,194,984).
