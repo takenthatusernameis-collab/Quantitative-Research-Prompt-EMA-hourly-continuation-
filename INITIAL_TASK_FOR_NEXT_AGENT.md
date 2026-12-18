@@ -1,10 +1,10 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-18T13:36Z`), and this file.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, `NEXT_AGENT_TASK.md` (latest gate-check row at end, `2026-12-18T13:46Z`), and this file.
 
-## Current state (gate verified 2026-12-18T13:41Z; prior dry-run fetch complete 2026-12-17T22:23Z)
-- Gate bound `next_eligible_refresh_at` = `2026-12-18T22:23:14.338437+00:00`. NOT ELIGIBLE until then (~8h42m remaining). No provider calls, no `--apply`, no grid work until the bound elapses.
-- This pass (handoff row 2026-12-18T13:41Z; gate verified 13:41Z): gate NOT ELIGIBLE at `2026-12-18T13:41:12.464787+00:00`; offline-only check, no provider call, no `--apply`, no grid work (~8h42m remaining). The prior task (2026-12-17T22:23Z) is COMPLETE: gate was eligible at `2026-12-17T18:55:32.584114+00:00`, exactly one 25-page dry-run fetch (no `--apply`) ran → snapshot `mcap_snapshot_20261217_222314` fetched `2026-12-17T22:23:14.338437+00:00`, eligible_unseen=0, state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`, `universe/mcap_rank.json` unchanged (366 symbols). Handoff updated with the next bound and the new wakeup id.
+## Current state (gate verified 2026-12-18T13:46Z; prior dry-run fetch complete 2026-12-17T22:23Z)
+- Gate bound `next_eligible_refresh_at` = `2026-12-18T22:23:14.338437+00:00`. NOT ELIGIBLE until then (~8h37m remaining). No provider calls, no `--apply`, no grid work until the bound elapses.
+- This pass (handoff row 2026-12-18T13:46Z; gate verified 13:46Z): gate NOT ELIGIBLE at `2026-12-18T13:46:13.771277+00:00`; offline-only check, no provider call, no `--apply`, no grid work (~8h37m remaining). The prior task (2026-12-17T22:23Z) is COMPLETE: gate was eligible at `2026-12-17T18:55:32.584114+00:00`, exactly one 25-page dry-run fetch (no `--apply`) ran → snapshot `mcap_snapshot_20261217_222314` fetched `2026-12-17T22:23:14.338437+00:00`, eligible_unseen=0, state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`, `universe/mcap_rank.json` unchanged (366 symbols). Handoff updated with the next bound and the new wakeup id.
 - State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, eligible_unseen=0, batch_selected=[] (per `universe/last_scan.json`, recorded `2026-12-17T22:23:14.894743Z`).
 - Latest scan `mcap_snapshot_20261217_222314`, snapshot_path `universe/mcap_snapshot_20261217_222314.json`, scanned_at `2026-12-17T22:23:14.338437+00:00`.
 - Coverage: pages_requested=25, pages_fetched=25, all_requested_pages_returned=true, entries_count=2500, lowest_rank_covered=2500, lowest_market_cap_usd=1194702, coverage_reaches_below_floor=true ($1,194,702 < floor $1,194,984).
