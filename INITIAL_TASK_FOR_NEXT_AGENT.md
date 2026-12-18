@@ -1,8 +1,8 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md` (2026-12-18T22:47Z). **The prior task is COMPLETE**: the 2026-12-18T22:23Z bound elapsed, one dry-run fetch ran, 0 new eligible candidates were found, and the next 24 h bound is `2026-12-19T22:47:37.804802Z`.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md` (2026-12-18T22:58Z). **The prior task is COMPLETE**: the 2026-12-18T22:23Z bound elapsed, one dry-run fetch ran, 0 new eligible candidates were found, and the next 24 h bound is `2026-12-19T22:47:37.804802Z`. This pass (2026-12-18T22:58Z) re-verified the gate is still **NOT ELIGIBLE** (bound not yet elapsed); no provider call was made; a wakeup `wku_28b65a19b001394gftGlhMYsT6` was scheduled due `2026-12-19T22:52:37Z` (~5 min after bound).
 
-## Current state (verified 2026-12-18T22:47:37Z)
+## Current state (verified 2026-12-18T22:58:56Z)
 - Gate was **ELIGIBLE** at bound `2026-12-18T22:23:14.338437Z`. Exactly one 25-page dry-run fetch (no `--apply`) ran: snapshot `mcap_snapshot_20261218_224737`, fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 (MARAX/USDT $1,202,588).
 - Floor recomputed from the fresh snapshot: **P2P/USDT $1,254,664** (was NUM/USDT $1,194,984). NUM/USDT, CWEB/USDT, TT/USDT, SHR/USDT and other included tickers resolve to None market cap in the fresh snapshot (ambiguous/missing CoinGecko entries), so the floor is the lowest non-None included cap. `coverage_reaches_below_floor=true`.
 - `eligible_unseen_below_floor_count=0`; `batch_selected=[]`; state stays **AWAITING_NEW_ELIGIBLE_CANDIDATES**. `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`, last5 TT/USDT, NUM/USDT, NS/USDT, CERE/USDT, CWEB/USDT).
@@ -11,8 +11,8 @@ This file is the initial task message for the next agent. Read first: `README.md
 - PF: 52/24,222 stored cells have net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 45 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 - Fixtures: 371 CSVs in `data/fixtures/`; `fetch_manifest.json` present (367 entries). NS/USDT is the only universe symbol with no `data/fixtures/NS_USDT.csv` — check fixture coverage before any future `--apply` involving new symbols.
 - Tests: 273 passed, 0 failed (`PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q`, verified 2026-12-17T18:33Z). Default system python3 lacks pytest/numpy/pandas/requests — create a venv and install them to rerun. No code changes since, so no rerun was required.
-- git at end of pass: `M universe/last_scan.json`, `?? universe/mcap_snapshot_20261218_224737.json`; no code changes. (A duplicate monitor-launched fetch was stopped before writing anything; only one completed pass exists.)
-- Wakeup: `wku_28b577f51001Q3b8Hj7rVgyCyc` scheduled due `2026-12-19T22:52:37Z` (~5 min after the new bound). No wakeup was pending at session start.
+- git at end of pass: clean (checkpoint commits only; latest 5a80eb45fa); no code changes. The prior pass left `M universe/last_scan.json`, `?? universe/mcap_snapshot_20261218_224737.json` committed.
+- Wakeup: `wku_28b65a19b001394gftGlhMYsT6` scheduled due `2026-12-19T22:52:37Z` (~5 min after the new bound `2026-12-19T22:47:37Z`). `cancel_wakeup list` returned none at session start, so this wakeup was newly scheduled; it supersedes the stale `wku_28b577f51001Q3b8Hj7rVgyCyc`.
 
 ## What to do
 1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-19T22:47:37.804802+00:00`). Pass a **datetime** to `gate_status`, not a string (a string raises `TypeError`).
@@ -29,4 +29,4 @@ python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress
 PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q   # or: python3 -m venv /tmp/kvenv && /tmp/kvenv/bin/pip install pytest numpy pandas requests
 ```
 
-**Wakeup:** `wku_28b577f51001Q3b8Hj7rVgyCyc` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
+**Wakeup:** `wku_28b65a19b001394gftGlhMYsT6` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
