@@ -6,7 +6,7 @@ This file is the initial task message for the next agent. Read first: `README.md
 
 **Prior task COMPLETE.** The 2026-12-18T22:47Z pass ran exactly one 25-page dry-run fetch (no `--apply`): snapshot `mcap_snapshot_20261218_224737` fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 (MARAX/USDT $1,202,588). `eligible_unseen=0`; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`). `next_eligible_refresh_at=2026-12-19T22:47:37.804802Z`.
 
-**This pass re-verified the gate; it is still NOT ELIGIBLE** (~16 h remaining); no provider call was made. `gate_status` returns `eligible=False` with reason "the 24 h refresh bound 2026-12-19T22:47:37.804802+00:00 has not elapsed yet".
+**This pass re-verified the gate; it is still NOT ELIGIBLE** (~15 h 45 m remaining; bound `2026-12-19T22:47:37.804802+00:00`); no provider call was made. `gate_status` returns `eligible=False` with reason "the 24 h refresh bound 2026-12-19T22:47:37.804802+00:00 has not elapsed yet".
 
 - Floor recomputed from the latest scan: **P2P/USDT $1,254,664** (was NUM/USDT $1,194,984). NUM/USDT, CWEB/USDT, TT/USDT, SHR/USDT and other included tickers resolve to None market cap in the fresh snapshot (ambiguous/missing CoinGecko entries), so the floor is the lowest non-None included cap. `coverage_reaches_below_floor=true`.
 - `eligible_unseen_below_floor_count=0`; `batch_selected=[]`; state stays **AWAITING_NEW_ELIGIBLE_CANDIDATES**.
@@ -16,7 +16,7 @@ This file is the initial task message for the next agent. Read first: `README.md
 - Fixtures: 371 CSVs in `data/fixtures/`; `fetch_manifest.json` present (367 entries). NS/USDT is the only universe symbol with no `data/fixtures/NS_USDT.csv` — check fixture coverage before any future `--apply` involving new symbols.
 - Tests: 273 passed, 0 failed (last verified 2026-12-17T18:33Z). Default system python3 lacks pytest/numpy/pandas/requests — create a venv (`/tmp/kvenv`) and install them to rerun. No code changes since, so no rerun required.
 - git clean at start of pass (checkpoint commits only); no code changes, only handoff edits.
-- Wakeup: `wku_28d18fdcf001JrBBqLh7x1VKON` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
+- Wakeup: `wku_28d1dcd43001wYNYd5mSujnClQ` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
 
 ## What to do
 
@@ -39,4 +39,4 @@ PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q   # or: python3 -m venv /t
 
 ## Wakeup
 
-`wku_28d18fdcf001JrBBqLh7x1VKON` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
+`wku_28d1dcd43001wYNYd5mSujnClQ` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
