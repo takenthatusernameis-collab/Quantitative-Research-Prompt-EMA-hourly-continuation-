@@ -2,11 +2,11 @@
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`.
 
-## Status at handoff (verified 2026-12-19T12:51Z)
+## Status at handoff (verified 2026-12-19T12:58Z)
 
 **Prior task COMPLETE.** The 2026-12-18T22:47Z pass ran exactly one 25-page dry-run fetch (no `--apply`): snapshot `mcap_snapshot_20261218_224737` fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 (MARAX/USDT $1,202,588). `eligible_unseen=0`; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`). `next_eligible_refresh_at=2026-12-19T22:47:37.804802Z`.
 
-**This pass re-verified the gate; it is still NOT ELIGIBLE** (~10 h 00 m remaining; bound `2026-12-19T22:47:37.804802+00:00`); no provider call was made. `gate_status` returns `eligible=False` with reason "the 24 h refresh bound 2026-12-19T22:47:37.804802+00:00 has not elapsed yet" (verified with a `datetime`, not a string — a string raises `TypeError`).
+**This pass re-verified the gate; it is still NOT ELIGIBLE** (~9 h 49 m remaining; bound `2026-12-19T22:47:37.804802+00:00`); no provider call was made. `gate_status` returns `eligible=False` with reason "the 24 h refresh bound 2026-12-19T22:47:37.804802+00:00 has not elapsed yet" (verified with a `datetime`, not a string — a string raises `TypeError`).
 
 - Floor recomputed from the latest scan: **P2P/USDT $1,254,664** (was NUM/USDT $1,194,984). NUM/USDT, CWEB/USDT, TT/USDT, SHR/USDT and other included tickers resolve to None market cap in the fresh snapshot (ambiguous/missing CoinGecko entries), so the floor is the lowest non-None included cap. `coverage_reaches_below_floor=true`.
 - `eligible_unseen_below_floor_count=0`; `batch_selected=[]`; state stays **AWAITING_NEW_ELIGIBLE_CANDIDATES**.
