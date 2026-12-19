@@ -2,7 +2,7 @@
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`.
 
-## Status at handoff (verified 2026-12-19T06:47Z)
+## Status at handoff (verified 2026-12-19T06:50Z)
 
 **Prior task COMPLETE.** The 2026-12-18T22:47Z pass ran exactly one 25-page dry-run fetch (no `--apply`): snapshot `mcap_snapshot_20261218_224737` fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 (MARAX/USDT $1,202,588). `eligible_unseen=0`; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`). `next_eligible_refresh_at=2026-12-19T22:47:37.804802Z`.
 
@@ -16,7 +16,7 @@ This file is the initial task message for the next agent. Read first: `README.md
 - Fixtures: 371 CSVs in `data/fixtures/`; `fetch_manifest.json` present (367 entries). NS/USDT is the only universe symbol with no `data/fixtures/NS_USDT.csv` — check fixture coverage before any future `--apply` involving new symbols.
 - Tests: 273 passed, 0 failed (last verified 2026-12-17T18:33Z). Default system python3 lacks pytest/numpy/pandas/requests — create a venv (`/tmp/kvenv`) and install them to rerun. No code changes since, so no rerun required.
 - git clean at start of pass (checkpoint commits only); no code changes, only handoff edits.
-- Wakeup: `wku_28d0e903d001I9X4WFzGyxtIKp` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
+- Wakeup: `wku_28d11501b001P8X3JakP09a9Nu` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
 
 ## What to do
 
@@ -39,4 +39,4 @@ PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q   # or: python3 -m venv /t
 
 ## Wakeup
 
-`wku_28d0e903d001I9X4WFzGyxtIKp` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
+`wku_28d11501b001P8X3JakP09a9Nu` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
