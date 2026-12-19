@@ -2,7 +2,7 @@
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`.
 
-## Status at handoff (verified 2026-12-19T20:40Z)
+## Status at handoff (verified 2026-12-19T20:45Z)
 
 **Prior task COMPLETE.** The 2026-12-18T22:47Z pass ran exactly one 25-page dry-run fetch (no `--apply`): snapshot `mcap_snapshot_20261218_224737` fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 (MARAX/USDT $1,202,588). `eligible_unseen=0`; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`). `next_eligible_refresh_at=2026-12-19T22:47:37.804802Z`.
 
