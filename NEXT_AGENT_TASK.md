@@ -1,6 +1,14 @@
 # Next Agent Task — EMA Hourly Continuation Universe Expansion
 
-> **Latest pass: 2026-12-19T20:36Z.** The header block below is the original 2026-12-17T13:17Z snapshot; the authoritative current state is the last `## Gate-check row` (2026-12-19T20:36Z, appended below) and `INITIAL_TASK_FOR_NEXT_AGENT.md`. Latest: offline gate re-verify, NOT ELIGIBLE until 2026-12-19T22:47:37.804802+00:00 (~2 h 11 m remaining), no provider call, 0 new eligible candidates, floor P2P/USDT $1,254,664, next bound 2026-12-19T22:47:37.804802Z, wakeup `wku_28ffc9a2f0012zUoFk1EMe93Yb` due 2026-12-19T22:52:37Z (~5 min after the bound).
+> **Latest pass: 2026-12-19T23:40Z (fetch completed).** The header block below is the original 2026-12-17T13:17Z snapshot; the authoritative current state is the last `## Gate-check row` and `INITIAL_TASK_FOR_NEXT_AGENT.md`. 2026-12-19T23:40Z: gate ELIGIBLE at bound `2026-12-19T22:47:37.804802Z`; ran exactly one 25-page dry-run fetch (no `--apply`); snapshot `mcap_snapshot_20261219_234045` (2500 entries, 25/25 pages, lowest rank 2500, $1,229,288); floor moved to GMEE/USDT $1,365,494; `eligible_unseen_below_floor_count=0`, `batch_selected=[]`, state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, applied snapshot `mcap_snapshot_20261214_051432`); grid fully complete (24,222 cells, next_cell=null); next bound `2026-12-20T23:40:45.089659Z`. 2026-12-19T23:43Z (current pass): offline wait, gate NOT ELIGIBLE, no provider call; wakeup `wku_290b0da80001Yr1X9TOJo681kq` due 2026-12-20T23:45:45Z (~5 min after the bound).
+
+## Current handoff (2026-12-19T23:43Z)
+
+- Gate NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~24 h). This pass was an offline wait: no provider call, no fetch, no grid rerun.
+- Last fetch (2026-12-19T23:40Z, prior pass): snapshot `mcap_snapshot_20261219_234045`, 2500 entries / 25/25 pages, floor GMEE/USDT $1,365,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`; state `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, applied snapshot `mcap_snapshot_20261214_051432`).
+- Grid `results/20261022_134500_grid` FULLY COMPLETE (24,222 cells, next_cell=null, all_symbols_processed=true, stopped=false); do not rerun.
+- Wakeup `wku_290b0da80001Yr1X9TOJo681kq` due 2026-12-20T23:45:45Z. On fire: re-verify with a datetime, then either one 25-page dry-run fetch (no `--apply`) or record the offline wait and re-arm the wakeup.
+- The sections above this block (2026-12-17-era Current Status / Next Actions / Handoff Notes) are historical; the last `## Gate-check row` and `INITIAL_TASK_FOR_NEXT_AGENT.md` are authoritative.
 
 ## Current Status (2026-12-17T13:17Z)
 
@@ -1599,3 +1607,15 @@ for s in missing[:10]: print(f'  {s}')
 - fixtures: 371 CSVs in data/fixtures/; fetch_manifest.json present (367 entries); NS/USDT is the only universe symbol with no data/fixtures/NS_USDT.csv.
 - tests: last verified 273 passed in 63.36s, 0 failed (`PYTHONPATH=. python3 -m pytest tests -q`, verified 2026-12-17T12:56Z); no code changed this pass, no rerun needed.
 - next: wait for bound 2026-12-20T23:40:45Z; schedule wakeup ~2026-12-20T23:45:45Z (~5 min after bound); then if eligible run `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` exactly once (no --apply; allow ~24 min pacing); record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixture/grid coverage exists for new candidates; else state stays AWAITING.
+
+## Gate-check row — 2026-12-19T23:43Z (this pass; offline wait)
+- now: 2026-12-19T23:43:14+00:00 (gate verified with a datetime, not a string) < bound 2026-12-20T23:40:45.089659+00:00 → gate NOT ELIGIBLE; no provider call, no fetch, no grid rerun.
+- gate_status: eligible=False, bound=`2026-12-20T23:40:45.089659+00:00`, reason="the 24 h refresh bound 2026-12-20T23:40:45.089659+00:00 has not elapsed yet". NOTE: passing a string for `now` raises TypeError; pass a datetime/UTC timestamp object.
+- State remains AWAITING_NEW_ELIGIBLE_CANDIDATES; latest scan `mcap_snapshot_20261219_234045` (2500 entries, 25/25 pages, floor GMEE/USDT $1,365,494, eligible_unseen_below_floor_count=0, batch_selected=[]); `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`).
+- Grid still FULLY COMPLETE: results/20261022_134500_grid/progress.json completed_cells=24222, next_cell=null, all_symbols_processed=true, stopped=false. Do NOT rerun; no resume needed unless the universe expands.
+- PF: 52/24,222 stored cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 45 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
+- Fixtures: 371 CSVs in data/fixtures/; fetch_manifest.json present (367 entries); NS/USDT is the only universe symbol with no data/fixtures/NS_USDT.csv — check fixture coverage before any future --apply involving new symbols.
+- Tests: 273 passed, 0 failed (last verified 2026-12-17T12:56Z); no code changes this pass, no rerun required.
+- Wakeup: no pending wakeup at start of pass (checked via cancel_wakeup list); scheduled `wku_290b0da80001Yr1X9TOJo681kq` due 2026-12-20T23:45:45Z (~5 min after the bound). On fire: re-verify the gate with a datetime before any provider call; if eligible run exactly one 25-page dry-run fetch (no --apply; allow ~24 min pacing/429 retries); record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume grid only if eligible_unseen>0 AND coverage_reaches_below_floor AND fixture/grid coverage exists for new candidates; else stay AWAITING and re-arm the next wakeup (~2026-12-21T00:05:45Z if still blocked).
+- Files changed this pass: NEXT_AGENT_TASK.md (header + new row), TASK_FOR_NEXT_AGENT.md, INITIAL_TASK_FOR_NEXT_AGENT.md (handoff docs only). No code/data changes; git diff limited to handoff documentation.
+- next: do not touch the provider before 2026-12-20T23:40:45Z; on wakeup fire, re-verify gate with a datetime, then either run the single dry-run fetch or record the offline wait and re-arm the wakeup.
