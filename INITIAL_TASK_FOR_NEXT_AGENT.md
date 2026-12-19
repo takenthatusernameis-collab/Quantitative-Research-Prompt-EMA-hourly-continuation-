@@ -17,6 +17,8 @@ This file is the initial task message for the next agent. Read first: `README.md
 - Tests: 273 passed, 0 failed (last verified 2026-12-17T12:56Z). Default system python3 lacks pytest/numpy/pandas/requests — create a venv (`/tmp/kvenv`) and install them to rerun. No code changes since, so no rerun required.
 - git clean at start of pass; no code/data changes this pass, only handoff edits.
 
+- **This pass (2026-12-19T23:47Z) was an offline wait.** It re-verified the gate with a datetime: NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~24 h remaining). No provider call, no fetch, no grid rerun. A new wakeup `wku_290b493a6001Q3e5l3XSeku2FF` is scheduled due ~`2026-12-20T23:45:45Z` (~5 min after the bound); prior-session `wku_290b0da80001Yr1X9TOJo681kq` is not pending in this session. No code/data changes this pass, only handoff edits.
+
 ## What to do
 
 1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-20T23:40:45.089659+00:00`). Pass a **datetime** to `gate_status`, not a string (a string raises `TypeError`).
