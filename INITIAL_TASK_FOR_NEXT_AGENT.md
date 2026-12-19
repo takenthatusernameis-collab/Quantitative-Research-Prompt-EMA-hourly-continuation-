@@ -2,11 +2,11 @@
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`.
 
-## Status at handoff (verified 2026-12-19T12:58Z)
+## Status at handoff (verified 2026-12-19T13:00Z)
 
 **Prior task COMPLETE.** The 2026-12-18T22:47Z pass ran exactly one 25-page dry-run fetch (no `--apply`): snapshot `mcap_snapshot_20261218_224737` fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 (MARAX/USDT $1,202,588). `eligible_unseen=0`; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`). `next_eligible_refresh_at=2026-12-19T22:47:37.804802Z`.
 
-**This pass re-verified the gate; it is still NOT ELIGIBLE** (~9 h 49 m remaining; bound `2026-12-19T22:47:37.804802+00:00`); no provider call was made. `gate_status` returns `eligible=False` with reason "the 24 h refresh bound 2026-12-19T22:47:37.804802+00:00 has not elapsed yet" (verified with a `datetime`, not a string — a string raises `TypeError`).
+**This pass re-verified the gate; it is still NOT ELIGIBLE** (~9 h 47 m remaining; bound `2026-12-19T22:47:37.804802+00:00`); no provider call was made. `gate_status` returns `eligible=False` with reason "the 24 h refresh bound 2026-12-19T22:47:37.804802+00:00 has not elapsed yet" (verified with a `datetime`, not a string — a string raises `TypeError`).
 
 - Floor recomputed from the latest scan: **P2P/USDT $1,254,664** (was NUM/USDT $1,194,984). NUM/USDT, CWEB/USDT, TT/USDT, SHR/USDT and other included tickers resolve to None market cap in the fresh snapshot (ambiguous/missing CoinGecko entries), so the floor is the lowest non-None included cap. `coverage_reaches_below_floor=true`.
 - `eligible_unseen_below_floor_count=0`; `batch_selected=[]`; state stays **AWAITING_NEW_ELIGIBLE_CANDIDATES**.
@@ -21,7 +21,7 @@ This file is the initial task message for the next agent. Read first: `README.md
 ## What to do
 
 1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-19T22:47:37.804802+00:00`). Pass a **datetime** to `gate_status`, not a string (a string raises `TypeError`).
-2. If still not eligible: record the offline check in `NEXT_AGENT_TASK.md` (append a new `## Gate-check row — <UTC>Z (this pass)`), update `TASK_FOR_NEXT_AGENT.md` and this handoff, and ensure a wakeup due ~`2026-12-19T22:52:37Z` is pending — schedule it if expired or lost (`cancel_wakeup list` returned none at the start of this pass). No provider calls.
+2. If still not eligible: record the offline check in `NEXT_AGENT_TASK.md` (append a new `## Gate-check row — <UTC>Z (this pass)`), update `TASK_FOR_NEXT_AGENT.md` and this handoff, and ensure a wakeup due ~`2026-12-19T22:52:37Z` is pending — schedule it if expired or lost (`cancel_wakeup list` returned none at the start of this pass; the previously scheduled `wku_28e582ab30015NXMex2yYvlZBA` was not pending). New wakeup for this handoff: `wku_28e641333001scB5DgPZ6MStHh` due `2026-12-19T22:52:37Z`. No provider calls.
 3. If eligible: run at most one 25-page snapshot dry-run (`PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`; allow ~24 min for the script's built-in 30s/page pacing and 429 retries — do not let a short shell timeout kill it). Record snapshot id, coverage, floor, eligible_unseen, and new bound. Do NOT apply without coverage. Expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixture/grid coverage exists for new candidates. Do not retry more than once per bound.
 4. Never: rerun grids, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading.
 
@@ -39,4 +39,4 @@ PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q   # or: python3 -m venv /t
 
 ## Wakeup
 
-`wku_28e582ab30015NXMex2yYvlZBA` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
+`wku_28e641333001scB5DgPZ6MStHh` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
