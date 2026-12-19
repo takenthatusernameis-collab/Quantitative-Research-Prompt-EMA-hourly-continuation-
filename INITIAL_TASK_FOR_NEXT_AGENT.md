@@ -4,7 +4,7 @@ This file is the initial task message for the next agent. Read first: `README.md
 
 **Prior task COMPLETE.** The 2026-12-18T22:23Z bound elapsed and exactly one dry-run fetch ran (snapshot `mcap_snapshot_20261218_224737`, fetched 2026-12-18T22:47:37.804802Z, 25/25 pages, 2500 entries, lowest rank 2500 MARAX/USDT $1,202,588); 0 new eligible candidates; next 24 h bound `2026-12-19T22:47:37.804802Z`.
 
-**This pass (2026-12-19T06:35Z) re-verified the gate; it is still NOT ELIGIBLE** (~16 h 12 m remaining); no provider call was made. No wakeup was pending at session start (`cancel_wakeup list`: none; cron_list empty), so a NEW wakeup `wku_28d03781f001IC54Esie4sD9G2` was scheduled due `2026-12-19T22:52:37Z` (~5 min after the bound), superseding stale `wku_28c0680c00013nqA6h3JjL7IEE` (not pending).
+**This pass (2026-12-19T06:36Z) re-verified the gate; it is still NOT ELIGIBLE** (~16 h 11 m remaining); no provider call was made. `cancel_wakeup list` at session start returned NO pending wakeups (the `wku_28d03781f001IC54Esie4sD9G2` recorded by the 06:35Z pass was not pending), so a NEW wakeup `wku_28d0835110013pBg9r6eNCA5ZE` was scheduled due `2026-12-19T22:52:37Z` (~5 min after the bound), superseding stale `wku_28c0680c00013nqA6h3JjL7IEE`, `wku_28bf526a9001126JMo31KgnxvO`, `wku_28beded4f0019lbiNPiv977riZ`, `wku_28b9a1b2c3d4e5f6a7b8c9d0e1f2a3b4`, `wku_28b871edf001XCCegEIvqwuii6`, `wku_28b822c9f001SFQgtdcvgML3lD`, `wku_28b8054d3001Ge943hw814roE0`, `wku_28b65a19b001394gftGlhMYsT6`, `wku_28b577f51001Q3b8Hj7rVgyCyc` (none pending).
 
 ## Current state (verified 2026-12-19T06:35Z; gate re-verified this pass, no provider call)
 - Gate: **NOT ELIGIBLE** at bound `2026-12-19T22:47:37.804802Z` (~16 h 12 m remaining). `gate_status` returns `eligible=False` with reason "the 24 h refresh bound 2026-12-19T22:47:37.804802+00:00 has not elapsed yet".
@@ -16,7 +16,7 @@ This file is the initial task message for the next agent. Read first: `README.md
 - Fixtures: 371 CSVs in `data/fixtures/`; `fetch_manifest.json` present (367 entries). NS/USDT is the only universe symbol with no `data/fixtures/NS_USDT.csv` — check fixture coverage before any future `--apply` involving new symbols.
 - Tests: 273 passed, 0 failed (`PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q`, verified 2026-12-17T18:33Z). Default system python3 lacks pytest/numpy/pandas/requests — create a venv and install them to rerun. No code changes since, so no rerun was required.
 - git at start of pass: clean (checkpoint commits only; latest ae5ba06de6); no code changes, only handoff/doc edits in this pass.
-- Wakeup: `wku_28d03781f001IC54Esie4sD9G2` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
+- Wakeup: `wku_28d0835110013pBg9r6eNCA5ZE` due `2026-12-19T22:52:37Z` (~5 min after the bound `2026-12-19T22:47:37Z`). On fire, re-verify the gate with a datetime before any provider call.
 
 ## What to do
 1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-19T22:47:37.804802+00:00`). Pass a **datetime** to `gate_status`, not a string (a string raises `TypeError`).
