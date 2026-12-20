@@ -2,20 +2,21 @@
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`, and `TASK_FOR_NEXT_AGENT.md`.
 
-## Status at handoff (verified 2026-12-20T02:06Z)
+## Status at handoff (verified 2026-12-20T02:14Z)
 
-**Prior task COMPLETE (offline wait, 2026-12-20T02:02Z).** Gate was NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~21.6 h remaining). No provider call, no fetch, no grid rerun. State stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`).
+**Prior task COMPLETE (offline wait, 2026-12-20T02:14Z).** The gate was NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~21.4 h remaining). No provider call, no fetch, no grid rerun. State stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`).
 
-- Last fetch (2026-12-19T23:40Z, prior pass): snapshot `mcap_snapshot_20261219_234045`, 25/25 pages, 2500 entries, lowest rank 2500 ($1,229,288); floor GMEE/USDT $1,365,494 (was P2P/USDT $1,254,664); `coverage_reaches_below_floor=true`; `eligible_unseen=0`; `batch_selected=[]`; `next_eligible_refresh_at=2026-12-20T23:40:45.089659Z`.
+- Gate check at 2026-12-20T02:14:44Z: `eligible=False`, bound `2026-12-20T23:40:45.089659+00:00`, reason `"the 24 h refresh bound ... has not elapsed yet"`.
+- Last fetch (2026-12-19T23:40Z, prior pass): snapshot `mcap_snapshot_20261219_234045`, 25/25 pages, 2500 entries, lowest rank 2500 ($1,229,288); floor GMEE/USDT $1,365,494; `coverage_reaches_below_floor=true`; `eligible_unseen_below_floor_count=0`; `batch_selected=[]`; `next_eligible_refresh_at=2026-12-20T23:40:45.089659Z`.
 - Grid `results/20261022_134500_grid` FULLY COMPLETE: `completed_cells=24222`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (366 symbols × 66 pairs; invocation list includes duplicates). Do NOT rerun; no resume needed unless the universe expands.
 - PF: 52/24,222 stored cells have net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 45 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 - Fixtures: 371 CSVs in `data/fixtures/`; `fetch_manifest.json` present (367 entries). NS/USDT is the only universe symbol with no `data/fixtures/NS_USDT.csv` — check fixture coverage before any future `--apply` involving new symbols.
-- Tests: 273 passed, 0 failed (last verified 2026-12-17T12:56Z). Default system python3 lacks pytest/numpy/pandas/requests — create a venv (`/tmp/kvenv`) and install them to rerun. No code changes since, so no rerun required.
-- git clean at start of pass; no code/data changes this pass, only handoff edits.
+- Tests: RERUN this pass — 273 passed, 0 failed, 140.82s (`PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q`, completed 2026-12-20T02:13Z). No code changes this pass. Default system python3 lacks pytest/numpy/pandas; `/tmp/kvenv` has them installed.
+- git clean at start of pass; handoff edits to the three markdown files are uncommitted (no commit requested).
 
 ## What to do
 
-1. Re-verify gate eligibility at start (NOT ELIGIBLE until `2026-12-20T23:40:45.089659Z`). Pass a **datetime** to `gate_status`, not a string (a string raises `TypeError`).
+1. Re-verify gate eligibility at start with a **datetime** to `gate_status` (a string raises `TypeError`): `PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"`.
 2. If still not eligible: record the offline check in `NEXT_AGENT_TASK.md` (append a new `## Gate-check row — <UTC>Z (this pass; offline wait)`), update `TASK_FOR_NEXT_AGENT.md` and this handoff, and ensure a wakeup due ~`2026-12-20T23:45:45Z` is pending — schedule a new one if lost/expired. No provider calls.
 3. If eligible: run at most one 25-page snapshot dry-run (`PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`; allow ~24 min for the script's built-in 30s/page pacing and 429 retries — do not let a short shell timeout kill it). Record snapshot id, coverage, floor, eligible_unseen, and new bound. Do NOT apply without coverage. Expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixture/grid coverage exists for new candidates. Do not retry more than once per bound.
 4. Never: rerun grids, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading.
@@ -29,9 +30,11 @@ Historical research only; no orders/live/paper trading; preserve the documented 
 ```bash
 PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
 python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress.json')); print(p['completed_cells'], p['next_cell'], p['all_symbols_processed'], p['stopped'])"
-python3 -m pytest tests -q   # or: python3 -m venv /tmp/kvenv && /tmp/kvenv/bin/pip install pytest numpy pandas requests && /tmp/kvenv/bin/python -m pytest tests -q
+python3 -m pytest tests -q   # or: PYTHONPATH=. /tmp/kvenv/bin/python -m pytest tests -q (273 passed, 140.82s at 2026-12-20T02:13Z)
 ```
 
 ## Wakeup
 
-Wakeup due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45Z`), id `wku_291329ad2001baOv8UlxRhB9BF` (re-schedule if lost/expired). On fire, re-verify the gate with a datetime before any provider call. If still not eligible, append a new gate-check row and schedule the next wakeup due ~`2026-12-21T00:05:45Z`. If eligible, run exactly one 25-page dry-run fetch with no `--apply` and follow the gate rules above.
+Wakeup `wku_2913aa4a9001ow6DOjo3dQ7gr6` due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`). On fire, re-verify the gate with a datetime before any provider call. If still not eligible, append a new gate-check row and schedule the next wakeup due ~`2026-12-21T00:05:45Z`. If eligible, run exactly one 25-page dry-run fetch with no `--apply` and follow the gate rules above.
+
+Note: prior wakeups are not visible in a fresh session (`cancel_wakeup list` returns none); re-arm one every pass that does not fire.
