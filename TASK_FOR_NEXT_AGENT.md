@@ -8,6 +8,7 @@ Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-19T23:43Z).
 - **This pass (2026-12-19T23:43Z) re-verified the gate with a datetime:** NOT ELIGIBLE, bound `2026-12-20T23:40:45.089659Z` (~24 h remaining); no provider call, no fetch, no grid rerun. Grid still fully complete: `completed_cells=24222`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`. Wakeup `wku_290b0da80001Yr1X9TOJo681kq` scheduled due 2026-12-20T23:45:45Z.
 
 - **This pass (2026-12-19T23:47Z) re-verified the gate with a datetime:** NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~24 h remaining); no provider call, no fetch, no grid rerun. A new wakeup `wku_290b493a6001Q3e5l3XSeku2FF` is scheduled due ~`2026-12-20T23:45:45Z` (~5 min after the bound); prior-session `wku_290b0da80001Yr1X9TOJo681kq` is not pending in this session.
+- **This pass (2026-12-20T02:02Z) re-verified the gate with a datetime:** NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~21.7 h remaining; now `2026-12-20T02:02:30.018299+00:00`); no provider call, no fetch, no grid rerun. State stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`. Scheduling a new wakeup due ~`2026-12-20T23:45:45Z`.
 
 ## What the next agent must do
 

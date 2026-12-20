@@ -18,6 +18,7 @@ This file is the initial task message for the next agent. Read first: `README.md
 - git clean at start of pass; no code/data changes this pass, only handoff edits.
 
 - **This pass (2026-12-19T23:47Z) was an offline wait.** It re-verified the gate with a datetime: NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~24 h remaining). No provider call, no fetch, no grid rerun. A new wakeup `wku_290b493a6001Q3e5l3XSeku2FF` is scheduled due ~`2026-12-20T23:45:45Z` (~5 min after the bound); prior-session `wku_290b0da80001Yr1X9TOJo681kq` is not pending in this session. No code/data changes this pass, only handoff edits.
+- **This pass (2026-12-20T02:02Z) was an offline wait.** It re-verified the gate with a datetime: NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~21.7 h remaining). No provider call, no fetch, no grid rerun. State stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; wakeup due ~`2026-12-20T23:45:45Z` to be (re)scheduled if lost/expired. No code/data changes this pass, only handoff edits.
 
 ## What to do
 
