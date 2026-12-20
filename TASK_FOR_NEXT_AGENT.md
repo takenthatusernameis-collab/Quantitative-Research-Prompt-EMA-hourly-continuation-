@@ -1,12 +1,12 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T21:28Z).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T21:32Z).
 
-## Status at handoff (2026-12-20T21:28Z)
+## Status at handoff (2026-12-20T21:32Z)
 
-**Prior task COMPLETE (offline wait, 2026-12-20T21:28Z).** The gate was NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~2 h 13 m remaining). This pass (2026-12-20T21:28Z) re-verified the gate with a datetime; NOT ELIGIBLE (~2 h 13 m remaining); no provider call, no fetch, no grid rerun. State stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`). No wakeup was pending at session start (`cancel_wakeup list`: none); scheduled new wakeup `wku_2955ce317001OoqSllj4vcufh0` due ~`2026-12-20T23:45:45Z` (recorded in the new `## Gate-check row — 2026-12-20T21:28Z` at the end of `NEXT_AGENT_TASK.md`; prior ids superseded).
+**Prior task COMPLETE (offline wait, 2026-12-20T21:32Z).** The gate was NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~2 h 8 m remaining). This pass (2026-12-20T21:32Z) re-verified the gate with a datetime; NOT ELIGIBLE (~2 h 8 m remaining); no provider call, no fetch, no grid rerun. State stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`). No wakeup was pending at session start (`cancel_wakeup list`: none); scheduled new wakeup `wku_2955fcb7c001pxvg5YlWCTzSlS` due ~`2026-12-20T23:45:45Z` (recorded in the new `## Gate-check row — 2026-12-20T21:32Z` at the end of `NEXT_AGENT_TASK.md`; prior ids superseded).
 
-- Gate check at 2026-12-20T21:28Z: `eligible=False`, bound `2026-12-20T23:40:45.089659+00:00`, reason `"the 24 h refresh bound 2026-12-20T23:40:45.089659+00:00 has not elapsed yet"`. NOTE: passing a string for `now` raises `TypeError`; pass a datetime/UTC timestamp object.
+- Gate check at 2026-12-20T21:32Z: `eligible=False`, bound `2026-12-20T23:40:45.089659+00:00`, reason `"the 24 h refresh bound 2026-12-20T23:40:45.089659+00:00 has not elapsed yet"`. NOTE: passing a string for `now` raises `TypeError`; pass a datetime/UTC timestamp object.
 - Last fetch (2026-12-19T23:40Z, prior pass): snapshot `mcap_snapshot_20261219_234045`, 25/25 pages, 2500 entries, lowest rank 2500 ($1,229,288); floor GMEE/USDT $1,365,494; `coverage_reaches_below_floor=true`; `eligible_unseen_below_floor_count=0`; `batch_selected=[]`; `next_eligible_refresh_at=2026-12-20T23:40:45.089659Z`.
 - Grid `results/20261022_134500_grid` FULLY COMPLETE (re-verified this pass): `completed_cells=24222`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (366 symbols × 66 pairs; invocation list includes duplicates). Do NOT rerun; no resume needed unless the universe expands.
 - PF: 52/24,222 stored cells have net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 45 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
