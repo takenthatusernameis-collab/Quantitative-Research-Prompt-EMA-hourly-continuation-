@@ -1,10 +1,10 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T14:07Z).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T14:14Z).
 
-## Status at handoff (2026-12-20T14:07Z)
+## Status at handoff (2026-12-20T14:14Z)
 
-- **Prior task COMPLETE (offline wait):** this pass (2026-12-20T14:07Z) re-verified the gate with a datetime; NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~9 h 33 m remaining); no provider call, no fetch, no grid rerun; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; handoff docs updated. Wakeup `wku_293ca82db001OnyY6NEHt8MJL2` scheduled due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`). Prior wakeup `wku_293c0d899001SPnKcTE9D4OomB` superseded.
+- **Prior task COMPLETE (offline wait):** this pass (2026-12-20T14:14Z) re-verified the gate with a datetime; NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~9 h 26 m remaining); no provider call, no fetch, no grid rerun; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; handoff docs updated (this file, `INITIAL_TASK_FOR_NEXT_AGENT.md`, and a new `## Gate-check row — 2026-12-20T14:14Z` in `NEXT_AGENT_TASK.md`). Wakeup is NOT currently pending in a fresh session (`cancel_wakeup list`: none); re-arm one due ~`2026-12-20T23:45:45Z` (new id recorded in the gate-check row). The prior `wku_293ca82db001OnyY6NEHt8MJL2` was not visible/pending and is superseded.
 - Last fetch (2026-12-19T23:40Z, prior pass): snapshot `mcap_snapshot_20261219_234045`, 2500 entries / 25/25 pages, floor GMEE/USDT $1,365,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`).
 - Grid `results/20261022_134500_grid` FULLY COMPLETE: `completed_cells=24222`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (366 symbols × 66 pairs; invocation list includes duplicates). Do NOT rerun; no resume needed unless the universe expands.
 - PF: 52/24,222 stored cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 45 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
@@ -16,7 +16,7 @@ Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T14:07Z).
 ## What the next agent must do
 
 1. Re-verify gate eligibility at start with a **datetime** to `gate_status` (NOT ELIGIBLE until `2026-12-20T23:40:45.089659Z`; a string raises `TypeError`).
-2. If still not eligible: record the offline check in `NEXT_AGENT_TASK.md` (append a new `## Gate-check row — <UTC>Z (this pass; offline wait)`), update `TASK_FOR_NEXT_AGENT.md` and `INITIAL_TASK_FOR_NEXT_AGENT.md`, and ensure a wakeup due ~`2026-12-20T23:45:45Z` is pending (id `wku_293ca82db001OnyY6NEHt8MJL2`; schedule a new one if lost/expired). No provider calls.
+2. If still not eligible: record the offline check in `NEXT_AGENT_TASK.md` (append a new `## Gate-check row — <UTC>Z (this pass; offline wait)`), update `TASK_FOR_NEXT_AGENT.md` and `INITIAL_TASK_FOR_NEXT_AGENT.md`, and ensure a wakeup due ~`2026-12-20T23:45:45Z` is pending. In a fresh session `cancel_wakeup list` returns none, so schedule a new one (do not assume the id from the prior pass persists). No provider calls.
 3. If eligible: run at most one 25-page snapshot dry-run (`PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`; allow ~24 min for the script's built-in 30s/page pacing and 429 retries — do not let a short shell timeout kill it). Record snapshot id, coverage, floor, eligible_unseen, and new bound. Do NOT apply without coverage. Expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixture/grid coverage exists for new candidates. Do not retry more than once per bound.
 4. Never: rerun grids, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading.
 
@@ -34,4 +34,4 @@ python3 -m pytest tests -q   # or: PYTHONPATH=. /tmp/kvenv/bin/python -m pytest 
 
 ## Wakeup
 
-Wakeup `wku_293ca82db001OnyY6NEHt8MJL2` due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`). On fire, re-verify the gate with a datetime before any provider call. If still not eligible, append a new gate-check row and schedule the next wakeup due ~`2026-12-21T00:05:45Z`. If eligible, run exactly one 25-page dry-run fetch with no `--apply` and follow the gate rules above. Prior wakeup `wku_293c0d899001SPnKcTE9D4OomB` superseded.
+No wakeup is pending in a fresh session (`cancel_wakeup list`: none). Re-arm one due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`) at the start of each pass that does not fire. On fire, re-verify the gate with a datetime before any provider call. If still not eligible, append a new gate-check row and schedule the next wakeup due ~`2026-12-21T00:05:45Z`. If eligible, run exactly one 25-page dry-run fetch with no `--apply` and follow the gate rules above. Prior wakeup ids (`wku_293c0d899001SPnKcTE9D4OomB`, `wku_293ca82db001OnyY6NEHt8MJL2`) are superseded and not visible in this session.
