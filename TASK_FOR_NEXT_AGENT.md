@@ -1,17 +1,17 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T08:05Z).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T13:56Z).
 
-## Status at handoff (2026-12-20T08:05Z)
+## Status at handoff (2026-12-20T13:56Z)
 
-- **Prior task COMPLETE (offline wait):** this pass (2026-12-20T08:05Z) re-verified the gate with a datetime; NOT ELIGIBLE (~15 h 34 m remaining until bound `2026-12-20T23:40:45.089659Z`); no provider call, no fetch, no grid rerun; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; handoff docs updated. Wakeup `wku_2927ce4b1001KdgqzXIKySNu68` scheduled due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`). Prior wakeup `wku_2927947a7001orNGOZVdHbugG7` was not pending in this session.
+- **Prior task COMPLETE (offline wait):** this pass (2026-12-20T13:56Z) re-verified the gate with a datetime; NOT ELIGIBLE (~9 h 44 m remaining until bound `2026-12-20T23:40:45.089659Z`); no provider call, no fetch, no grid rerun; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; handoff docs updated. Wakeup `wku_293bcc85a0019X9dfcBLZKBZsn` scheduled due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`). Prior wakeup `wku_2927ce4b1001KdgqzXIKySNu68` was not pending in this session.
 - Last fetch (2026-12-19T23:40Z, prior pass): snapshot `mcap_snapshot_20261219_234045`, 2500 entries / 25/25 pages, floor GMEE/USDT $1,365,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`).
 - Grid `results/20261022_134500_grid` FULLY COMPLETE: `completed_cells=24222`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (366 symbols × 66 pairs; invocation list includes duplicates). Do NOT rerun; no resume needed unless the universe expands.
 - PF: 52/24,222 stored cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 45 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 - Fixtures: 371 CSVs in `data/fixtures/`; `fetch_manifest.json` present (367 entries); NS/USDT is the only universe symbol with no `data/fixtures/NS_USDT.csv` — check fixture coverage before any future `--apply` involving new symbols.
 - Tests: 273 passed, 0 failed, 140.82s (completed 2026-12-20T02:13Z); default system python3 lacks pytest/numpy/pandas; use `/tmp/kvenv`. No code changes this pass, so no other reruns needed.
 - git clean at start of pass; handoff edits uncommitted in the working tree (3 modified markdown files); no commit was requested.
-- Gate-check rows at the end of `NEXT_AGENT_TASK.md` are the authoritative append-only log (2026-12-19T23:40Z through 2026-12-20T08:05Z).
+- Gate-check rows at the end of `NEXT_AGENT_TASK.md` are the authoritative append-only log (2026-12-19T23:40Z through 2026-12-20T13:56Z).
 
 ## What the next agent must do
 
@@ -34,4 +34,4 @@ python3 -m pytest tests -q   # or: PYTHONPATH=. /tmp/kvenv/bin/python -m pytest 
 
 ## Wakeup
 
-Wakeup `wku_2927947a7001orNGOZVdHbugG7` due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`). On fire, re-verify the gate with a datetime before any provider call. If still not eligible, append a new gate-check row and schedule the next wakeup due ~`2026-12-21T00:05:45Z`. If eligible, run exactly one 25-page dry-run fetch with no `--apply` and follow the gate rules above.
+Wakeup `wku_293bcc85a0019X9dfcBLZKBZsn` due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`). On fire, re-verify the gate with a datetime before any provider call. If still not eligible, append a new gate-check row and schedule the next wakeup due ~`2026-12-21T00:05:45Z`. If eligible, run exactly one 25-page dry-run fetch with no `--apply` and follow the gate rules above.
