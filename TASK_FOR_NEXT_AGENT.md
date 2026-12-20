@@ -1,10 +1,10 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T02:16Z).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-20T07:46Z).
 
-## Status at handoff (2026-12-20T02:16Z)
+## Status at handoff (2026-12-20T07:46Z)
 
-- **Prior task COMPLETE (offline wait):** the 2026-12-20T02:16Z pass re-verified the gate with a datetime; it was NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~21.4 h remaining). This pass did the same: no provider call, no fetch, no grid rerun; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; handoff docs updated. Wakeup `wku_2913f876e001ffG4H6VN7YPasT` scheduled due `2026-12-20T23:45:45Z` (~5 min after the bound); prior wakeups `wku_2913aa4a9001ow6DOjo3dQ7gr6`/`wku_291329ad2001baOv8UlxRhB9BF`/`wku_290b0da80001Yr1X9TOJo681kq`/`wku_290b493a6001Q3e5l3XSeku2FF` were not pending in this session.
+- **Prior task COMPLETE (offline wait):** the 2026-12-20T02:16Z pass re-verified the gate with a datetime; it was NOT ELIGIBLE until bound `2026-12-20T23:40:45.089659Z` (~21.4 h remaining). This pass (2026-12-20T07:46Z) did the same: gate verified with a datetime, NOT ELIGIBLE (~15 h 54 m remaining); no provider call, no fetch, no grid rerun; state stays `AWAITING_NEW_ELIGIBLE_CANDIDATES`; handoff docs updated. No wakeup was pending at session start; a new wakeup must be scheduled due ~`2026-12-20T23:45:45Z` (~5 min after the bound `2026-12-20T23:40:45.089659Z`). Prior wakeups `wku_2913f876e001ffG4H6VN7YPasT`/`wku_2913aa4a9001ow6DOjo3dQ7gr6`/`wku_291329ad2001baOv8UlxRhB9BF`/`wku_290b0da80001Yr1X9TOJo681kq`/`wku_290b493a6001Q3e5l3XSeku2FF` were not pending in this session.
 - Last fetch (2026-12-19T23:40Z, prior pass): snapshot `mcap_snapshot_20261219_234045`, 2500 entries / 25/25 pages, floor GMEE/USDT $1,365,494, `eligible_unseen_below_floor_count=0`, `batch_selected=[]`; `universe/mcap_rank.json` unchanged (366 symbols, updated_at 2026-12-14T05:17:09.192131Z, applied snapshot `mcap_snapshot_20261214_051432`).
 - Grid `results/20261022_134500_grid` FULLY COMPLETE: `completed_cells=24222`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (366 symbols × 66 pairs; invocation list includes duplicates). Do NOT rerun; no resume needed unless the universe expands.
 - PF: 52/24,222 stored cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55, 7 trades; 45 with trade_count>=30 and sharpe_ratio>0) — full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
