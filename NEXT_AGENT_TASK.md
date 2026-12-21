@@ -1925,3 +1925,17 @@ for s in missing[:10]: print(f'  {s}')
 - Wakeup: no wakeup was pending at session start. No new wakeup scheduled — next bound `2026-12-22T00:55:38.783805Z` (~24 h away). If the next agent needs to wait for the bound, schedule a wakeup due ~`2026-12-22T01:00:38Z` (~5 min after the bound). Prior wakeup `wku_2956e29650013BjoEN0pT0wI5p` fired and is superseded.
 - Files changed this pass: NEXT_AGENT_TASK.md (new row), TASK_FOR_NEXT_AGENT.md, INITIAL_TASK_FOR_NEXT_AGENT.md (handoff docs only), universe/mcap_rank.json (366→367 symbols, +HEART/USDT), universe/last_scan.json (state EXPANSION_AVAILABLE, new snapshot/bound). Handoff edits uncommitted in the working tree; no commit requested.
 - next: run the full 66-pair EMA grid on HEART/USDT (the newly added 367th symbol); do NOT touch the provider before `2026-12-22T00:55:38.783805Z`; no rerun of the existing completed grid; no fetch candles; no cost/fill/EMA signal changes; no orders/deployment.
+
+## Gate-check row — 2026-12-21T01:18Z (this pass; verification only)
+
+- now ≈ `2026-12-21T01:18:15Z` (gate verified with a datetime, not a string) < bound `2026-12-22T00:55:38.783805+00:00` → gate NOT ELIGIBLE (~23 h 37 m remaining); no provider call, no fetch, no grid rerun.
+- gate_status: eligible=False, bound=`2026-12-22T00:55:38.783805+00:00`, now=`2026-12-21T01:18:15.624648+00:00`, reason="the 24 h refresh bound 2026-12-22T00:55:38.783805+00:00 has not elapsed yet".
+- Prior task status: COMPLETE (verified 2026-12-21T01:18Z). Expansion applied in prior pass (00:58Z): `universe/mcap_rank.json` 366 → 367 symbols (+HEART/USDT), snapshot `mcap_snapshot_20261221_005538`; grid on HEART/USDT complete. No provider call, no fetch, no grid rerun, no code/data changes this pass; handoff docs refreshed (timestamps + test duration) in INITIAL_TASK_FOR_NEXT_AGENT.md / TASK_FOR_NEXT_AGENT.md.
+- State remains GRID_COMPLETE / EXPANSION_AVAILABLE; `next_eligible_refresh_at=2026-12-22T00:55:38.783805Z`.
+- Grid: FULLY COMPLETE (re-verified 2026-12-21T01:18Z): results/20261022_134500_grid/progress.json completed_cells=24288, next_cell=null, all_symbols_processed=true, stopped=false. Do NOT rerun existing grid. HEART/USDT grid now complete.
+- PF: 52/24,222 prior cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55); HEART cells all net PF < 1 (max 0.7222). Full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
+- Fixtures: 372 CSVs in data/fixtures/; NS/USDT is the only universe symbol with no data/fixtures/NS_USDT.csv.
+- Tests: 273 passed in 82.00s, 0 failed (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-21T01:18Z); no code changed this pass.
+- Wakeup: no wakeup was pending at session start. No new wakeup scheduled — next bound `2026-12-22T00:55:38Z` (~24 h away). If the next agent needs to wait for the bound, schedule a wakeup due ~`2026-12-22T01:00:38Z` (~5 min after the bound). Prior wakeups superseded.
+- Files changed this pass: INITIAL_TASK_FOR_NEXT_AGENT.md, TASK_FOR_NEXT_AGENT.md (handoff timestamp/duration refresh only); NEXT_AGENT_TASK.md (this row). No code/data changes; git clean; no commit requested.
+- next: do not touch the provider before `2026-12-22T00:55:38Z`; on wakeup/after bound, re-verify gate_status with a datetime, then either run the single dry-run refresh (if eligible) or record the offline wait and re-arm the wakeup.
