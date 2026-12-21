@@ -1,8 +1,8 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, the latest `## Gate-check row` at the end of `NEXT_AGENT_TASK.md`, and `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-21T01:18Z.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-21T01:25Z.
 
-## Status at handoff (verified 2026-12-21T01:18Z)
+## Status at handoff (verified 2026-12-21T01:25Z)
 
 **Prior task COMPLETE.** Gate was ELIGIBLE (bound `2026-12-20T23:40:45.089659Z` had elapsed). Ran exactly one 25-page snapshot dry-run (no `--apply`) → snapshot `mcap_snapshot_20261221_005538` (2500 entries, 25/25 pages, lowest rank 2500 $1,205,838). Floor GMEE/USDT $1,286,604. `eligible_unseen_below_floor_count=1`: HEART/USDT (Humans.ai), rank #2460, mcap $1,266,082. Fixture `data/fixtures/HEART_USDT.csv` exists. All expansion conditions met (`eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixture coverage). Applied expansion via `--apply-from` + `--apply` (no provider call): `universe/mcap_rank.json` 366 → 367 symbols (HEART/USDT appended). State is now `EXPANSION_AVAILABLE`.
 
@@ -30,19 +30,19 @@ Historical research only; no orders/live/paper trading; preserve the documented 
 PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
 python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress.json')); print(p['completed_cells'], p['next_cell'], p['all_symbols_processed'], p['stopped'])"
 python3 -c "import json; u=json.load(open('universe/mcap_rank.json')); print(u['n_symbols'], u['updated_at'], u['snapshot_id'])"
-python3 -m pytest tests -q   # 273 passed, 82.00s at 2026-12-21T01:18Z
+python3 -m pytest tests -q   # 273 passed, 82.00s at 2026-12-21T01:25Z
 ```
 
 ## Wakeup
 
 No wakeup was pending at session start. No new wakeup scheduled — the next bound is `2026-12-22T00:55:38Z` (~24 h away). If the next agent needs to wait for the bound, schedule a wakeup due ~`2026-12-22T01:00:38Z` (~5 min after the bound). Prior wakeups are superseded.
 
-## Gate-check row — 2026-12-21T01:18Z (this pass)
+## Gate-check row — 2026-12-21T01:25Z (this pass)
 
-- now ≈ `2026-12-21T01:13:29Z` < bound `2026-12-22T00:55:38.783805Z` → gate NOT ELIGIBLE.
+- now ≈ `2026-12-21T01:25:15Z` < bound `2026-12-22T00:55:38.783805Z` → gate NOT ELIGIBLE.
 - Expansion already applied this pass: `universe/mcap_rank.json` 366 → 367 symbols, added_in_this_expansion=["HEART/USDT"], updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538`.
 - State: GRID_COMPLETE / EXPANSION_AVAILABLE (was AWAITING_NEW_ELIGIBLE_CANDIDATES). next_eligible_refresh_at=`2026-12-22T00:55:38.783805Z`.
 - Grid: FULLY COMPLETE — 24,288 cells (24,222 prior + 66 HEART/USDT), next_cell=null, all_symbols_processed=true, stopped=false. Do NOT rerun existing grid. HEART/USDT grid now complete.
 - PF: 52/24,222 prior cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55); HEART cells all net PF < 1 (max 0.7222). Full-sample only, none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 - Fixtures: 372 CSVs in data/fixtures/; NS/USDT is the only universe symbol with no data/fixtures/NS_USDT.csv.
-- Tests: 273 passed in 82.00s, 0 failed (2026-12-21T01:18Z); no code changed this pass.
+- Tests: 273 passed in 82.00s, 0 failed (2026-12-21T01:25Z); no code changed this pass.
