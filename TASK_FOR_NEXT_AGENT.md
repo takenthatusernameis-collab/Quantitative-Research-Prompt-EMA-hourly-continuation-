@@ -1,8 +1,8 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-21T06:22Z).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-21T06:29Z).
 
-## Status at handoff (verified 2026-12-21T06:22Z)
+## Status at handoff (verified 2026-12-21T06:29Z)
 
 **Prior task COMPLETE.** Gate was ELIGIBLE (bound `2026-12-20T23:40:45.089659Z` had elapsed). Ran exactly one 25-page snapshot dry-run (no `--apply`) → snapshot `mcap_snapshot_20261221_005538` (2500 entries, 25/25 pages, lowest rank 2500 $1,205,838). Floor GMEE/USDT $1,286,604. `eligible_unseen_below_floor_count=1`: HEART/USDT (Humans.ai), rank #2460, mcap $1,266,082. Fixture `data/fixtures/HEART_USDT.csv` exists. All expansion conditions met (`eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixture coverage). Applied expansion via `--apply-from` + `--apply` (no provider call): `universe/mcap_rank.json` 366 → 367 entries / 364 unique (HEART/USDT appended; AERO/USDT, SAFE/USDT, ACT/USDT each appear twice). State is now `EXPANSION_AVAILABLE`.
 
@@ -39,7 +39,7 @@ python3 -m pytest tests -q   # 273 passed, 85.13s at 2026-12-21T06:22Z
 
 ## Wakeup
 
-Wakeup `wku_29743ddd8001BEVCQBummeJjMk` is scheduled for `2026-12-22T01:00:38Z` (~5 min after the bound `2026-12-22T00:55:38.783805Z`). On fire: re-verify the gate with a datetime (not a string); if eligible run exactly one 25-page dry-run snapshot (no `--apply`; allow ~24 min pacing/429 retries), record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume the grid only if eligible_unseen>0 AND coverage_reaches_below_floor AND fixtures exist for new candidates; else record the offline wait and re-arm a wakeup ~24 h after the new bound. Prior wakeups are superseded.
+Wakeup re-armed in this session as `wku_29749eb44001sXWsztq56waMRL` due `2026-12-22T01:00:38Z` (~5 min after the bound `2026-12-22T00:55:38.783805Z`). The prior `wku_29743ddd8001BEVCQBummeJjMk` is not visible/pending in this fresh session and is superseded. On fire: re-verify the gate with a datetime (not a string); if eligible run exactly one 25-page dry-run snapshot (no `--apply`; allow ~24 min pacing/429 retries), record snapshot id, coverage, floor, eligible_unseen, new bound; expand+resume the grid only if eligible_unseen>0 AND coverage_reaches_below_floor AND fixtures exist for new candidates; else record the offline wait and re-arm a wakeup ~24 h after the new bound. Prior wakeups are superseded.
 
 ## Gate-check row — 2026-12-21T01:25Z (this pass)
 
@@ -63,4 +63,18 @@ Wakeup `wku_29743ddd8001BEVCQBummeJjMk` is scheduled for `2026-12-22T01:00:38Z` 
 - Tests: 273 passed, 0 failed, 85.13s (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-21T06:22Z). System python3 lacked pytest/numpy/pandas; installed with `python3 -m pip install --user pytest numpy pandas`. No code changes since 01:18Z.
 - Wakeup: scheduled `wku_29743ddd8001BEVCQBummeJjMk` due `2026-12-22T01:00:38Z` (~5 min after bound). On fire: re-verify gate with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`; ~24 min pacing/429 retries), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if eligible_unseen>0 AND coverage_reaches_below_floor AND fixtures exist for new candidates; else record offline wait and re-arm ~24h after new bound. Prior wakeups superseded.
 - Files changed this pass: TASK_FOR_NEXT_AGENT.md (status/what-to-do/wakeup + this row), NEXT_AGENT_TASK.md, INITIAL_TASK_FOR_NEXT_AGENT.md (handoff/docs only). No code/data changes; git status clean at pass start, then uncommitted handoff edits; no commit requested.
+- next: do not touch the provider before `2026-12-22T00:55:38Z`; on wakeup/after bound, re-verify gate_status with a datetime, then either run the single dry-run refresh (if eligible) or record the offline wait and re-arm the wakeup.
+
+## Gate-check row — 2026-12-21T06:29Z (this pass; verification only; tests rerun)
+
+- now ≈ `2026-12-21T06:29:10Z` (gate verified with a datetime, not a string) < bound `2026-12-22T00:55:38.783805+00:00` → gate NOT ELIGIBLE (~18 h 26 m remaining); no provider call, no fetch, no grid rerun.
+- gate_status: eligible=False, bound=`2026-12-22T00:55:38.783805+00:00`, now=`2026-12-21T06:24:37.122830+00:00` (earliest check this pass), reason="the 24 h refresh bound 2026-12-22T00:55:38.783805+00:00 has not elapsed yet".
+- Prior task status: COMPLETE. Expansion applied 2026-12-21T00:57:59.241534Z (+HEART/USDT, 367 entries / 364 unique), snapshot `mcap_snapshot_20261221_005538`; HEART/USDT grid complete. No provider call, no fetch, no grid rerun, no code/data changes this pass; handoff/docs only and this wakeup.
+- State: GRID_COMPLETE / EXPANSION_AVAILABLE; `next_eligible_refresh_at=2026-12-22T00:55:38.783805Z`.
+- Grid re-verified 2026-12-21T06:29Z: progress completed_cells=24288, next_cell=null, all_symbols_processed=true, stopped=false; 368 symbol directories / 24,288 cell `summary.json` files. Direct scan: 52 net PF > 1 overall (all in the prior 24,222; HEART 0), max 2.227366213741068 BABYDOGE/USDT P50_55; HEART/USDT 66/66 cells, max 0.7222342762921026 at P12_200, none >1. Full-sample only; none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
+- Coverage caveat: grid includes 5 legacy symbols not in the current universe (ACE/USDT, ALEX/USDT, CPOOL/USDT, TRADE/USDT, XMR/USDT) and excludes NS/USDT (no `data/fixtures/NS_USDT.csv`, no grid cells). Current universe 367 entries / 364 unique. Do not rerun the completed grid to chase NS; separate bounded task + fixture first.
+- Fixtures: 371 CSV files + `fetch_manifest.json` (367 entries) = 372 directory entries; NS/USDT is the only universe symbol with no fixture (re-checked 2026-12-21T06:29Z).
+- Tests: 273 passed, 0 failed, 89.85s (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-21T06:29Z). No code changes; system python3 has pytest/numpy/pandas via `python3 -m pip install --user`.
+- Wakeup: this session had no pending wakeup at start; re-armed `wku_29749eb44001sXWsztq56waMRL` due `2026-12-22T01:00:38Z` (~5 min after bound). On fire: re-verify gate with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`; ~24 min pacing/429 retries), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if eligible_unseen>0 AND coverage_reaches_below_floor AND fixtures exist for new candidates; else record the offline wait and re-arm ~24 h after the new bound. Prior wakeups superseded.
+- Files changed this pass: TASK_FOR_NEXT_AGENT.md (header/status/wakeup + this row), NEXT_AGENT_TASK.md, INITIAL_TASK_FOR_NEXT_AGENT.md (handoff/docs only). No code/data changes; git status clean at pass start, then uncommitted handoff edits; no commit requested.
 - next: do not touch the provider before `2026-12-22T00:55:38Z`; on wakeup/after bound, re-verify gate_status with a datetime, then either run the single dry-run refresh (if eligible) or record the offline wait and re-arm the wakeup.
