@@ -54,3 +54,14 @@ The previous wakeup `wku_29749eb44001sXWsztq56waMRL` was due `2026-12-22T01:00:3
 - State: GRID_COMPLETE / EXPANSION_AVAILABLE; `next_eligible_refresh_at=2026-12-22T00:55:38.783805Z`.
 - Grid re-verified: progress completed_cells=24288, next_cell=null, all_symbols_processed=true, stopped=false. Tests 273 passed, 0 failed, 81.94s.
 - next: do not touch the provider before `2026-12-22T00:55:38Z`; on wakeup/after bound, re-verify gate_status with a datetime, then either run the single dry-run refresh (if eligible) or record the offline wait and re-arm the wakeup.
+
+## Gate-check row — 2026-12-21T15:39:32Z (this pass; verification only; tests not rerun)
+
+- now ≈ `2026-12-21T15:39:32Z` < bound `2026-12-22T00:55:38.783805+00:00` → gate NOT ELIGIBLE (~9 h 16 m remaining); no provider call, no fetch, no grid rerun.
+- gate_status: eligible=False, bound=`2026-12-22T00:55:38.783805+00:00`, now=`2026-12-21T15:39:32.545958+00:00`, reason="the 24 h refresh bound 2026-12-22T00:55:38.783805+00:00 has not elapsed yet".
+- Prior task status: COMPLETE. Expansion applied 2026-12-21T00:57:59.241534Z (+HEART/USDT, 367 entries / 364 unique), snapshot `mcap_snapshot_20261221_005538`; HEART/USDT grid complete. No provider call, no fetch, no grid rerun, no code/data changes this pass; handoff/docs only.
+- State: GRID_COMPLETE / EXPANSION_AVAILABLE; `next_eligible_refresh_at=2026-12-22T00:55:38.783805Z`.
+- Grid re-verified: progress completed_cells=24288, next_cell=null, all_symbols_processed=true, stopped=false.
+- Universe: `universe/mcap_rank.json` 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538`.
+- Fixtures: HEART_USDT.csv exists; NS_USDT.csv missing (only universe symbol with no fixture).
+- next: do not touch the provider before `2026-12-22T00:55:38Z`; on wakeup/after bound, re-verify gate_status with a datetime, then either run the single dry-run refresh (if eligible) or record the offline wait and re-arm the wakeup.
