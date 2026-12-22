@@ -1,10 +1,10 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-22T18:04Z.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-22T18:11Z.
 
 ## Bottom line
 
-The prior task is COMPLETE. Re-verified 2026-12-22T18:04Z: gate NOT ELIGIBLE until bound `2026-12-23T04:00:12.317859+00:00` (~10 h remaining). Bound `2026-12-22T00:55:38.783805Z` elapsed; exactly one 25-page snapshot dry-run (no `--apply`) executed → snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 $1,183,502). Floor moved to P2P/USDT $1,187,537; `coverage_reaches_below_floor=true`; `eligible_unseen_below_floor_count=0` (no NEW unseen below floor); state is now `AWAITING_NEW_ELIGIBLE_CANDIDATES`. New bound `2026-12-23T04:00:12.317859+00:00`. The universe (`universe/mcap_rank.json`) is unchanged at 367 entries / 364 unique — no expansion was applied. The full 66-pair EMA grid remains complete (24,288 cells). **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before `2026-12-23T04:00:12Z`.**
+The prior task is COMPLETE. Re-verified 2026-12-22T18:11Z: gate NOT ELIGIBLE until bound `2026-12-23T04:00:12.317859+00:00` (~9 h 49 m remaining). Bound `2026-12-22T00:55:38.783805Z` elapsed; exactly one 25-page snapshot dry-run (no `--apply`) executed → snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 $1,183,502). Floor moved to P2P/USDT $1,187,537; `coverage_reaches_below_floor=true`; `eligible_unseen_below_floor_count=0` (no NEW unseen below floor); state is now `AWAITING_NEW_ELIGIBLE_CANDIDATES`. New bound `2026-12-23T04:00:12.317859+00:00`. The universe (`universe/mcap_rank.json`) is unchanged at 367 entries / 364 unique — no expansion was applied. The full 66-pair EMA grid remains complete (24,288 cells). **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before `2026-12-23T04:00:12Z`.**
 
 ## What the next agent must do (in order)
 
@@ -13,9 +13,9 @@ The prior task is COMPLETE. Re-verified 2026-12-22T18:04Z: gate NOT ELIGIBLE unt
 3. If eligible and the policy permits, run **exactly one** 25-page snapshot dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound, and only expand+resume the grid if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates. Otherwise record the offline wait and re-arm a wakeup ~24 h after the new bound.
 4. **Never:** rerun the existing grid, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading. Do not rerun the completed grid to chase NS/USDT without a separate bounded task and a fixture.
 
-## Status at handoff (verified 2026-12-22T18:04Z)
+## Status at handoff (verified 2026-12-22T18:11Z)
 
-**Prior task COMPLETE.** Dry-run executed 2026-12-22T04:00:12Z (snapshot `mcap_snapshot_20261222_040012`); gate re-verified 2026-12-22T18:04Z still NOT ELIGIBLE until `2026-12-23T04:00:12Z` (`gate_status` returns `eligible=False`, bound not elapsed); no provider call for expansion, no fetch of candles, no grid rerun, no code/data changes this pass; handoff/docs only; tests unchanged.
+**Prior task COMPLETE.** Dry-run executed 2026-12-22T04:00:12Z (snapshot `mcap_snapshot_20261222_040012`); gate re-verified 2026-12-22T18:11Z still NOT ELIGIBLE until `2026-12-23T04:00:12Z` (`gate_status` returns `eligible=False`, bound not elapsed); no provider call for expansion, no fetch of candles, no grid rerun, no code/data changes this pass; handoff/docs only; tests rerun and passing.
 
 - Gate check: `eligible=False` until bound `2026-12-23T04:00:12.317859+00:00` (now ≈ `2026-12-22T18:04Z`). NOTE: passing a string for `now` raises `TypeError`; pass a datetime/UTC timestamp object.
 - Universe: `universe/mcap_rank.json` 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538` (unchanged — dry run only).
@@ -23,7 +23,7 @@ The prior task is COMPLETE. Re-verified 2026-12-22T18:04Z: gate NOT ELIGIBLE unt
 - Grid `results/20261022_134500_grid`: `completed_cells=24288` (24,222 prior + 66 HEART), `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (369 symbol directories incl. legacy duplicates). Do NOT rerun.
 - Coverage caveat: grid includes 5 legacy symbols not in current universe (ACE/USDT, ALEX/USDT, CPOOL/USDT, TRADE/USDT, XMR/USDT) and excludes NS/USDT (no `data/fixtures/NS_USDT.csv`, no grid cells). Current universe 367 entries / 364 unique. Do not rerun completed grid to chase NS; needs separate bounded task + fixture.
 - Fixtures: 372 directory entries (371 CSVs + `fetch_manifest.json`, 367 entries); HEART_USDT.csv present; NS_USDT.csv missing.
-- Tests: 273 passed, 0 failed (last verified 2026-12-22T04:11Z; `PYTHONPATH=. python3 -m pytest tests -q`); no code changes since 2026-12-21T01:18Z; no rerun needed. pytest not installed in this session — install with `python3 -m pip install --user pytest numpy pandas` if rerunning.
+- Tests: 273 passed, 0 failed, 137.14s (`PYTHONPATH=. python3 -m pytest tests -q`, verified 2026-12-22T18:11Z); no code changes since 2026-12-21T01:18Z; no rerun needed. pytest not installed in this session — install with `python3 -m pip install --user pytest numpy pandas` if rerunning.
 - git clean at start of pass; no uncommitted changes; no commit requested.
 - PF: 52/24,222 prior cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55); HEART cells all net PF < 1 (max 0.7222342762921026 at P12_200). Full-sample only; none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 
@@ -37,7 +37,7 @@ Historical research only; no orders/live/paper trading; preserve the documented 
 PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
 python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress.json')); print(p['completed_cells'], p['next_cell'], p['all_symbols_processed'], p['stopped'])"
 python3 -c "import json; u=json.load(open('universe/mcap_rank.json')); print(u['n_symbols'], u['updated_at'], u['snapshot_id'], len(set(u['symbols'])))"
-python3 -m pytest tests -q   # 273 passed, 77.69s at 2026-12-22T04:11Z (pytest via `pip install --user pytest numpy pandas`)
+python3 -m pytest tests -q   # 273 passed, 137.14s at 2026-12-22T18:11Z (pytest via `pip install --user pytest numpy pandas`)
 ```
 
 ## Wakeup
