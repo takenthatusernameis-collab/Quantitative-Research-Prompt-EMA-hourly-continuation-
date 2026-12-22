@@ -1,29 +1,29 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-21T23:16Z.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-22T04:11Z.
 
 ## Bottom line
 
-The prior task is COMPLETE. The universe was expanded to include HEART/USDT (367 entries / 364 unique) and the full 66-pair EMA grid is complete (24,288 cells). The refresh gate is NOT ELIGIBLE until `2026-12-22T00:55:38.783805+00:00` (~1 h 39 min remaining). **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before that bound.**
+The prior task is COMPLETE. The 24 h refresh bound `2026-12-22T00:55:38.783805+00:00` elapsed (~04:05Z); exactly one 25-page snapshot dry-run (no `--apply`) was executed → snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 $1,183,502). Floor moved to P2P/USDT $1,187,537; `coverage_reaches_below_floor=true`; `eligible_unseen_below_floor_count=0` (no NEW unseen below floor); state is now `AWAITING_NEW_ELIGIBLE_CANDIDATES`. New bound `2026-12-23T04:00:12.317859+00:00`. The universe (`universe/mcap_rank.json`) is unchanged at 367 entries / 364 unique — no expansion was applied. The full 66-pair EMA grid remains complete (24,288 cells). **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before `2026-12-23T04:00:12Z`.**
 
 ## What the next agent must do (in order)
 
-1. **NOTHING until `2026-12-22T00:55:38.783805Z`.** The gate is not eligible; the provider must not be queried before the bound. No `--apply`, no fetch, no grid rerun before the bound unless using `--override-gate` with a written reason.
+1. **NOTHING until `2026-12-23T04:00:12Z`.** The gate is not eligible until that bound. No `--apply`, no fetch, no grid rerun before the bound unless using `--override-gate` with a written reason.
 2. **After the bound elapses**, re-check `gate_status(universe/last_scan.json)` with a datetime (never a string). If eligible, follow the adaptive research-gate policy (`README.md` / `AGENTS.md` #4) to decide whether to refresh the market-cap ranking.
 3. If eligible and the policy permits, run **exactly one** 25-page snapshot dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound, and only expand+resume the grid if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates. Otherwise record the offline wait and re-arm a wakeup ~24 h after the new bound.
 4. **Never:** rerun the existing grid, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading. Do not rerun the completed grid to chase NS/USDT without a separate bounded task and a fixture.
 
-## Status at handoff (verified 2026-12-21T23:16Z)
+## Status at handoff (verified 2026-12-22T04:11Z)
 
-**Prior task COMPLETE.** Expansion applied 2026-12-21T00:57:59.241534Z (+HEART/USDT, 366 → 367 entries / 364 unique), snapshot `mcap_snapshot_20261221_005538`; HEART/USDT grid complete. No provider call, no fetch, no grid rerun, no code/data changes this pass; handoff/docs only; tests rerun.
+**Prior task COMPLETE.** Dry-run executed 2026-12-22T04:00:12Z (snapshot `mcap_snapshot_20261222_040012`); no provider call for expansion, no fetch of candles, no grid rerun, no code/data changes this pass; handoff/docs only; tests rerun.
 
-- Gate check: `eligible=False`, bound `2026-12-22T00:55:38.783805+00:00`, now `2026-12-21T23:16:26Z`. Reason: the 24 h refresh bound has not elapsed yet (~1 h 39 m remaining). NOTE: passing a string for `now` raises `TypeError`; pass a datetime/UTC timestamp object.
-- Universe: `universe/mcap_rank.json` 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538`.
-- `universe/last_scan.json`: state `EXPANSION_AVAILABLE`, `next_eligible_refresh_at=2026-12-22T00:55:38.783805+00:00`, `eligible_unseen_below_floor_count=1` (HEART/USDT already expanded; no NEW unseen below floor), `coverage_reaches_below_floor=true`, floor GMEE/USDT $1,286,604.
+- Gate check: `eligible=False` until bound `2026-12-23T04:00:12.317859+00:00` (now ≈ `2026-12-22T04:11:00Z`). NOTE: passing a string for `now` raises `TypeError`; pass a datetime/UTC timestamp object.
+- Universe: `universe/mcap_rank.json` 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538` (unchanged — dry run only).
+- `universe/last_scan.json`: state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, `next_eligible_refresh_at=2026-12-23T04:00:12.317859+00:00`, `eligible_unseen_below_floor_count=0`, `coverage_reaches_below_floor=true`, floor P2P/USDT $1,187,537, snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 $1,183,502).
 - Grid `results/20261022_134500_grid`: `completed_cells=24288` (24,222 prior + 66 HEART), `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (369 symbol directories incl. legacy duplicates). Do NOT rerun.
 - Coverage caveat: grid includes 5 legacy symbols not in current universe (ACE/USDT, ALEX/USDT, CPOOL/USDT, TRADE/USDT, XMR/USDT) and excludes NS/USDT (no `data/fixtures/NS_USDT.csv`, no grid cells). Current universe 367 entries / 364 unique. Do not rerun completed grid to chase NS; needs separate bounded task + fixture.
 - Fixtures: 372 directory entries (371 CSVs + `fetch_manifest.json`, 367 entries); HEART_USDT.csv present; NS_USDT.csv missing.
-- Tests: 273 passed, 0 failed, 89.66s (`PYTHONPATH=. python3 -m pytest tests -q`, completed this pass). pytest/numpy/pandas installed via `python3 -m pip install --user pytest numpy pandas`. No code changes since 2026-12-21T01:18Z.
+- Tests: 273 passed, 0 failed, 77.69s (`PYTHONPATH=. python3 -m pytest tests -q`, completed this pass). pytest/numpy/pandas installed via `python3 -m pip install --user pytest numpy pandas`. No code changes since 2026-12-21T01:18Z.
 - git clean at start of pass; handoff edits uncommitted; no commit requested.
 - PF: 52/24,222 prior cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55); HEART cells all net PF < 1 (max 0.7222342762921026 at P12_200). Full-sample only; none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 
@@ -37,9 +37,9 @@ Historical research only; no orders/live/paper trading; preserve the documented 
 PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
 python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress.json')); print(p['completed_cells'], p['next_cell'], p['all_symbols_processed'], p['stopped'])"
 python3 -c "import json; u=json.load(open('universe/mcap_rank.json')); print(u['n_symbols'], u['updated_at'], u['snapshot_id'], len(set(u['symbols'])))"
-python3 -m pytest tests -q   # 273 passed, 89.66s at 2026-12-21T23:16Z (pytest via `pip install --user pytest numpy pandas`)
+python3 -m pytest tests -q   # 273 passed, 77.69s at 2026-12-22T04:11Z (pytest via `pip install --user pytest numpy pandas`)
 ```
 
 ## Wakeup
 
-Wakeup `wku_29ae05a9d001cKn6VOvQxrsx4G` scheduled due `2026-12-22T01:00:38Z` (~5 min after the bound `2026-12-22T00:55:38.783805Z`). Prior wakeups superseded. On fire: re-verify the gate with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`; ~24 min pacing/429 retries), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
+Wakeup `wku_29bf20cda001S2YvaR2H1t7o90` scheduled due `2026-12-24T04:00:12Z` (~24 h after the new bound `2026-12-23T04:00:12.317859Z`). Prior wakeups superseded. On fire: re-verify the gate with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`; ~24 min pacing/429 retries), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
