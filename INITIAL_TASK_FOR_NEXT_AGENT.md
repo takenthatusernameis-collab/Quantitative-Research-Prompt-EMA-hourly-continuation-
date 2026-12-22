@@ -1,10 +1,10 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-22T18:11Z.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-22T18:21Z.
 
 ## Bottom line
 
-The prior task is COMPLETE. Re-verified 2026-12-22T18:11Z: gate NOT ELIGIBLE until bound `2026-12-23T04:00:12.317859+00:00` (~9 h 49 m remaining). Bound `2026-12-22T00:55:38.783805Z` elapsed; exactly one 25-page snapshot dry-run (no `--apply`) executed → snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 $1,183,502). Floor moved to P2P/USDT $1,187,537; `coverage_reaches_below_floor=true`; `eligible_unseen_below_floor_count=0` (no NEW unseen below floor); state is now `AWAITING_NEW_ELIGIBLE_CANDIDATES`. New bound `2026-12-23T04:00:12.317859+00:00`. The universe (`universe/mcap_rank.json`) is unchanged at 367 entries / 364 unique — no expansion was applied. The full 66-pair EMA grid remains complete (24,288 cells). **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before `2026-12-23T04:00:12Z`.**
+The prior task is COMPLETE. Re-verified 2026-12-22T18:21Z: gate NOT ELIGIBLE until bound `2026-12-23T04:00:12.317859+00:00` (~9 h 39 m remaining). Bound `2026-12-22T00:55:38.783805Z` elapsed; exactly one 25-page snapshot dry-run (no `--apply`) executed → snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 $1,183,502). Floor moved to P2P/USDT $1,187,537; `coverage_reaches_below_floor=true`; `eligible_unseen_below_floor_count=0` (no NEW unseen below floor); state is now `AWAITING_NEW_ELIGIBLE_CANDIDATES`. New bound `2026-12-23T04:00:12.317859+00:00`. The universe (`universe/mcap_rank.json`) is unchanged at 367 entries / 364 unique — no expansion was applied. The full 66-pair EMA grid remains complete (24,288 cells). **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before `2026-12-23T04:00:12Z`.**
 
 ## What the next agent must do (in order)
 
@@ -15,9 +15,9 @@ The prior task is COMPLETE. Re-verified 2026-12-22T18:11Z: gate NOT ELIGIBLE unt
 
 ## Status at handoff (verified 2026-12-22T18:11Z)
 
-**Prior task COMPLETE.** Dry-run executed 2026-12-22T04:00:12Z (snapshot `mcap_snapshot_20261222_040012`); gate re-verified 2026-12-22T18:11Z still NOT ELIGIBLE until `2026-12-23T04:00:12Z` (`gate_status` returns `eligible=False`, bound not elapsed); no provider call for expansion, no fetch of candles, no grid rerun, no code/data changes this pass; handoff/docs only; tests rerun and passing.
+**Prior task COMPLETE.** Dry-run executed 2026-12-22T04:00:12Z (snapshot `mcap_snapshot_20261222_040012`); gate re-verified 2026-12-22T18:21Z still NOT ELIGIBLE until `2026-12-23T04:00:12Z` (`gate_status` returns `eligible=False`, bound not elapsed); no provider call for expansion, no fetch of candles, no grid rerun, no code/data changes this pass; handoff/docs only; tests last verified passing 2026-12-22T18:11Z (273 passed), no rerun needed since no code changed.
 
-- Gate check: `eligible=False` until bound `2026-12-23T04:00:12.317859+00:00` (now ≈ `2026-12-22T18:04Z`). NOTE: passing a string for `now` raises `TypeError`; pass a datetime/UTC timestamp object.
+- Gate check: `eligible=False` until bound `2026-12-23T04:00:12.317859+00:00` (now ≈ `2026-12-22T18:21Z`). NOTE: passing a string for `now` raises `TypeError`; pass a datetime/UTC timestamp object.
 - Universe: `universe/mcap_rank.json` 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538` (unchanged — dry run only).
 - `universe/last_scan.json`: state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, `next_eligible_refresh_at=2026-12-23T04:00:12.317859+00:00`, `eligible_unseen_below_floor_count=0`, `coverage_reaches_below_floor=true`, floor P2P/USDT $1,187,537, snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 $1,183,502).
 - Grid `results/20261022_134500_grid`: `completed_cells=24288` (24,222 prior + 66 HEART), `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (369 symbol directories incl. legacy duplicates). Do NOT rerun.
