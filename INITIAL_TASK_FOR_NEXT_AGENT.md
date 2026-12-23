@@ -1,8 +1,8 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`. Updated 2026-12-23T09:58Z.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`. Updated 2026-12-23T10:07Z.
 
-**Current pass (2026-12-23T09:58Z):** prior task COMPLETE; gate re-verified NOT ELIGIBLE until bound `2026-12-24T09:37:44.223926Z` (now `2026-12-23T09:58:36Z`, ~23h39m remaining). Strict offline wait: no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes. Wakeup `wku_2a25ba854001vW3JsTGihAyQvo` armed due `2026-12-24T09:42:44Z` (~5 min after the bound).
+**Current pass (2026-12-23T10:07Z):** prior task COMPLETE; gate re-verified NOT ELIGIBLE until bound `2026-12-24T09:37:44.223926Z` (now `2026-12-23T10:07:07Z`, ~23h30m remaining). Strict offline wait continues. Strict offline wait: no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes. Wakeup `wku_2a25ba854001vW3JsTGihAyQvo` armed due `2026-12-24T09:42:44Z` (~5 min after the bound).
 
 ## Bottom line
 
