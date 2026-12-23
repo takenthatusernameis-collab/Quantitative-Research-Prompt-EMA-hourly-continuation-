@@ -514,7 +514,17 @@ Wakeup re-armed in this session as `wku_29fef68a3001h4S4lG5TvYpM9N` due `2026-12
 - Files changed this pass: `TASK_FOR_NEXT_AGENT.md` (status header + this row), `INITIAL_TASK_FOR_NEXT_AGENT.md` (refreshed initial task message). No code/data changes; working tree clean at pass start; no commit requested.
 - next: do not touch the provider before `2026-12-23T04:00:12Z`; on wakeup/after bound, re-verify `gate_status` with a datetime, then either run the single dry-run refresh (if eligible) or record the offline wait and re-arm the wakeup.
 
-## Gate-check row — 2026-12-22T22:46Z (this pass; offline wait re-verification; tests rerun; wakeup re-armed; gate NOT ELIGIBLE)
+## Gate-check row — 2026-12-23T02:51Z (this pass; offline wait re-verification; gate NOT ELIGIBLE)
+
+- now ≈ `2026-12-23T02:51:30Z` (gate verified with a datetime, not a string) < bound `2026-12-23T04:00:12.317859+00:00` → gate NOT ELIGIBLE (~1 h 9 m remaining); no provider call, no fetch, no grid rerun, no code/data changes; handoff/docs only.
+- gate_status: eligible=False, bound=`2026-12-23T04:00:12.317859+00:00`, now=`2026-12-23T02:51:30.840348+00:00`, reason="the 24 h refresh bound 2026-12-23T04:00:12.317859+00:00 has not elapsed yet".
+- Prior task status: COMPLETE. Snapshot `mcap_snapshot_20261222_040012` executed 2026-12-22T04:00:12Z; `eligible_unseen_below_floor_count=0`; state `AWAITING_NEW_ELIGIBLE_CANDIDATES`. This pass re-verified only.
+- State: GRID_COMPLETE / AWAITING_NEW_ELIGIBLE_CANDIDATES; `next_eligible_refresh_at=2026-12-23T04:00:12.317859+00:00`.
+- Universe: `universe/mcap_rank.json` 367 entries / 364 unique (unchanged).
+- Grid: `completed_cells=24288`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`. Do NOT rerun.
+- Wakeup: `wku_2a0cfbf65001emHTL44TxmDBG2` armed for `2026-12-23T04:05:12Z` (~5 min after bound). On fire: re-verify gate with datetime; if eligible run single 25-page dry-run (no --apply); else record offline wait and re-arm ~24 h.
+- Files changed this pass: `TASK_FOR_NEXT_AGENT.md` (this row), `INITIAL_TASK_FOR_NEXT_AGENT.md` (refreshed). No code/data changes.
+- next: do not touch provider before `2026-12-23T04:00:12Z`; on wakeup/after bound, re-verify `gate_status` with a datetime.
 
 - now ≈ `2026-12-22T22:46:40Z` (gate verified with a datetime, not a string) < bound `2026-12-23T04:00:12.317859+00:00` → gate NOT ELIGIBLE (~5 h 13 m remaining); no provider call, no fetch, no grid rerun, no code/data changes; handoff/docs only; wakeup re-armed.
 - gate_status: eligible=False, bound=`2026-12-23T04:00:12.317859+00:00`, now=`2026-12-22T22:42:48.879483+00:00` (check at pass start; header re-verified 22:46:40Z), reason="the 24 h refresh bound 2026-12-23T04:00:12.317859+00:00 has not elapsed yet".

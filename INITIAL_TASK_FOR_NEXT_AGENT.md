@@ -1,6 +1,6 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-22T22:52Z.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-23T02:51Z.
 
 ## Bottom line
 
@@ -8,7 +8,7 @@ The prior task is COMPLETE. A single 25-page snapshot dry-run (no `--apply`) was
 
 Tests were re-run this pass 2026-12-22T22:50Z: 273 passed, 0 failed, 62.12s (`PYTHONPATH=. python3 -m pytest tests -q`); pytest/numpy/pandas were installed to user site. No code changes since 2026-12-21T01:18Z.
 
-Wakeup `wku_29bf20cda001S2YvaR2H1t7o90` is armed for `2026-12-24T04:00:12Z` (~24 h after the bound `2026-12-23T04:00:12.317859Z`). Prior `wku_29fef68a3001h4S4lG5TvYpM9N` (due 2026-12-23T04:05:12Z) is superseded by the 2026-12-22T11:28Z handoff's re-arming; if not visible/pending in a fresh session, schedule an equivalent wakeup ~5 min after the bound.
+Wakeup `wku_2a0cfbf65001emHTL44TxmDBG2` is armed for `2026-12-23T04:05:12Z` (~5 min after the bound `2026-12-23T04:00:12.317859Z`). If not visible/pending in a fresh session, schedule an equivalent wakeup ~5 min after the bound.
 
 **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before `2026-12-23T04:00:12Z`.** If this message is read before the bound, do nothing and wait for the wakeup. If read after the bound, re-check the gate with a datetime and continue at step 2.
 
