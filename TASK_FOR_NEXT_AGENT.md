@@ -1,10 +1,10 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-23T09:58Z).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-23T16:43Z).
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`. Updated 2026-12-23T09:58Z.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`. Updated 2026-12-23T16:43Z.
 
-**Current pass (2026-12-23T09:58Z):** prior task COMPLETE; gate re-verified NOT ELIGIBLE until bound `2026-12-24T09:37:44.223926Z` (now `2026-12-23T09:58:36Z`, ~23h39m remaining). Strict offline wait: no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes. Wakeup `wku_2a25ba854001vW3JsTGihAyQvo` armed due `2026-12-24T09:42:44Z` (~5 min after the bound).
+**Current pass (2026-12-23T16:43Z):** prior task COMPLETE; gate re-verified NOT ELIGIBLE until bound `2026-12-24T09:37:44.223926Z` (now `2026-12-23T16:43:45Z`, ~16h54m remaining). Strict offline wait: no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes. Wakeup `wku_2a25ba854001vW3JsTGihAyQvo` armed due `2026-12-24T09:42:44Z` (~5 min after the bound).
 
 ## Bottom line
 
@@ -86,6 +86,19 @@ A wakeup was armed this pass as `wku_2a25ba854001vW3JsTGihAyQvo`, due `2026-12-2
 - Fixtures: 371 CSVs + `fetch_manifest.json` (367 entries) = 372 directory entries; NS/USDT is the only universe symbol with no fixture.
 - Tests: 273 passed, 0 failed (last run 2026-12-23T09:37Z, 108.51s); no code changes since 2026-12-21T01:18Z; no rerun needed.
 - Wakeup: prior `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`) superseded. Schedule next wakeup ~2026-12-24T09:42:44Z (~5 min after bound `2026-12-24T09:37:44Z`). On fire: re-verify gate_status with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
+- Files changed this pass: `TASK_FOR_NEXT_AGENT.md` (this row). No code/data changes; git clean at pass start; handoff edits uncommitted; no commit requested.
+
+## Gate-check row — 2026-12-23T16:43Z (this pass; prior task complete; offline wait until new bound)
+
+- now ≈ `2026-12-23T16:43:45Z` (gate verified with a datetime, not a string) < bound `2026-12-24T09:37:44.223926+00:00` → gate NOT ELIGIBLE (~16h54m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes.
+- Prior task status: COMPLETE (2026-12-23T09:37Z pass: bound `2026-12-23T04:00:12.317859Z` elapsed, gate ELIGIBLE, exactly one 25-page dry-run snapshot `mcap_snapshot_20261223_093744` executed no `--apply`, `eligible_unseen_below_floor_count=0`, state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, no expansion applied, universe unchanged).
+- gate_status: eligible=False, bound=`2026-12-24T09:37:44.223926+00:00`, now=`2026-12-23T16:43:45+00:00`, reason="the 24 h refresh bound 2026-12-24T09:37:44.223926+00:00 has not elapsed yet".
+- State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `next_eligible_refresh_at=2026-12-24T09:37:44.223926+00:00`; `eligible_unseen_below_floor_count=0`; `coverage_reaches_below_floor=true`; floor ZKJ/USDT $1,214,809; snapshot `mcap_snapshot_20261223_093744` (2500 entries, 25/25 pages, lowest rank 2500 $1,179,244).
+- Universe: `universe/mcap_rank.json` 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538` (unchanged — dry run only).
+- Grid `results/20261022_134500_grid`: `completed_cells=24288`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (369 symbol directories incl. legacy duplicates). Do NOT rerun.
+- Fixtures: 371 CSVs + `fetch_manifest.json` (367 entries) = 372 directory entries; NS/USDT is the only universe symbol with no fixture.
+- Tests: 273 passed, 0 failed (last run 2026-12-23T09:37Z, 108.51s); no code changes since 2026-12-21T01:18Z; no rerun needed.
+- Wakeup: `wku_2a25ba854001vW3JsTGihAyQvo` due `2026-12-24T09:42:44Z` (~5 min after bound `2026-12-24T09:37:44Z`); supersedes prior `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`). On fire: re-verify gate_status with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
 - Files changed this pass: `TASK_FOR_NEXT_AGENT.md` (this row). No code/data changes; git clean at pass start; handoff edits uncommitted; no commit requested.
 
 ## Gate-check row — 2026-12-23T09:58Z (this pass; prior task complete; offline wait; wakeup re-armed)
