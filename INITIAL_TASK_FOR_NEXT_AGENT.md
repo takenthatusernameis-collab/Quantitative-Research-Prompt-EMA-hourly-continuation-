@@ -1,10 +1,10 @@
 # INITIAL_TASK_FOR_NEXT_AGENT.md — Resume the EMA hourly continuation universe-refresh gate
 
-This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-23T03:17Z.
+This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md`. Updated 2026-12-23T03:24Z.
 
 ## Bottom line
 
-The prior task is COMPLETE. A single 25-page snapshot dry-run (no `--apply`) was executed at `2026-12-22T04:00:12.317859Z`, producing snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 at $1,183,502). It found `eligible_unseen_below_floor_count=0` (no NEW unseen candidate below the floor), so no expansion was applied. The universe (`universe/mcap_rank.json`) is unchanged at 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538`. The full 66-pair EMA grid remains complete at `results/20261022_134500_grid` (24,288 cells; `next_cell=null`, `all_symbols_processed=true`, `stopped=false`). The gate is NOT ELIGIBLE until bound `2026-12-23T04:00:12.317859+00:00` (~43 m remaining as of 2026-12-23T03:17Z). The current task is therefore a strict offline wait, not a provider refresh.
+The prior task is COMPLETE. A single 25-page snapshot dry-run (no `--apply`) was executed at `2026-12-22T04:00:12.317859Z`, producing snapshot `mcap_snapshot_20261222_040012` (2500 entries, 25/25 pages, lowest rank 2500 at $1,183,502). It found `eligible_unseen_below_floor_count=0` (no NEW unseen candidate below the floor), so no expansion was applied. The universe (`universe/mcap_rank.json`) is unchanged at 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538`. The full 66-pair EMA grid remains complete at `results/20261022_134500_grid` (24,288 cells; `next_cell=null`, `all_symbols_processed=true`, `stopped=false`). The gate is NOT ELIGIBLE until bound `2026-12-23T04:00:12.317859+00:00` (~36 m remaining as of 2026-12-23T03:24Z). The current task is therefore a strict offline wait, not a provider refresh.
 
 Tests were last re-run 2026-12-23T02:52Z: 273 passed, 0 failed, 62.12s (`PYTHONPATH=. python3 -m pytest tests -q`); pytest/numpy/pandas were installed to user site. No code changes since 2026-12-21T01:18Z.
 
