@@ -1,10 +1,10 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-23T17:01Z).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-23T17:19Z).
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`. Updated 2026-12-23T17:06Z.
 
-**Current pass (2026-12-23T17:06Z):** prior task COMPLETE (offline wait; gate re-verified NOT ELIGIBLE until bound `2026-12-24T09:37:44.223926Z` (now `2026-12-23T17:06:20Z`, ~16h31m remaining). Strict offline wait: no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes. Wakeup `wku_2a3da1550001Qrw8G5UV09IdSs` due `2026-12-24T09:42:44Z` (~5 min after the bound) remains armed from the prior pass; the prior id `wku_2a25ba854001vW3JsTGihAyQvo` was not visible/pending in this session.
+**Current pass (2026-12-23T17:19Z):** prior task COMPLETE (2026-12-23T17:06Z offline re-verify); gate re-verified NOT ELIGIBLE until bound `2026-12-24T09:37:44.223926Z` (now `2026-12-23T17:18:50Z`, ~16h19m remaining / 58,734 s). Strict offline wait: no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes. This fresh session could not verify prior wakeups; equivalent wakeup `wku_2a3e9c4b3001E4rYPygNAxz6bN` armed due `2026-12-24T09:42:44Z` (~5 min after the bound).
 
 ## Bottom line
 
@@ -14,9 +14,20 @@ The gate is NOT ELIGIBLE until the new bound `2026-12-24T09:37:44.223926+00:00`.
 
 Tests: last full run 273 passed, 0 failed, 108.51s (`PYTHONPATH=. python3 -m pytest tests -q`, 2026-12-23T09:37Z); no code changes since 2026-12-21T01:18Z; no rerun needed this pass (no code/data changes).
 
-This pass armed wakeup `wku_2a25ba854001vW3JsTGihAyQvo`, due `2026-12-24T09:42:44Z` (~5 min after the bound `2026-12-24T09:37:44Z`). Prior wakeup `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`) is superseded. If the new wakeup is not visible/pending in a fresh session, schedule an equivalent one ~5 min after the bound `2026-12-24T09:37:44Z`.
+This fresh session could not verify prior wakeups; armed equivalent wakeup `wku_2a3e9c4b3001E4rYPygNAxz6bN`, due `2026-12-24T09:42:44Z` (~5 min after the bound `2026-12-24T09:37:44Z`). Prior wakeups `wku_2a25ba854001vW3JsTGihAyQvo` and `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`) are superseded. If the new wakeup is not visible/pending in a fresh session, schedule an equivalent one ~5 min after the bound `2026-12-24T09:37:44Z`.
 
 **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before `2026-12-24T09:37:44Z`.** If this message is read before the bound, do nothing and wait for the wakeup. If read after the bound, re-check the gate with a datetime and continue at step 2.
+
+## Next agent task (this message)
+
+**Current state:** gate CLOSED until bound `2026-12-24T09:37:44.223926+00:00` (re-verified 2026-12-23T17:18:50Z; ~16h19m remaining). The grid is fully complete (24,288 cells) and the universe is unchanged (367 entries / 364 unique, snapshot `mcap_snapshot_20261221_005538`). The last provider-eligible action was the 2026-12-23T09:37:44Z dry-run (no `--apply`), which found `eligible_unseen_below_floor_count=0`.
+
+**Do, in order:**
+1. Before the bound: nothing. No provider call, no `--apply`, no grid rerun, no candle fetch, no cost/fill/EMA change.
+2. After the bound: re-check `gate_status(universe/last_scan.json)` with a `datetime` (never a string). If eligible, run **exactly one** 25-page snapshot dry-run (no `--apply`), record snapshot id/coverage/floor/`eligible_unseen`/new bound, and only expand+resume the grid if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates.
+3. If not eligible or no new eligible candidates: record the offline wait and re-arm a wakeup ~24 h after the new bound.
+
+**Never:** rerun the existing grid, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading. Do not rerun the completed grid to chase NS/USDT without a separate bounded task and a fixture.
 
 ## What the next agent must do (in order)
 
