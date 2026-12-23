@@ -4,7 +4,7 @@ Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-23T09:58Z).
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`. Updated 2026-12-23T09:58Z.
 
-**Current pass (2026-12-23T09:58Z):** prior task COMPLETE; gate re-verified NOT ELIGIBLE until bound `2026-12-24T09:37:44.223926Z` (now `2026-12-23T09:58:36Z`, ~23h39m remaining). Strict offline wait: no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes. Wakeup `wku_2a256bb1c001zfnwkOE9RNcj4x` armed due `2026-12-24T09:42:44Z` (~5 min after the bound).
+**Current pass (2026-12-23T09:58Z):** prior task COMPLETE; gate re-verified NOT ELIGIBLE until bound `2026-12-24T09:37:44.223926Z` (now `2026-12-23T09:58:36Z`, ~23h39m remaining). Strict offline wait: no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes. Wakeup `wku_2a25ba854001vW3JsTGihAyQvo` armed due `2026-12-24T09:42:44Z` (~5 min after the bound).
 
 ## Bottom line
 
@@ -14,7 +14,7 @@ The gate is NOT ELIGIBLE until the new bound `2026-12-24T09:37:44.223926+00:00`.
 
 Tests: last full run 273 passed, 0 failed, 108.51s (`PYTHONPATH=. python3 -m pytest tests -q`, 2026-12-23T09:37Z); no code changes since 2026-12-21T01:18Z; no rerun needed this pass (no code/data changes).
 
-This pass armed wakeup `wku_2a256bb1c001zfnwkOE9RNcj4x`, due `2026-12-24T09:42:44Z` (~5 min after the bound `2026-12-24T09:37:44Z`). Prior wakeup `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`) is superseded. If the new wakeup is not visible/pending in a fresh session, schedule an equivalent one ~5 min after the bound `2026-12-24T09:37:44Z`.
+This pass armed wakeup `wku_2a25ba854001vW3JsTGihAyQvo`, due `2026-12-24T09:42:44Z` (~5 min after the bound `2026-12-24T09:37:44Z`). Prior wakeup `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`) is superseded. If the new wakeup is not visible/pending in a fresh session, schedule an equivalent one ~5 min after the bound `2026-12-24T09:37:44Z`.
 
 **Do not query the provider, fetch candles, rerun the grid, apply an expansion, or change costs/fills/EMA signal before `2026-12-24T09:37:44Z`.** If this message is read before the bound, do nothing and wait for the wakeup. If read after the bound, re-check the gate with a datetime and continue at step 2.
 
@@ -52,7 +52,7 @@ python3 -m pytest tests -q   # 273 passed, 108.51s at 2026-12-23T09:37Z (pytest 
 
 ## Wakeup
 
-A wakeup was armed this pass as `wku_2a256bb1c001zfnwkOE9RNcj4x`, due `2026-12-24T09:42:44Z` (~5 min after the bound `2026-12-24T09:37:44Z`); prior `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`) is superseded. If not visible/pending in a fresh session, schedule an equivalent one ~5 min after the bound `2026-12-24T09:37:44Z`. On fire: re-verify the gate with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`; ~24 min pacing/429 retries), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
+A wakeup was armed this pass as `wku_2a25ba854001vW3JsTGihAyQvo`, due `2026-12-24T09:42:44Z` (~5 min after the bound `2026-12-24T09:37:44Z`); prior `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`) is superseded. If not visible/pending in a fresh session, schedule an equivalent one ~5 min after the bound `2026-12-24T09:37:44Z`. On fire: re-verify the gate with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`; ~24 min pacing/429 retries), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
 
 ## Files changed this pass
 
@@ -98,5 +98,5 @@ A wakeup was armed this pass as `wku_2a256bb1c001zfnwkOE9RNcj4x`, due `2026-12-2
 - Grid `results/20261022_134500_grid`: `completed_cells=24288`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (369 symbol directories incl. legacy duplicates). Do NOT rerun.
 - Fixtures: 371 CSVs + `fetch_manifest.json` (367 entries) = 372 directory entries; NS/USDT is the only universe symbol with no fixture.
 - Tests: 273 passed, 0 failed (last run 2026-12-23T09:37Z, 108.51s); no code changes since 2026-12-21T01:18Z; no rerun needed.
-- Wakeup: this pass armed `wku_2a256bb1c001zfnwkOE9RNcj4x` due `2026-12-24T09:42:44Z` (~5 min after bound `2026-12-24T09:37:44Z`); supersedes prior `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`). On fire: re-verify gate_status with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
+- Wakeup: this pass armed `wku_2a25ba854001vW3JsTGihAyQvo` due `2026-12-24T09:42:44Z` (~5 min after bound `2026-12-24T09:37:44Z`); supersedes prior `wku_2a0d6068f001kKJb9kEComNzQQ` (due `2026-12-23T04:05:12Z`). On fire: re-verify gate_status with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
 - Files changed this pass: `NEXT_AGENT_TASK.md` (this row + header/current-handoff); `TASK_FOR_NEXT_AGENT.md` (this row); `INITIAL_TASK_FOR_NEXT_AGENT.md` (this row). No code/data changes; git clean at pass start; handoff edits uncommitted; no commit requested.
