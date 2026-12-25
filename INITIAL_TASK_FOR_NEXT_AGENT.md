@@ -1,6 +1,6 @@
 # Initial Task for Next Agent — EMA Hourly Continuation Universe Expansion
 
-Pass: 2026-12-25T15:10Z. Prior task complete: gate NOT ELIGIBLE (bound 2026-12-25T15:54:30.405485Z, ~44m remaining at pass time); offline wait only, no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes. Full suite last run 273 passed, 0 failed, 143.47s (completed 2026-12-25T07:36Z); no code changes since 2026-12-21T01:18Z. Authoritative state remains the last Gate-check row and NEXT_AGENT_TASK.md.
+Pass: 2026-12-25T15:12Z. Prior task complete: gate NOT ELIGIBLE (bound 2026-12-25T15:54:30.405485Z, ~42m remaining at pass time; re-verified at 15:12:22Z); offline wait only, no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes. Full suite re-run this pass: 273 passed, 0 failed, 61.02s (completed 2026-12-25T15:14Z); last earlier run 143.47s (2026-12-25T07:36Z); no code changes since 2026-12-21T01:18Z. Authoritative state remains the last Gate-check row and NEXT_AGENT_TASK.md. Fresh session had no pending wakeup, so this pass armed `wku_2adc4dcec001D4TPf8sL42zyMW` due 2026-12-25T15:59:30Z.
 
 ## Your single task
 
@@ -39,5 +39,5 @@ Wait for the refresh bound to elapse, then perform exactly one gated universe-re
 - last_scan state: EXPANSION_AVAILABLE, eligible_unseen=1 (RWA/USDT), floor ZKJ/USDT $1,253,924, snapshot mcap_snapshot_20261224_155430, coverage 2500/25 pages reaches below floor.
 - Universe: 367 entries / 364 unique, mcap_rank.json unchanged (snapshot_id mcap_snapshot_20261221_005538).
 - Grid: results/20261022_134500_grid fully complete (24,288 cells, next_cell=null).
-- Tests: 273 passed, 0 failed.
-- Wakeup to verify: wku_2ac210972001L1qsPg07gQ84NH due 2026-12-25T15:59:30Z.
+- Tests: 273 passed, 0 failed (last full run 61.02s, completed 2026-12-25T15:14Z; prior 143.47s at 07:36Z); pytest/numpy/pandas reinstalled to user site this session to run it.
+- Wakeup to verify: `wku_2adc4dcec001D4TPf8sL42zyMW` due 2026-12-25T15:59:30Z (~5 min after the bound). This fresh session had no pending wakeup (`cron_list` empty); the prior `wku_2ac210972001L1qsPg07gQ84NH` was not visible/pending, so this one supersedes all prior wakeups. If the wakeup is not visible/pending when the next agent starts, schedule an equivalent one ~5 min after `2026-12-25T15:54:30Z`.
