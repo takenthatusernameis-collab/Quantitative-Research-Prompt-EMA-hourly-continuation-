@@ -81,3 +81,6 @@ If not eligible, or no new eligible candidate has a fixture: record the offline 
 - git: working tree clean at pass start (HEAD `74e46f999c`, checkpoint commit); handoff edits uncommitted; no commit requested.
 - PF: 52/24,222 prior cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55); HEART cells all net PF < 1 (max 0.7222342762921026 at P12_200). Full-sample only; none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
 - Correction: RWA/USDT is not pending (see correction above); the 06:19Z row's "RWA/USDT remains the only eligible unseen candidate" line is stale.
+
+---
+Pass 2026-12-26T06:32Z: gate re-verified NOT ELIGIBLE (bound 2026-12-27T00:41:41.410821Z); offline wait, no changes. Wakeup wku_2b102d09f0010UUYBUUahv9Z1m due 2026-12-27T00:46:41Z.
