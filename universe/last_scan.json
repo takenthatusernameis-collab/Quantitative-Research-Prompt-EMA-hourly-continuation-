@@ -1,17 +1,17 @@
 {
-  "recorded_at": "2026-12-24T15:54:30.903033+00:00",
-  "state": "EXPANSION_AVAILABLE",
-  "snapshot_id": "mcap_snapshot_20261224_155430",
-  "snapshot_path": "universe/mcap_snapshot_20261224_155430.json",
+  "recorded_at": "2026-12-26T00:41:41.934581+00:00",
+  "state": "AWAITING_NEW_ELIGIBLE_CANDIDATES",
+  "snapshot_id": "mcap_snapshot_20261226_004141",
+  "snapshot_path": "universe/mcap_snapshot_20261226_004141.json",
   "snapshot_source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
-  "scanned_at": "2026-12-24T15:54:30.405485+00:00",
+  "scanned_at": "2026-12-26T00:41:41.410821+00:00",
   "coverage": {
     "pages_requested": 25,
     "pages_fetched": 25,
     "all_requested_pages_returned": true,
     "entries_count": 2500,
     "lowest_rank_covered": 2500,
-    "lowest_market_cap_usd": 1203470
+    "lowest_market_cap_usd": 1205042
   },
   "coverage_reaches_below_floor": true,
   "universe_n": 367,
@@ -19,17 +19,8 @@
     "symbol": "ZKJ/USDT",
     "market_cap_usd": 1253924
   },
-  "eligible_unseen_below_floor_count": 1,
-  "eligible_unseen_below_floor": [
-    {
-      "rank": 2470,
-      "symbol": "RWA",
-      "name": "Real World AI",
-      "market_cap_usd": 1245880
-    }
-  ],
-  "batch_selected": [
-    "RWA/USDT"
-  ],
-  "next_eligible_refresh_at": "2026-12-25T15:54:30.405485+00:00"
+  "eligible_unseen_below_floor_count": 0,
+  "eligible_unseen_below_floor": [],
+  "batch_selected": [],
+  "next_eligible_refresh_at": "2026-12-27T00:41:41.410821+00:00"
 }
