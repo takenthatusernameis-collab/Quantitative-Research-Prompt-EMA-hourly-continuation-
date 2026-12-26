@@ -1,8 +1,6 @@
 # Initial Task for Next Agent — EMA Hourly Continuation Universe Refresh
 
-Pass: 2026-12-26T00:52Z (this session). Gate re-verified NOT ELIGIBLE until bound `2026-12-27T00:41:41.410821+00:00` (`gate_status` with real datetime 2026-12-26T00:52:39Z). No provider call, no --apply, no grid rerun, no candle fetch, no code/data changes. Wakeup armed (wku_2afd5f283001WIu5r4MQjb1YeY) to resume ~2026-12-27T00:52:43Z, after the bound. Full task below unchanged.
-
-This session (2026-12-26T00:42Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at `2026-12-26T00:43:25Z` → NOT ELIGIBLE (~23h58m remaining until bound `2026-12-27T00:41:41.410821+00:00`). No provider call, no --apply, no grid rerun, no candle fetch, no code/data changes. Full suite re-ran as verification: 273 passed, 0 failed, 82.43s (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-26T00:42Z); pytest/numpy/pandas installed to user site this session. No code changes since 2026-12-21T01:18Z. Working tree clean (HEAD `02e7b226b8`). Authoritative state: last_scan.json recorded_at `2026-12-26T00:41:41.934581+00:00`, bound `2026-12-27T00:41:41.410821+00:00`.
+Pass: 2026-12-26T00:53Z (this session). Gate re-verified NOT ELIGIBLE until bound `2026-12-27T00:41:41.410821+00:00` (`gate_status` with real datetime 2026-12-26T00:53:48Z → eligible=False). No provider call, no --apply, no grid rerun, no candle fetch, no code/data changes. Prior agent task (2026-12-26T00:41Z dry-run snapshot `mcap_snapshot_20261226_004141`) is COMPLETE; state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, bound `2026-12-27T00:41:41.410821+00:00`. Tests: 273 passed, 0 failed, 84.19s (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-26T00:53Z); no code changes since 2026-12-21T01:18Z. Working tree clean (HEAD `02e7b226b8`). Authoritative state: `universe/last_scan.json` recorded_at `2026-12-26T00:41:41.934581+00:00`, bound `2026-12-27T00:41:41.410821+00:00`.
 
 ## Your single task
 
@@ -68,10 +66,10 @@ If not eligible, or no new eligible candidate has a fixture: record the offline 
 - Preserve all negative/blocked results; do not select a winner on the final holdout or claim profitability without auditable net-of-cost results, provenance, and independent checks.
 - Never rerun the completed 24,288-cell grid to chase NS/USDT or RWA/USDT without a separate bounded task and a fixture.
 
-## Current state snapshot (re-verified 2026-12-26T00:41Z)
+## Current state snapshot (re-verified 2026-12-26T00:53Z)
 
 - Gate: NOT ELIGIBLE until bound `2026-12-27T00:41:41.410821+00:00`. last_scan.json: state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, `eligible_unseen_below_floor_count=0`, `coverage_reaches_below_floor=true`, floor ZKJ/USDT $1,253,924, snapshot `mcap_snapshot_20261226_004141` (2500 entries, 25/25 pages, lowest rank 2500 $1,205,042).
 - Universe: `universe/mcap_rank.json` 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538` (unchanged — dry run only, no --apply).
 - Grid: `results/20261022_134500_grid` fully complete, 24,288 cells, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`. Do NOT rerun.
 - Fixtures: 371 CSVs + fetch_manifest.json (367 entries) = 372 entries; HEART_USDT.csv present; NS_USDT.csv and RWA_USDT.csv missing.
-- Tests: 273 passed, 0 failed, 82.43s (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-26T00:42Z); no code changes since 2026-12-21T01:18Z; pytest/numpy/pandas installed to user site this session.
+- Tests: 273 passed, 0 failed, 84.19s (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-26T00:53Z); no code changes since 2026-12-21T01:18Z; pytest/numpy/pandas installed to user site this session.
