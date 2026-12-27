@@ -62,3 +62,10 @@ Do not query the provider before the bound elapses. Do not commit unless asked.
 - gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T19:52:53.877346+00:00`, reason="the 24 h refresh bound ... has not elapsed yet".
 - State: `EXPANSION_AVAILABLE`; eligible unseen candidate STREAM/USDT (rank 2388, mcap $1,367,061) below floor BOSON/USDT $1,467,430; no fixture `data/fixtures/STREAM_USDT.csv`. Grid fully complete (24,288 cells, next_cell=null). Tests last run 273 passed/0 failed. Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already due `2026-12-28T01:50:33Z` — leave as-is.
 - next: do not touch provider before `2026-12-28T01:45:33Z`. Expect offline wait. On wakeup fire, re-verify gate; if eligible run one 25-page dry-run (no --apply); expand only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate.
+
+## Gate-check row — 2026-12-27T22:55Z (this pass; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; offline wait; no provider call)
+
+- now ≈ `2026-12-27T22:55:56Z` < bound `2026-12-28T01:45:33.181953+00:00` → gate NOT ELIGIBLE (~2h50m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only).
+- gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T22:55:56.658457+00:00`, reason="the 24 h refresh bound ... has not elapsed yet".
+- State: `EXPANSION_AVAILABLE`; eligible unseen candidate STREAM/USDT (rank 2388, mcap $1,367,061) below floor BOSON/USDT $1,467,430; no fixture `data/fixtures/STREAM_USDT.csv`. Grid fully complete (24,288 cells, next_cell=null). Tests last run 273 passed/0 failed. Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already due `2026-12-28T01:50:33Z` — leave as-is.
+- next: do not touch provider before `2026-12-28T01:45:33Z`. Expect offline wait. On wakeup fire, re-verify gate; if eligible run one 25-page dry-run (no --apply); expand only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate.
