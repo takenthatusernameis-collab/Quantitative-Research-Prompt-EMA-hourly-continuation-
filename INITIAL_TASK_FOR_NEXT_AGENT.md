@@ -8,9 +8,9 @@ Correction: the 2026-12-26T06:19Z row's closing sentence "RWA/USDT remains the o
 
 ## Your single task (COMPLETE 2026-12-27T01:50Z — bound elapsed, single dry-run ran; STREAM/USDT lacks a fixture so no expansion; see latest gate-check row)
 
-Perform exactly ONE gated universe-refresh pass after the 24 h bound elapses (2026-12-27T00:41:41.410821Z), with duplicate guard, then update the handoff and write a clear initial task for the next agent. Do NOT query the provider before the bound elapses.
+The prior pass (2026-12-27T01:50Z) is complete: gate re-verified ELIGIBLE at 2026-12-27T01:27:29Z, exactly one 25-page dry-run (no `--apply`) executed — snapshot `mcap_snapshot_20261227_014533` (2500 entries, 25/25 pages, lowest rank 2500 $1,198,560), floor BOSON/USDT $1,467,430, `eligible_unseen_below_floor_count=1` → STREAM/USDT rank 2388 $1,367,061, batch `["STREAM/USDT"]`, but `data/fixtures/STREAM_USDT.csv` is missing → no `--apply`, no grid resume. State `EXPANSION_AVAILABLE`, new bound `2026-12-28T01:45:33.181953+00:00`. Wakeup `wku_2b52fe1120012yt02q0rLEZPp7` armed due `2026-12-28T01:50:33Z`.
 
-Current bound: `2026-12-27T00:41:41.410821+00:00`. The gate is NOT ELIGIBLE before it. If this message is read before the bound, do nothing else and wait for the armed wakeup (or re-arm ~5 min after the bound). If read after the bound, re-check the gate and continue at step 3.
+Your task: wait until bound `2026-12-28T01:45:33Z`, then re-verify `gate_status(universe/last_scan.json)` with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound, and expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate; else record offline wait and re-arm ~24 h after the new bound. Do NOT query the provider before the bound elapses.
 
 ### Step 1 — Re-verify the gate (always with a real datetime, never a string)
 
@@ -28,7 +28,7 @@ Passing a string for `now` raises `TypeError`; pass a datetime/UTC timestamp obj
 
 ### Step 2 — Decide by time
 
-- If now < bound: do nothing else. Re-arm a wakeup ~5 min after the bound and stop (offline wait). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes.
+- If now < bound `2026-12-28T01:45:33.181953+00:00`: do nothing else. Re-arm a wakeup ~5 min after the bound and stop (offline wait). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes.
 - If now >= bound: continue to step 3.
 
 ### Step 3 — Duplicate guard
@@ -72,17 +72,18 @@ If not eligible, or no new eligible candidate has a fixture: record the offline 
 - Preserve all negative/blocked results; do not select a winner on the final holdout or claim profitability without auditable net-of-cost results, provenance, and independent checks.
 - Never rerun the completed 24,288-cell grid to chase NS/USDT or RWA/USDT without a separate bounded task and a fixture.
 
-## Current state snapshot (historical baseline — re-verified 2026-12-26T06:26Z; authoritative current state is the header above and the 2026-12-26T22:26Z row)
+## Current state snapshot (historical baseline — re-verified 2026-12-27T01:50Z; authoritative current state is the header above and the 2026-12-27T01:50Z gate-check row)
 
-- Gate: NOT ELIGIBLE until bound `2026-12-27T00:41:41.410821+00:00`. last_scan.json: state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, `eligible_unseen_below_floor_count=0`, `eligible_unseen_below_floor=[]`, `batch_selected=[]`, `coverage_reaches_below_floor=true`, floor ZKJ/USDT $1,253,924, snapshot `mcap_snapshot_20261226_004141` (2500 entries, 25/25 pages, all_requested_pages_returned=true, lowest rank 2500 $1,205,042, history_probe_failure_count=0). No post-bound dry-run exists; duplicate guard passed.
+- Gate: ELIGIBLE at `2026-12-27T01:27:29Z` (bound `2026-12-27T00:41:41.410821Z` elapsed); exactly one 25-page dry-run snapshot `mcap_snapshot_20261227_014533` executed (no `--apply`), 2500 entries, 25/25 pages, lowest rank 2500 $1,198,560; floor moved to BOSON/USDT $1,467,430; `eligible_unseen_below_floor_count=1` → STREAM/USDT rank 2388 $1,367,061; batch `["STREAM/USDT"]`; state `EXPANSION_AVAILABLE`; new bound `2026-12-28T01:45:33.181953+00:00`. But `data/fixtures/STREAM_USDT.csv` is absent → no expansion/resume applied.
 - Universe: `universe/mcap_rank.json` 367 entries / 364 unique, updated_at `2026-12-21T00:57:59.241534Z`, snapshot_id `mcap_snapshot_20261221_005538` (unchanged — dry run only, no --apply).
+- `universe/last_scan.json`: state `EXPANSION_AVAILABLE`, `next_eligible_refresh_at=2026-12-28T01:45:33.181953+00:00`, `eligible_unseen_below_floor_count=1` (STREAM/USDT rank 2388 $1,367,061), `eligible_unseen_below_floor=[STREAM/USDT]`, `batch_selected=["STREAM/USDT"]`, `coverage_reaches_below_floor=true`, floor BOSON/USDT $1,467,430, snapshot `mcap_snapshot_20261227_014533` (2500 entries, 25/25 pages, lowest rank 2500 $1,198,560).
 - Grid: `results/20261022_134500_grid` fully complete, 24,288 cells, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`. Do NOT rerun.
-- Fixtures: 371 CSVs + fetch_manifest.json (367 entries) = 372 entries; HEART_USDT.csv present; NS_USDT.csv and RWA_USDT.csv missing.
-- Tests: last full run 273 passed, 0 failed, 84.19s (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-26T00:53Z); no code changes since 2026-12-21T01:18Z; no rerun needed this pass (offline wait).
-- Wakeup: `wku_2b28a29d2001f5RQ7afodcBBXC` armed due `2026-12-27T00:46:41Z` (~5 min after the bound; supersedes `wku_2b102d09f0010UUYBUUahv9Z1m`). On fire: re-verify the gate with a datetime; if eligible and no post-bound dry-run exists, run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound, and expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record the offline wait and re-arm ~24 h after the new bound.
-- git: working tree clean at pass start (HEAD `74e46f999c`, checkpoint commit); handoff edits uncommitted; no commit requested.
+- Fixtures: 372 directory entries in `data/fixtures/` (371 CSVs + `fetch_manifest.json`, 367 entries); HEART_USDT.csv present; NS_USDT.csv, RWA_USDT.csv and STREAM_USDT.csv missing.
+- Tests: last full run 273 passed, 0 failed, 81.03s (`PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-26T14:06Z); no code changes since 2026-12-21T01:18Z; no rerun needed this pass (no expansion).
+- Wakeup: `wku_2b52fe1120012yt02q0rLEZPp7` armed due `2026-12-28T01:50:33Z` (~5 min after the new bound 2026-12-28T01:45:33Z). On fire: re-verify the gate with a datetime; if eligible and no post-bound dry-run exists, run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound, and expand+resume the grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate; else record the offline wait and re-arm ~24 h after the new bound.
+- git: working tree clean at pass start (HEAD `335742ad73`, checkpoint commit); handoff edits uncommitted; no commit requested.
 - PF: 52/24,222 prior cells net PF > 1 (max 2.227366213741068 BABYDOGE/USDT P50_55); HEART cells all net PF < 1 (max 0.7222342762921026 at P12_200). Full-sample only; none credible without OOS + 2x-cost candidate_check; do not promote. Negative results preserved.
-- Correction: RWA/USDT is not pending (see correction above); the 06:19Z row's "RWA/USDT remains the only eligible unseen candidate" line is stale.
+- Correction: STREAM/USDT is the eligible unseen candidate but lacks a fixture; it is not pending expansion. RWA/USDT is not pending (stale earlier rows).
 
 ---
 Pass 2026-12-26T06:34Z: gate re-verified NOT ELIGIBLE (bound 2026-12-27T00:41:41.410821Z, ~18h07m remaining); offline wait, no changes. Wakeup wku_2b102d09f0010UUYBUUahv9Z1m due 2026-12-27T00:46:41Z.
