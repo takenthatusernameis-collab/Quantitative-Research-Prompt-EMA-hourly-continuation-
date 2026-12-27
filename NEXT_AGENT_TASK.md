@@ -2740,3 +2740,10 @@ for s in missing[:10]: print(f'  {s}')
 - gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T19:52:53.877346+00:00`.
 - State: `EXPANSION_AVAILABLE`; STREAM/USDT still eligible unseen without fixture; grid complete; wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` due `2026-12-28T01:50:33Z` left as-is.
 - next: wait for bound; on wakeup re-verify gate and run one dry-run if eligible.
+
+## Gate-check row — 2026-12-27T19:56Z (this pass; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; offline wait; no provider call)
+
+- now ≈ `2026-12-27T19:56:46Z` < bound `2026-12-28T01:45:33.181953+00:00` → gate NOT ELIGIBLE (~5h49m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only).
+- gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T19:56:46.189453+00:00`, reason="the 24 h refresh bound ... has not elapsed yet".
+- State: `EXPANSION_AVAILABLE`; eligible unseen candidate STREAM/USDT (rank 2388, mcap $1,367,061) below floor BOSON/USDT $1,467,430; no fixture `data/fixtures/STREAM_USDT.csv`. Grid fully complete (24,288 cells, next_cell=null). Tests last run 273 passed/0 failed. Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already due `2026-12-28T01:50:33Z` — leave as-is.
+- next: do not touch provider before `2026-12-28T01:45:33Z`. Expect offline wait. On wakeup fire, re-verify gate; if eligible run one 25-page dry-run (no --apply); expand only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate.
