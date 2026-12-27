@@ -61,3 +61,9 @@ Do not query the provider before the bound elapses. Do not commit unless asked.
 - next: do not touch the provider before `2026-12-28T01:45:33Z`. STREAM/USDT remains the only eligible unseen candidate and still lacks a fixture; do not fetch candles or rerun the grid to chase it without a separate bounded task + fixture. Expect another offline wait unless a new eligible candidate appears with a fixture.
 
 EOF
+## Gate-check row — 2026-12-27T19:35Z (this pass; prior task complete; gate NOT ELIGIBLE until new bound; offline wait; no provider call)
+
+- now ≈ `2026-12-27T19:35:46Z` < bound `2026-12-28T01:45:33.181953+00:00` → gate NOT ELIGIBLE (~6h10m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes (handoff docs only).
+- gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T19:35:46.268808+00:00`, reason="the 24 h refresh bound ... has not elapsed yet".
+- State: `EXPANSION_AVAILABLE`; eligible unseen candidate STREAM/USDT (rank 2388, mcap $1,367,061) below floor BOSON/USDT $1,467,430; no fixture `data/fixtures/STREAM_USDT.csv`. Grid fully complete (24,288 cells, next_cell=null). Tests last run 273 passed/0 failed. No wakeup armed this pass? cron_list empty; re-arm `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already due `2026-12-28T01:50:33Z` — leave as-is.
+- next: do not touch provider before `2026-12-28T01:45:33Z`. Expect offline wait. On wakeup fire, re-verify gate; if eligible run one 25-page dry-run (no --apply); expand only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate.
