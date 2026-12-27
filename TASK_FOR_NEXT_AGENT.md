@@ -933,3 +933,10 @@ Corrected: the dry run DID execute successfully via `PYTHONPATH=. python3 script
 - Wakeup: wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already armed due `2026-12-28T01:50:33Z` (~5 min after the new bound 2026-12-28T01:45:33Z); leave as-is. On fire: re-verify `gate_status` with a datetime; if eligible and no post-bound dry-run exists, run exactly one 25-page dry-run (no `--apply`; ~17-24 min pacing/429 retries), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate; else record offline wait and re-arm ~24 h after new bound.
 - Files changed this pass: `INITIAL_TASK_FOR_NEXT_AGENT.md` (header/current-pass/this row), `TASK_FOR_NEXT_AGENT.md` (this row), `NEXT_AGENT_TASK.md` (this row). No code/data changes; handoff edits uncommitted; no commit requested.
 - next: do not touch the provider before `2026-12-28T01:45:33Z`. STREAM/USDT remains the only eligible unseen candidate and still lacks a fixture; do not fetch candles or rerun the grid to chase it without a separate bounded task + fixture. Expect another offline wait unless a new eligible candidate appears with a fixture. The authoritative initial task message for the next agent is `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-27T19:38Z).
+
+## Gate-check row — 2026-12-27T19:52Z (this pass; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; offline wait; no provider call)
+
+- now ≈ `2026-12-27T19:52:53Z` < bound `2026-12-28T01:45:33.181953+00:00` → gate NOT ELIGIBLE (~5h53m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only).
+- gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T19:52:53.877346+00:00`.
+- State: `EXPANSION_AVAILABLE`; STREAM/USDT still eligible unseen without fixture; grid complete; wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` due `2026-12-28T01:50:33Z` left as-is.
+- next: wait for bound; on wakeup re-verify gate and run one dry-run if eligible.
