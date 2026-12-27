@@ -1,8 +1,8 @@
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
-> **CURRENT PASS — 2026-12-27T07:42Z (offline wait; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; no provider call).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-27T07:42:11Z → NOT ELIGIBLE, bound `2026-12-28T01:45:33.181953+00:00` has not elapsed (~18h03m remaining). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Prior task (2026-12-27T01:50Z dry-run: STREAM/USDT eligible but no fixture → no expansion) complete; state `EXPANSION_AVAILABLE`, bound `2026-12-28T01:45:33.181953+00:00`. Wakeup `wku_2b6758fb7001yC5WOoC9uzh4j8` armed due `2026-12-28T01:50:33Z` (~5 min after the new bound; supersedes `wku_2b52fe1120012yt02q0rLEZPp7`). Authoritative current state: this pass's `## Gate-check row` and `INITIAL_TASK_FOR_NEXT_AGENT.md`.
+> **CURRENT PASS — 2026-12-27T07:48Z (offline wait; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; no provider call).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-27T07:47:58Z → NOT ELIGIBLE, bound `2026-12-28T01:45:33.181953+00:00` has not elapsed (~18h01m remaining). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Prior task (2026-12-27T01:50Z dry-run: STREAM/USDT eligible but no fixture → no expansion) complete; state `EXPANSION_AVAILABLE`, bound `2026-12-28T01:45:33.181953+00:00`. Wakeup `wku_2b67b747d001A25KFAdRm4Tsmb` armed due `2026-12-28T01:50:33Z` (~5 min after the new bound). Authoritative current state: this pass's `## Gate-check row` and `INITIAL_TASK_FOR_NEXT_AGENT.md`.
 
-Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-26T14:07Z).
+Mirror of `INITIAL_TASK_FOR_NEXT_AGENT.md` (updated 2026-12-27T07:48Z).
 
 This file is the initial task message for the next agent. Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`. Updated 2026-12-26T06:21Z.
 
