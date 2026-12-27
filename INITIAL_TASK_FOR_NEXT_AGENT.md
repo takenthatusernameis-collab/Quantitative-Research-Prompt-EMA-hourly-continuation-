@@ -1,3 +1,7 @@
+## Current pass (2026-12-27T22:59Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; no provider call)
+
+Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-27T22:59:07Z → NOT ELIGIBLE; bound `2026-12-28T01:45:33.181953+00:00` has not elapsed (~2h46m remaining). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Full suite re-ran this pass: 273 passed, 0 failed (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-27T20:01Z, 87.89s); no code changes since 2026-12-21T01:18Z. Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already armed due `2026-12-28T01:50:33Z` — leave as-is. Authoritative current state: this file and the last `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
+
 ## Current pass (2026-12-27T20:01Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; no provider call)
 
 Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-27T20:00:23Z → NOT ELIGIBLE; bound `2026-12-28T01:45:33.181953+00:00` has not elapsed (~5h45m remaining). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Full suite re-ran this pass: 273 passed, 0 failed, 87.89s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-27T20:01Z); no code changes since 2026-12-21T01:18Z. Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already armed due `2026-12-28T01:50:33Z` — leave as-is. Authoritative current state: this file and the last `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
@@ -67,5 +71,12 @@ Do not query the provider before the bound elapses. Do not commit unless asked.
 
 - now ≈ `2026-12-27T22:55:56Z` < bound `2026-12-28T01:45:33.181953+00:00` → gate NOT ELIGIBLE (~2h50m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only).
 - gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T22:55:56.658457+00:00`, reason="the 24 h refresh bound ... has not elapsed yet".
+- State: `EXPANSION_AVAILABLE`; eligible unseen candidate STREAM/USDT (rank 2388, mcap $1,367,061) below floor BOSON/USDT $1,467,430; no fixture `data/fixtures/STREAM_USDT.csv`. Grid fully complete (24,288 cells, next_cell=null). Tests last run 273 passed/0 failed. Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already due `2026-12-28T01:50:33Z` — leave as-is.
+- next: do not touch provider before `2026-12-28T01:45:33Z`. Expect offline wait. On wakeup fire, re-verify gate; if eligible run one 25-page dry-run (no --apply); expand only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate.
+
+## Gate-check row — 2026-12-27T22:59Z (this pass; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; offline wait; no provider call)
+
+- now ≈ `2026-12-27T22:59:07Z` < bound `2026-12-28T01:45:33.181953+00:00` → gate NOT ELIGIBLE (~2h46m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only).
+- gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T22:59:07.475769+00:00`, reason="the 24 h refresh bound ... has not elapsed yet".
 - State: `EXPANSION_AVAILABLE`; eligible unseen candidate STREAM/USDT (rank 2388, mcap $1,367,061) below floor BOSON/USDT $1,467,430; no fixture `data/fixtures/STREAM_USDT.csv`. Grid fully complete (24,288 cells, next_cell=null). Tests last run 273 passed/0 failed. Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already due `2026-12-28T01:50:33Z` — leave as-is.
 - next: do not touch provider before `2026-12-28T01:45:33Z`. Expect offline wait. On wakeup fire, re-verify gate; if eligible run one 25-page dry-run (no --apply); expand only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate.
