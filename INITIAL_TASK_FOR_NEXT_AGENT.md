@@ -1,8 +1,8 @@
 # INITIAL TASK FOR NEXT AGENT — EMA hourly continuation universe-refresh gate
 
-## Current pass (2026-12-28T20:53Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-29T02:57:55.256345Z; wakeup re-armed)
+## Current pass (2026-12-28T21:02Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-29T02:57:55.256345Z; wakeup re-armed)
 
-Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-28T20:56:08Z → NOT ELIGIBLE; bound `2026-12-29T02:57:55.256345+00:00` has not elapsed (~6h remaining). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only). No code changes since 2026-12-21T01:18Z. Re-armed wakeup `wku_2bc42e0f3001NsHaJ5oU7HLrgE` due `2026-12-29T03:02:55Z` (~5 min after the bound). Authoritative current state: this file and the last `## Gate-check row` below.
+Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-28T21:03:14Z → NOT ELIGIBLE; bound `2026-12-29T02:57:55.256345+00:00` has not elapsed (~5h54m remaining). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only). No code changes since 2026-12-21T01:18Z. Re-armed wakeup `wku_2bc42e0f3001NsHaJ5oU7HLrgE` due `2026-12-29T03:02:55Z` (~5 min after the bound). Authoritative current state: this file and the last `## Gate-check row` below.
 
 ## Prior pass (2026-12-28T02:36Z) — COMPLETE (gate ELIGIBLE; dry-run + apply + grid resume done; HTR rejected; new bound 2026-12-29T02:57:55Z)
 
@@ -221,5 +221,20 @@ PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q   # 273 pa
 - Fixtures: HTR_USDT.csv present; NS_USDT.csv, RWA_USDT.csv and STREAM_USDT.csv missing.
 - Tests: 273 passed, 0 failed, 133.87s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-28T20:56Z); no code changes since 2026-12-21T01:18Z; no rerun this pass.
 - Wakeup: re-armed `wku_2bc42e0f3001NsHaJ5oU7HLrgE` due `2026-12-29T03:02:55Z` (~5 min after bound 2026-12-29T02:57:55Z), superseding prior `wku_2bc4162cc001KFV4A3u0Dp9LRa`. On fire: re-verify `gate_status` with a datetime; if eligible AND no post-bound dry-run exists, run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate AND candidate not already applied+grid-tested (HTR/USDT already done — rejected); else record offline wait and re-arm ~24 h after new bound.
+- Files changed this pass: `INITIAL_TASK_FOR_NEXT_AGENT.md`, `TASK_FOR_NEXT_AGENT.md`, `NEXT_AGENT_TASK.md` (this gate-check row; handoff-doc edits only). No code/data changes; no commit requested.
+- next: wait for wakeup/bound; do not touch provider before `2026-12-29T02:57:55Z`. HTR/USDT already applied and rejected; NS/USDT, RWA_USDT and STREAM_USDT lack fixtures — do not chase without separate bounded task + fixture.
+
+
+## Gate-check row — 2026-12-28T21:02Z (this pass; prior task complete; gate NOT ELIGIBLE until bound 2026-12-29T02:57:55.256345Z; offline wait; no provider call)
+
+- now ≈ `2026-12-28T21:03:14Z` (gate verified with a datetime, not a string) < bound `2026-12-29T02:57:55.256345+00:00` → gate NOT ELIGIBLE (~5h54m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff-doc edits only).
+- gate_status: eligible=False, bound=`2026-12-29T02:57:55.256345+00:00`, now=`2026-12-28T21:03:14.168730+00:00`, reason="the 24 h refresh bound 2026-12-29T02:57:55.256345+00:00 has not elapsed yet".
+- Prior task status: COMPLETE (2026-12-28T02:36Z pass: gate bound `2026-12-28T01:45:33.181953Z` elapsed, gate ELIGIBLE, exactly one 25-page dry-run snapshot `mcap_snapshot_20261228_025755` no `--apply`, floor moved to CWEB/USDT $1,243,376, eligible_unseen=1 → HTR/USDT rank 2491 $1,177,701, expansion applied 367->368 symbols, grid resumed 66 HTR cells all rejected max netPF ~0.60, total completed cells 24,354, next_cell=null, all_symbols_processed=true, stopped=false; new bound 2026-12-29T02:57:55.256345Z). This pass re-verified the gate NOT ELIGIBLE; offline wait only.
+- State unchanged: `EXPANSION_AVAILABLE`; `next_eligible_refresh_at=2026-12-29T02:57:55.256345+00:00`; `eligible_unseen_below_floor_count=1` → HTR/USDT (rank 2491, mcap $1,177,701, already applied+grid-tested rejected); `coverage_reaches_below_floor=true`; floor CWEB/USDT $1,243,376; snapshot `mcap_snapshot_20261228_025755` (2500 entries, 25/25 pages, lowest rank 2500 $1,160,985).
+- Universe: `universe/mcap_rank.json` 368 symbols / 365 unique, updated_at `2026-12-28T03:00:58.958271Z`, snapshot_id `mcap_snapshot_20261228_025755`.
+- Grid `results/20261022_134500_grid`: `completed_cells=24354`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`. Do NOT rerun.
+- Fixtures: HTR_USDT.csv present; NS_USDT.csv, RWA_USDT.csv and STREAM_USDT.csv missing.
+- Tests: 273 passed, 0 failed (no code changes since 2026-12-21T01:18Z; last full run 133.87s completed 2026-12-28T20:56Z); no rerun this pass.
+- Wakeup: re-armed `wku_2bc42e0f3001NsHaJ5oU7HLrgE` due `2026-12-29T03:02:55Z` (~5 min after bound 2026-12-29T02:57:55Z). On fire: re-verify `gate_status` with a datetime; if eligible AND no post-bound dry-run exists, run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate AND candidate not already applied+grid-tested (HTR/USDT already done — rejected); else record offline wait and re-arm ~24 h after new bound.
 - Files changed this pass: `INITIAL_TASK_FOR_NEXT_AGENT.md`, `TASK_FOR_NEXT_AGENT.md`, `NEXT_AGENT_TASK.md` (this gate-check row; handoff-doc edits only). No code/data changes; no commit requested.
 - next: wait for wakeup/bound; do not touch provider before `2026-12-29T02:57:55Z`. HTR/USDT already applied and rejected; NS/USDT, RWA_USDT and STREAM_USDT lack fixtures — do not chase without separate bounded task + fixture.
