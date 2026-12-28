@@ -246,3 +246,11 @@ PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q   # 273 pa
 - Wakeup: re-armed `wku_2bc42e0f3001NsHaJ5oU7HLrgE` due `2026-12-29T03:02:55Z` (~5 min after bound 2026-12-29T02:57:55Z). On fire: re-verify `gate_status` with a datetime; if eligible AND no post-bound dry-run exists, run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate AND candidate not already applied+grid-tested (HTR/USDT already done — rejected); else record offline wait and re-arm ~24 h after new bound.
 - Files changed this pass: `INITIAL_TASK_FOR_NEXT_AGENT.md`, `TASK_FOR_NEXT_AGENT.md`, `NEXT_AGENT_TASK.md` (this gate-check row; handoff-doc edits only). No code/data changes; no commit requested.
 - next: wait for wakeup/bound; do not touch provider before `2026-12-29T02:57:55Z`. HTR/USDT already applied and rejected; NS/USDT, RWA_USDT and STREAM_USDT lack fixtures — do not chase without separate bounded task + fixture.
+
+
+## Gate-check row — 2026-12-28T21:16Z (this pass; prior task complete; gate NOT ELIGIBLE until bound; offline wait; no provider call)
+
+- now ≈ `2026-12-28T21:16:48Z` (gate verified with a datetime) < bound `2026-12-29T02:57:55.256345+00:00` → gate NOT ELIGIBLE (~5h41m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes (handoff docs only).
+- Prior task status: COMPLETE (offline wait). This pass re-verified the gate NOT ELIGIBLE; offline wait only.
+- gate_status: eligible=False, bound=`2026-12-29T02:57:55.256345+00:00`, now=`2026-12-28T21:16:48.060292+00:00`, reason="the 24 h refresh bound 2026-12-29T02:57:55.256345+00:00 has not elapsed yet".
+- Wakeup armed: `wku_2be83a36e001gQxiVaLnKlfNG2` due `2026-12-29T03:02:55Z`.
