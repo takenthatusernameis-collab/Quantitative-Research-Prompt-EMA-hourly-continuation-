@@ -2756,3 +2756,17 @@ for s in missing[:10]: print(f'  {s}')
 - gate_status: eligible=False, bound=`2026-12-28T01:45:33.181953+00:00`, now=`2026-12-27T23:06:12.441059+00:00`, reason="the 24 h refresh bound ... has not elapsed yet".
 - State: `EXPANSION_AVAILABLE`; eligible unseen candidate STREAM/USDT (rank 2388, mcap $1,367,061) below floor BOSON/USDT $1,467,430; no fixture `data/fixtures/STREAM_USDT.csv`. Grid fully complete (24,288 cells, next_cell=null). Tests last run 273 passed/0 failed. Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already due `2026-12-28T01:50:33Z` — leave as-is.
 - next: do not touch provider before `2026-12-28T01:45:33Z`. Expect offline wait. On wakeup fire, re-verify gate; if eligible run one 25-page dry-run (no --apply); expand only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate.
+
+
+## Gate-check row — 2026-12-28T03:25Z (this pass; prior task complete; gate NOT ELIGIBLE until new bound; offline wait; wakeup armed)
+
+- now ≈ `2026-12-28T03:25:01Z` (gate verified with a datetime, not a string) < bound `2026-12-29T02:57:55.256345+00:00` → gate NOT ELIGIBLE (~23h32m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only).
+- gate_status: eligible=False, bound=`2026-12-29T02:57:55.256345+00:00`, now=`2026-12-28T03:25:01.469793+00:00`, reason="the 24 h refresh bound 2026-12-29T02:57:55.256345+00:00 has not elapsed yet".
+- State unchanged: `EXPANSION_AVAILABLE`; `next_eligible_refresh_at=2026-12-29T02:57:55.256345+00:00`; `eligible_unseen_below_floor_count=1` → HTR/USDT (rank 2491, mcap $1,177,701, already applied+grid-tested rejected); `coverage_reaches_below_floor=true`; floor CWEB/USDT $1,243,376; snapshot `mcap_snapshot_20261228_025755` (2500 entries, 25/25 pages, lowest rank 2500 $1,160,985).
+- Universe: `universe/mcap_rank.json` 368 symbols / 365 unique, updated_at `2026-12-28T03:00:58.958271Z`, snapshot_id `mcap_snapshot_20261228_025755`.
+- Grid `results/20261022_134500_grid`: `completed_cells=24354`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`. Do NOT rerun.
+- Fixtures: HTR_USDT.csv present; NS_USDT.csv, RWA_USDT.csv and STREAM_USDT.csv missing.
+- Tests: 273 passed, 0 failed (no code changes since 2026-12-21T01:18Z); no rerun this pass.
+- Wakeup: armed `wku_2baae4b6a001Rxk7OmZe0CuIuK` due `2026-12-29T03:02:55Z` (~5 min after bound 2026-12-29T02:57:55Z). On fire: re-verify `gate_status` with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if eligible_unseen>0 AND coverage reaches below floor AND fixtures exist for every new candidate AND candidate not already applied+grid-tested; else record offline wait and re-arm ~24 h after new bound.
+- Files changed this pass: `INITIAL_TASK_FOR_NEXT_AGENT.md` (header/current-pass/this row), `TASK_FOR_NEXT_AGENT.md` (this row), `NEXT_AGENT_TASK.md` (this row). No code/data changes; handoff edits uncommitted; no commit requested.
+- next: wait for wakeup/bound; do not touch provider before `2026-12-29T02:57:55Z`. HTR/USDT already applied and rejected; NS/USDT and STREAM/USDT lack fixtures — do not chase without separate bounded task + fixture.
