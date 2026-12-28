@@ -1,6 +1,10 @@
 # INITIAL TASK FOR NEXT AGENT — EMA hourly continuation universe-refresh gate
 
-## Current pass (2026-12-28T21:22Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-29T02:57:55.256345Z; wakeup armed)
+## Current pass (2026-12-28T21:33Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-29T02:57:55.256345Z; wakeup armed)
+
+Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-28T21:33:28Z → NOT ELIGIBLE; bound `2026-12-29T02:57:55.256345+00:00` has not elapsed (~5h24m remaining). No provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes (handoff docs only). Wakeup `wku_2be8a1612001Koq3pfV7eyEKzh` remains armed due `2026-12-29T03:02:55Z` (~5 min after the bound). Authoritative current state: this file and the last `## Gate-check row` below.
+
+## Prior pass (2026-12-28T21:22Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-29T02:57:55.256345Z; wakeup armed)"""
 
 Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-28T21:23:35Z → NOT ELIGIBLE; bound `2026-12-29T02:57:55.256345+00:00` has not elapsed (~5h34m remaining). No provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes (handoff docs only). Armed wakeup `wku_2be8a1612001Koq3pfV7eyEKzh` due `2026-12-29T03:02:55Z` (~5 min after the bound). Authoritative current state: this file and the last `## Gate-check row` below.
 
