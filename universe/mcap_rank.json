@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-21T00:57:59.241534Z",
-  "snapshot_id": "mcap_snapshot_20261221_005538",
+  "updated_at": "2026-12-28T03:00:58.958271Z",
+  "snapshot_id": "mcap_snapshot_20261228_025755",
   "snapshot_source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
-  "snapshot_fetched_at": "2026-12-21T00:55:38.783805+00:00",
-  "n_symbols": 367,
+  "snapshot_fetched_at": "2026-12-28T02:57:55.256345+00:00",
+  "n_symbols": 368,
   "added_in_this_expansion": [
-    "HEART/USDT"
+    "HTR/USDT"
   ],
   "added_market_caps_usd": {
-    "HEART": 1266082
+    "HTR": 1177701
   },
   "symbols": [
     "BTC/USDT",
@@ -377,6 +377,7 @@
     "NS/USDT",
     "CERE/USDT",
     "CWEB/USDT",
-    "HEART/USDT"
+    "HEART/USDT",
+    "HTR/USDT"
   ]
 }

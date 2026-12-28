@@ -1,4 +1,24 @@
-## Current pass (2026-12-27T23:06Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-28T01:45:33.181953Z; no provider call)
+## Current pass (2026-12-28T02:36Z) — COMPLETE (gate ELIGIBLE; dry-run + apply + grid resume done; no credible candidates; new bound 2026-12-29T02:57:55Z)
+
+Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-28T02:36:13Z → ELIGIBLE (bound 2026-12-28T01:45:33.181953Z elapsed). Ran exactly one 25-page dry-run fetch (no --apply): snapshot `mcap_snapshot_20261228_025755` (2500 entries, 25/25 pages, lowest rank 2500 $1,160,985); coverage_reaches_below_floor=true; expansion floor moved to CWEB/USDT $1,243,376; eligible unseen below floor = 1 → HTR/USDT (rank 2491, mcap $1,177,701) — STREAM/USDT ($1,367,061) no longer below the new floor. HTR/USDT fixture exists (data/fixtures/HTR_USDT.csv), so conditions met: applied expansion (`--apply-from ... --apply`): universe/mcap_rank.json 367 -> 368 symbols (HTR/USDT appended); last_scan rewritten (state EXPANSION_AVAILABLE, next_eligible_refresh_at 2026-12-29T02:57:55.256345Z). Resumed grid (`--resume results/20261022_134500_grid --n 368 --max-cells 66`): HTR/USDT all 66 EMA pairs completed, 0 with net PF > 1 (max netPF ~0.60, all negative Sharpe) — rejected; no credible candidates. Total completed cells 24,354 (24,288 prior + 66 HTR); progress next_cell=null, all_symbols_processed=true. No code changes. Tests last run 273 passed, 0 failed (prior pass; no code changes this pass). New bound 2026-12-29T02:57:55.256345Z; do not query provider before then.
+
+## YOUR TASK (offline wait unless bound elapsed):
+1. Re-verify gate: `PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; print(gate_status(json.load(open('universe/last_scan.json')), now=datetime.datetime.now(datetime.timezone.utc)))"` (pass a datetime, never a string).
+2. If eligible=False: record a gate-check row in NEXT_AGENT_TASK.md/TASK_FOR_NEXT_AGENT.md and this file; no provider call, no --apply, no grid rerun, no candle fetch; no code/data changes; stop. If no wakeup pending in this fresh session, arm one ~5 min after the new bound (2026-12-29T02:57:55Z).
+3. If eligible=True: run exactly one dry-run fetch `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no --apply). Record snapshot id, coverage, floor, eligible_unseen, new bound. Apply + resume grid only if eligible_unseen>0 AND coverage_reaches_below_floor AND fixtures exist for every new candidate; else record offline wait and re-arm ~24h after new bound.
+
+Do not query the provider before the bound elapses. Do not commit unless asked.
+
+## Wakeup
+No wakeup currently armed in this fresh session for the new bound; the prior wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` (due 2026-12-28T01:50:33Z) already fired. On the next fresh session, arm a wakeup ~5 min after 2026-12-29T02:57:55Z if none pending.
+
+## Gate-check row — 2026-12-28T02:36Z (this pass; prior task complete; gate ELIGIBLE at bound 2026-12-28T01:45:33Z; dry-run + apply + grid resume completed; offline wait until new bound 2026-12-29T02:57:55Z)
+- now 2026-12-28T02:36:13Z >= bound 2026-12-28T01:45:33.181953Z → gate ELIGIBLE; ran exactly one 25-page dry-run (no --apply): snapshot `mcap_snapshot_20261228_025755` (2500 entries, 25/25 pages, lowest rank 2500 $1,160,985); coverage_reaches_below_floor=true; floor moved to CWEB/USDT $1,243,376 (was BOSON/USDT $1,467,430); eligible_unseen_below_floor_count=1 → HTR/USDT (rank 2491, mcap $1,177,701). HTR/USDT fixture exists, so applied expansion (`--apply-from ... --apply`): universe/mcap_rank.json 367 -> 368 symbols; last_scan rewritten (state EXPANSION_AVAILABLE, next_eligible_refresh_at 2026-12-29T02:57:55.256345Z). Resumed grid (`--resume results/20261022_134500_grid --n 368 --max-cells 66`): 66 HTR/USDT cells completed, 0 with net PF > 1 (max netPF ~0.60, all negative Sharpe) — rejected; total completed cells 24,354; next_cell=null, all_symbols_processed=true. No code changes; tests last run 273 passed/0 failed (prior pass).
+- next: do not touch provider before 2026-12-29T02:57:55Z. On bound elapse, run one 25-page dry-run (no --apply); expand+resume only if eligible_unseen>0 AND coverage_reaches_below_floor AND fixtures exist for every new candidate.
+
+## Initial task for next agent
+
+"
 
 Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-27T23:06:12Z → NOT ELIGIBLE; bound `2026-12-28T01:45:33.181953+00:00` has not elapsed (~2h39m remaining). No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Wakeup `wku_2b8fcb94c001Mz6LCDXrIeIeaH` already armed due `2026-12-28T01:50:33Z` — leave as-is. Authoritative current state: this file and the last `## Gate-check row` at the end of `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
 

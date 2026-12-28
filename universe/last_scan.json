@@ -1,35 +1,35 @@
 {
-  "recorded_at": "2026-12-27T01:45:33.890010+00:00",
+  "recorded_at": "2026-12-28T03:00:58.957784+00:00",
   "state": "EXPANSION_AVAILABLE",
-  "snapshot_id": "mcap_snapshot_20261227_014533",
-  "snapshot_path": "universe/mcap_snapshot_20261227_014533.json",
+  "snapshot_id": "mcap_snapshot_20261228_025755",
+  "snapshot_path": "universe/mcap_snapshot_20261228_025755.json",
   "snapshot_source": "CoinGecko public API /api/v3/coins/markets (vs_currency=usd, order=market_cap_desc)",
-  "scanned_at": "2026-12-27T01:45:33.181953+00:00",
+  "scanned_at": "2026-12-28T02:57:55.256345+00:00",
   "coverage": {
     "pages_requested": 25,
     "pages_fetched": 25,
     "all_requested_pages_returned": true,
     "entries_count": 2500,
     "lowest_rank_covered": 2500,
-    "lowest_market_cap_usd": 1198560
+    "lowest_market_cap_usd": 1160985
   },
   "coverage_reaches_below_floor": true,
-  "universe_n": 367,
+  "universe_n": 368,
   "expansion_floor": {
-    "symbol": "BOSON/USDT",
-    "market_cap_usd": 1467430
+    "symbol": "CWEB/USDT",
+    "market_cap_usd": 1243376
   },
   "eligible_unseen_below_floor_count": 1,
   "eligible_unseen_below_floor": [
     {
-      "rank": 2388,
-      "symbol": "STREAM",
-      "name": "Streamflow",
-      "market_cap_usd": 1367061
+      "rank": 2491,
+      "symbol": "HTR",
+      "name": "Hathor",
+      "market_cap_usd": 1177701
     }
   ],
   "batch_selected": [
-    "STREAM/USDT"
+    "HTR/USDT"
   ],
-  "next_eligible_refresh_at": "2026-12-28T01:45:33.181953+00:00"
+  "next_eligible_refresh_at": "2026-12-29T02:57:55.256345+00:00"
 }
