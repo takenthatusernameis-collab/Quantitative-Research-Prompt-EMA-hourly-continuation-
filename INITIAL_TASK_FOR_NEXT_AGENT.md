@@ -1,6 +1,10 @@
 # INITIAL TASK FOR NEXT AGENT — EMA hourly continuation universe-refresh gate
 
-## Current pass (2026-12-29T03:57Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-30T03:49:27.668539Z; wakeup to be armed)
+## Current pass (2026-12-29T11:24Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-30T03:49:27.668539Z; wakeup to be armed)
+
+Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-29T11:24:02Z → NOT ELIGIBLE; bound `2026-12-30T03:49:27.668539+00:00` has not elapsed (~16h25m remaining). No provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes (handoff docs only). Prior pass (2026-12-29T04:06Z): gate bound `2026-12-30T03:49:27.668539Z` unchanged; state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, floor MOVR/USDT $1,188,416, eligible_unseen=0, grid 24,354 cells complete. Authoritative current state: this file and the last `## Gate-check row` below.
+
+## Prior pass (2026-12-29T04:06Z) — COMPLETE (offline wait; gate NOT ELIGIBLE until bound 2026-12-30T03:49:27.668539Z; wakeup to be armed)"""
 
 Gate re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-29T03:57:17Z → NOT ELIGIBLE; bound `2026-12-30T03:49:27.668539+00:00` has not elapsed (~23h52m remaining). No provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes (handoff docs only). Prior pass (2026-12-29T03:49Z): gate bound `2026-12-29T02:57:55.256345Z` elapsed, gate ELIGIBLE, exactly one 25-page dry-run snapshot `mcap_snapshot_20261229_034927` no `--apply`, floor moved to MOVR/USDT $1,188,416 (was CWEB/USDT $1,243,376), `eligible_unseen_below_floor_count=0` → no new eligible candidates below floor, state changed to `AWAITING_NEW_ELIGIBLE_CANDIDATES`, new bound `2026-12-30T03:49:27.668539+00:00`. Authoritative current state: this file and the last `## Gate-check row` below.
 
