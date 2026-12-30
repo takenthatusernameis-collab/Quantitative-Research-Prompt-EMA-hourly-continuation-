@@ -1,10 +1,32 @@
 # Initial task for next agent
 
-This pass (2026-12-30T07:23Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-30T07:23:33Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618Z` not elapsed (~23h44m remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch. Offline wait recorded; wakeup armed due `2026-12-31T07:12:01Z` (~5 min after the bound). Authoritative state: `universe/last_scan.json` and this file.
+This pass (2026-12-30T14:39Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-30T14:43:16Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618+00:00` not elapsed (~16h24m remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Offline wait recorded; no commit requested. Authoritative state: `universe/last_scan.json` and this file.
+
+Current verified state:
+- State: AWAITING_NEW_ELIGIBLE_CANDIDATES
+- Bound (next_eligible_refresh_at): 2026-12-31T07:07:01.433618+00:00 — NOT elapsed until then
+- Floor: CWEB/USDT $1,162,482
+- eligible_unseen_below_floor_count: 0 (none below floor)
+- eligible_unseen_below_floor: []
+- batch_selected: []
+- coverage_reaches_below_floor: true
+- Snapshot: mcap_snapshot_20261230_070701 (2500 entries, 25/25 pages, all_requested_pages_returned=true, lowest rank 2500, lowest $1,147,674)
+- Scanned at: 2026-12-30T07:07:01.433618+00:00
+- Universe: mcap_rank.json 368 entries / 365 unique, snapshot_id mcap_snapshot_20261228_025755, updated_at 2026-12-28T03:00:58.958271Z (unchanged — dry run only, no --apply)
+- Grid results/20261022_134500_grid: 24,354 cells complete, next_cell=null, all_symbols_processed=true, stopped=false (do NOT rerun)
+- Fixtures: 371 CSVs + fetch_manifest.json (367 entries) = 372 directory entries
+- Tests: 273 passed, 0 failed, 88.84s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-30T14:39Z); no code changes since 2026-12-21T01:18Z; no rerun needed
+- git: working tree clean at pass start (HEAD ad91429e54); this pass made no code/data changes; handoff edits uncommitted; no commit requested
 
 Next agent (after the bound elapses):
-1. Re-check gate_status(universe/last_scan.json) with a datetime now.
-2. If eligible, run exactly one 25-page dry-run (no --apply). Record snapshot id/coverage/floor/eligible_unseen/new bound.
-3. Expand+resume grid only if eligible_unseen>0 AND coverage_reaches_below_floor AND fixtures exist for new candidates.
-4. If not eligible or no eligible candidates with fixtures: record offline wait and re-arm wakeup at the new bound.
-5. Never rerun grid, fetch candles, change costs/fills/EMA, or place orders.
+1. Re-check `gate_status(universe/last_scan.json)` with a `datetime` now (never a string — passing a string raises `TypeError`).
+2. If eligible, run exactly one 25-page dry-run (`python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`). Record snapshot id/coverage/floor/eligible_unseen/new bound.
+3. Expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates.
+4. If not eligible or no eligible candidates with fixtures: record the offline wait and re-arm a wakeup ~5 min after the new bound (24 h after the last scan).
+5. Never rerun the existing grid, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading. Do not rerun the completed grid to chase NS/USDT or any fixture-less candidate without a separate bounded task and a fixture.
+
+Validation commands:
+- PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
+- python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress.json')); print(p['completed_cells'], p['next_cell'], p['all_symbols_processed'], p['stopped'])"
+- python3 -c "import json; u=json.load(open('universe/mcap_rank.json')); print(u['n_symbols'], u['updated_at'], u['snapshot_id'], len(set(u['symbols'])))"
+- PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q
