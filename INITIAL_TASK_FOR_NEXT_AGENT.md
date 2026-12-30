@@ -1,6 +1,6 @@
 # Initial task for next agent
 
-This pass (2026-12-30T14:54Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-30T14:54:43Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618+00:00` not elapsed (~16h18m remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Offline wait recorded; no commit requested. Authoritative state: `universe/last_scan.json` and this file.
+This pass (2026-12-30T14:56Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-30T14:56:28Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618+00:00` not elapsed (~16h11m remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Offline wait recorded; no commit requested. Authoritative state: `universe/last_scan.json` and this file.
 
 Current verified state:
 - State: AWAITING_NEW_ELIGIBLE_CANDIDATES
@@ -15,8 +15,8 @@ Current verified state:
 - Universe: mcap_rank.json 368 entries / 365 unique, snapshot_id mcap_snapshot_20261228_025755, updated_at 2026-12-28T03:00:58.958271Z (unchanged — dry run only, no --apply)
 - Grid results/20261022_134500_grid: 24,354 cells complete, next_cell=null, all_symbols_processed=true, stopped=false (do NOT rerun)
 - Fixtures: 371 CSVs + fetch_manifest.json (367 entries) = 372 directory entries
-- Tests: 273 passed, 0 failed, 85.02s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-30T14:48Z); no code changes since 2026-12-21T01:18Z; no rerun needed
-- git: working tree clean at pass start (HEAD 157220ed41); this pass made handoff edits only; no commit requested
+- Tests: 273 passed, 0 failed, 88.91s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-30T14:56Z); no code changes since 2026-12-21T01:18Z; no rerun needed
+- git: working tree clean at pass start; this pass made handoff edits only; no commit requested
 
 Next agent (after the bound elapses):
 1. Re-check `gate_status(universe/last_scan.json)` with a `datetime` now (never a string — passing a string raises `TypeError`).
@@ -30,5 +30,3 @@ Validation commands:
 - python3 -c "import json; p=json.load(open('results/20261022_134500_grid/progress.json')); print(p['completed_cells'], p['next_cell'], p['all_symbols_processed'], p['stopped'])"
 - python3 -c "import json; u=json.load(open('universe/mcap_rank.json')); print(u['n_symbols'], u['updated_at'], u['snapshot_id'], len(set(u['symbols'])))"
 - PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q
-
-- Wakeup re-armed: wku_2c7729413001ZDPcZYGB9UpsBd due 2026-12-31T07:12:04Z (~5 min after bound)
