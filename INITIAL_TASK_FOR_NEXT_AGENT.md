@@ -1,6 +1,6 @@
 # Initial task for next agent
 
-This pass (2026-12-30T14:59Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-30T14:59:46Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618+00:00` not elapsed (~16h07m remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Offline wait recorded; no commit requested. Authoritative state: `universe/last_scan.json` and this file.
+This pass (2026-12-30T15:04Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-30T15:04:46Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618+00:00` not elapsed (~16h02m remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Offline wait recorded; wakeup armed `wku_2c77dd745001WadLjNUY3ZFmmf` due `2026-12-31T07:12:01Z`; no commit requested. Authoritative state: `universe/last_scan.json` and this file.
 Current verified state:
 - State: AWAITING_NEW_ELIGIBLE_CANDIDATES
 - Bound (next_eligible_refresh_at): 2026-12-31T07:07:01.433618+00:00 — NOT elapsed until then
@@ -15,14 +15,16 @@ Current verified state:
 - Grid results/20261022_134500_grid: 24,354 cells complete, next_cell=null, all_symbols_processed=true, stopped=false (do NOT rerun)
 - Fixtures: 371 CSVs + fetch_manifest.json (367 entries) = 372 directory entries
 - Tests: 273 passed, 0 failed, 88.91s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-30T14:56Z); no code changes since 2026-12-21T01:18Z; no rerun needed
-- git: working tree clean at pass start; this pass made handoff edits only; no commit requested
+- git: working tree clean at pass start; this pass made handoff edits only; working tree dirty at pass end (uncommitted); no commit requested
 
-Next agent (after the bound elapses):
+Next agent: if the bound has not elapsed, record the offline wait and re-arm a wakeup ~5 min after the bound; do not touch the provider. If the bound has elapsed, follow 1-4 in order:
 1. Re-check `gate_status(universe/last_scan.json)` with a `datetime` now (never a string — passing a string raises `TypeError`).
-2. If eligible, run exactly one 25-page dry-run (`python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`). Record snapshot id/coverage/floor/eligible_unseen/new bound.
-3. Expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates.
+2. If eligible AND no post-bound 25-page dry-run exists for the current `next_eligible_refresh_at`, run exactly one 25-page dry-run (`python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`). Record snapshot id/coverage/floor/eligible_unseen/new bound.
+3. Expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate AND candidate not already applied+grid-tested.
 4. If not eligible or no eligible candidates with fixtures: record the offline wait and re-arm a wakeup ~5 min after the new bound (24 h after the last scan).
 5. Never rerun the existing grid, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading. Do not rerun the completed grid to chase NS/USDT or any fixture-less candidate without a separate bounded task and a fixture.
+
+After any dry-run that advances `next_eligible_refresh_at`, re-arm a wakeup ~5 min after the new bound (24 h after the last scan).
 
 Validation commands:
 - PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
