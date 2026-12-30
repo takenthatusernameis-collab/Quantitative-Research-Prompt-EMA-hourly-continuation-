@@ -1,6 +1,7 @@
 # Initial task for next agent
 
-This pass (2026-12-30T15:04Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-30T15:04:46Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618+00:00` not elapsed (~16h02m remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Offline wait recorded; wakeup armed `wku_2c77dd745001WadLjNUY3ZFmmf` due `2026-12-31T07:12:01Z`; no commit requested. Authoritative state: `universe/last_scan.json` and this file.
+This pass (2026-12-30T15:08Z): re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-30T15:09:45Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618+00:00` not elapsed (~16h remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Offline wait recorded; wakeup armed `wku_2c783b3cd001zdhqD7J0l411IL` due `2026-12-31T07:12:01Z`; no commit requested. Authoritative state: `universe/last_scan.json` and this file.
+
 Current verified state:
 - State: AWAITING_NEW_ELIGIBLE_CANDIDATES
 - Bound (next_eligible_refresh_at): 2026-12-31T07:07:01.433618+00:00 — NOT elapsed until then
@@ -13,8 +14,8 @@ Current verified state:
 - Scanned at: 2026-12-30T07:07:01.433618+00:00
 - Universe: mcap_rank.json 368 entries / 365 unique, snapshot_id mcap_snapshot_20261228_025755, updated_at 2026-12-28T03:00:58.958271Z (unchanged — dry run only, no --apply)
 - Grid results/20261022_134500_grid: 24,354 cells complete, next_cell=null, all_symbols_processed=true, stopped=false (do NOT rerun)
-- Fixtures: 371 CSVs + fetch_manifest.json (367 entries) = 372 directory entries
-- Tests: 273 passed, 0 failed, 88.91s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-30T14:56Z); no code changes since 2026-12-21T01:18Z; no rerun needed
+- Fixtures: 371 CSVs + fetch_manifest.json (367 entries) = 372 directory entries (NS_USDT.csv, RWA_USDT.csv, STREAM_USDT.csv missing)
+- Tests: 273 passed, 0 failed, 87.50s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-30T15:09Z); no code changes since 2026-12-21T01:18Z; no rerun needed
 - git: working tree clean at pass start; this pass made handoff edits only; working tree dirty at pass end (uncommitted); no commit requested
 
 Next agent: if the bound has not elapsed, record the offline wait and re-arm a wakeup ~5 min after the bound; do not touch the provider. If the bound has elapsed, follow 1-4 in order:
