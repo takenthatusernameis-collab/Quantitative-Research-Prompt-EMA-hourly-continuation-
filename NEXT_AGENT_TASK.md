@@ -2991,3 +2991,5 @@ for s in missing[:10]: print(f'  {s}')
 - next: do not touch the provider before `2027-01-01T08:57:44Z`; on wakeup/after bound, re-verify `gate_status` with a datetime, then either run the single dry-run refresh (if eligible) or record the offline wait and re-arm the wakeup. HTR/USDT already applied and rejected; NS/USDT, RWA_USDT and STREAM_USDT lack fixtures — do not chase without separate bounded task + fixture.
 
 - Gate check 2026-12-31T09:09Z: gate_status NOT ELIGIBLE (bound 2027-01-01T08:57:44.870760Z, ~23h48m remaining); no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes (handoff docs only). State remains AWAITING_NEW_ELIGIBLE_CANDIDATES.
+
+- Gate check 2026-12-31T09:11Z: gate_status NOT ELIGIBLE (bound 2027-01-01T08:57:44.870760Z, ~23h46m remaining); no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes (handoff docs only). State remains AWAITING_NEW_ELIGIBLE_CANDIDATES.
