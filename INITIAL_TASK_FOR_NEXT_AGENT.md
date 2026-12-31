@@ -1,6 +1,6 @@
 # Initial task for next agent
 
-This pass (2026-12-31T01:28Z): prior task COMPLETE (2026-12-30T21:10Z offline wait; gate NOT ELIGIBLE until bound `2026-12-31T07:07:01.433618Z`). Re-verified `gate_status(universe/last_scan.json)` with a `datetime` at `2026-12-31T01:28:48Z` -> NOT ELIGIBLE, bound not elapsed (~5h38m remaining). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff docs only). The prior pass's wakeup `wku_2c8ca315a0013zCpHPIhSnPsdw` was not visible/pending in this fresh session (`cron_list` empty); this pass armed `wku_2c9b9929100175CqbVpyEF9mP8` due `2026-12-31T07:12:01Z` (~5 min after the bound). No commit requested. Authoritative state: `universe/last_scan.json` and this file.
+This pass (2026-12-31T01:34Z): prior task COMPLETE (2026-12-31T01:28Z offline wait; gate NOT ELIGIBLE until bound `2026-12-31T07:07:01.433618Z`). Re-verified `gate_status(universe/last_scan.json)` with a `datetime` at `2026-12-31T01:34:42Z` -> NOT ELIGIBLE, bound not elapsed (~5h32m remaining). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff docs only). The prior pass's wakeup `wku_2c9b9929100175CqbVpyEF9mP8` was not visible/pending in this fresh session (`cron_list` empty); this pass armed `wku_2c9c04150001xrU9vpJEzkAeAY` due `2026-12-31T07:12:01Z` (~5 min after the bound). No commit requested. Authoritative state: `universe/last_scan.json` and this file.
 
 Current verified state:
 - State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`
@@ -15,9 +15,9 @@ Current verified state:
 - Universe: `universe/mcap_rank.json` 368 entries / 365 unique, snapshot_id `mcap_snapshot_20261228_025755`, updated_at `2026-12-28T03:00:58.958271Z` (unchanged — dry run only, no `--apply`)
 - Grid `results/20261022_134500_grid`: 24,354 cells complete, `next_cell=null`, `all_symbols_processed=true`, `stopped=false` (do NOT rerun)
 - Fixtures: 371 CSVs + `fetch_manifest.json` (367 entries) = 372 directory entries; NS_USDT.csv, RWA_USDT.csv and STREAM_USDT.csv missing (HTR_USDT.csv applied and rejected earlier)
-- Maintenance: `results/20261021_172619_grid/progress.json` complete (17,556 cells, `next_cell=null`, `stopped=false`); `results/mutations.json` records `C_min_risk_atr` status=complete with 4 evaluations, including the 266-symbol/17,556-cell full evaluation. The 2026-10-21 maintenance brief's incomplete-child blocker is resolved; no outstanding mutation work. (Read-only re-check, 2026-12-31T01:28Z.)
+- Maintenance: `results/20261021_172619_grid/progress.json` complete (17,556 cells, `next_cell=null`, `stopped=false`); `results/mutations.json` records `C_min_risk_atr` status=complete with 4 evaluations, including the 266-symbol/17,556-cell full evaluation. The 2026-10-21 maintenance brief's incomplete-child blocker is resolved; no outstanding mutation work. (Read-only re-check, 2026-12-31T01:34Z.)
 - Tests: last full run 273 passed, 0 failed, 87.50s (`PATH="$HOME/.local/bin:$PATH" PYTHONPATH=. python3 -m pytest tests -q`, completed 2026-12-30T15:09Z); no code changes since 2026-12-21T01:18Z. Not rerun this pass: pytest/numpy/pandas are absent from this fresh session's default python; no code changes, so no rerun was needed.
-- git: working tree clean at pass start (HEAD `5401ee84b0` checkpoint); this pass adds handoff-doc edits only; no commit requested
+- git: working tree clean at pass start (HEAD `b6515c80cb` checkpoint); this pass adds handoff-doc edits only; no commit requested
 
 Next agent: if the bound has not elapsed, record the offline wait and re-arm a wakeup ~5 min after the bound; do not touch the provider. If the bound has elapsed, follow 1-4 in order:
 1. Re-check `gate_status(universe/last_scan.json)` with a `datetime` now (never a string — passing a string raises `TypeError`).
