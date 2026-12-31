@@ -1,6 +1,6 @@
 # Initial task for next agent
 
-> **CURRENT PASS — 2026-12-31T16:36Z (offline wait; gate NOT ELIGIBLE until bound 2027-01-01T08:57:44.870760Z; wakeup re-armed `wku_2ccf5f9510010sbEQVwdc3Vs6c` due `2027-01-01T09:02:44Z`).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-31T16:36:07Z -> NOT ELIGIBLE (~16h21m remaining). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Prior pass (2026-12-31T09:11Z) COMPLETE. Authoritative current state: this header and `universe/last_scan.json`.
+> **CURRENT PASS — 2026-12-31T16:39Z (offline wait; gate re-verified NOT ELIGIBLE until bound 2027-01-01T08:57:44.870760Z; wakeup re-armed `wku_2ccf5f9510010sbEQVwdc3Vs6c` due `2027-01-01T09:02:44Z`).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-31T16:40:42Z -> NOT ELIGIBLE (~16h17m remaining until bound `2027-01-01T08:57:44.870760+00:00`). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Prior pass (2026-12-31T16:36Z) COMPLETE. Authoritative current state: this header and `universe/last_scan.json`.
 
 ## Current verified state
 
@@ -45,4 +45,4 @@ After any dry-run that advances `next_eligible_refresh_at`, re-arm a wakeup ~5 m
 
 ## Files changed this pass
 
-`INITIAL_TASK_FOR_NEXT_AGENT.md` (header/current-task rewrite at 2026-12-31T16:36Z, wakeup re-armed), `TASK_FOR_NEXT_AGENT.md` (Gate-check row appended), `NEXT_AGENT_TASK.md` (Gate-check row appended); handoff/docs only; no code/data changes; no commit requested.
+`INITIAL_TASK_FOR_NEXT_AGENT.md` (header/current-task rewrite at 2026-12-31T16:39Z, gate re-verified NOT ELIGIBLE, wakeup re-armed), `TASK_FOR_NEXT_AGENT.md` (Gate-check row appended), `NEXT_AGENT_TASK.md` (Gate-check row appended); handoff/docs only; no code/data changes; no commit requested.
