@@ -1,6 +1,8 @@
 # Initial task for next agent
 
-This pass (2026-12-31T01:34Z): prior task COMPLETE (2026-12-31T01:28Z offline wait; gate NOT ELIGIBLE until bound `2026-12-31T07:07:01.433618Z`). Re-verified `gate_status(universe/last_scan.json)` with a `datetime` at `2026-12-31T01:34:42Z` -> NOT ELIGIBLE, bound not elapsed (~5h32m remaining). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff docs only). The prior pass's wakeup `wku_2c9b9929100175CqbVpyEF9mP8` was not visible/pending in this fresh session (`cron_list` empty); this pass armed `wku_2c9c04150001xrU9vpJEzkAeAY` due `2026-12-31T07:12:01Z` (~5 min after the bound). No commit requested. Authoritative state: `universe/last_scan.json` and this file.
+> **CURRENT PASS — 2026-12-31T01:40Z (offline wait; gate NOT ELIGIBLE until bound 2026-12-31T07:07:01.433618Z; wakeup armed wku_2c9c1accb001iU1HwAR2gAxGvL).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-31T01:40:26Z -> NOT ELIGIBLE, bound `2026-12-31T07:07:01.433618+00:00` not elapsed (~5h27m remaining). No provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff docs only). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, bound `2026-12-31T07:07:01.433618Z`, floor CWEB/USDT $1,162,482, eligible_unseen=0, grid 24,354 cells complete. Wakeup armed due `2026-12-31T09:12:42Z` (~5 min after bound). Authoritative current state: this header and `INITIAL_TASK_FOR_NEXT_AGENT.md`.
+
+Prior pass:"
 
 Current verified state:
 - State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`
