@@ -1,6 +1,17 @@
 # Initial task for next agent
 
-> **CURRENT PASS — 2026-12-31T16:39Z (offline wait; gate re-verified NOT ELIGIBLE until bound 2027-01-01T08:57:44.870760Z; wakeup re-armed `wku_2ccf5f9510010sbEQVwdc3Vs6c` due `2027-01-01T09:02:44Z`).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-31T16:40:42Z -> NOT ELIGIBLE (~16h17m remaining until bound `2027-01-01T08:57:44.870760+00:00`). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Prior pass (2026-12-31T16:36Z) COMPLETE. Authoritative current state: this header and `universe/last_scan.json`.
+> **CURRENT PASS — 2026-12-31T16:49Z (offline wait; gate re-verified NOT ELIGIBLE until bound 2027-01-01T08:57:44.870760Z; wakeup re-armed `wku_2cd010d4e0019aZ1HFsws9dERU` due `2027-01-01T09:02:44Z`).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-31T16:48:29Z -> NOT ELIGIBLE (~16h09m remaining until bound `2027-01-01T08:57:44.870760+00:00`). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff/docs only). Prior pass (2026-12-31T16:39Z) COMPLETE (offline wait; its wakeup was not visible in this fresh session, so it was re-armed). Authoritative current state: this header and `universe/last_scan.json`.
+
+## Message to the next agent (read this first)
+
+You are resuming an offline-wait pass. The authoritative state is this header plus `universe/last_scan.json`; the historical pass log is in `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
+
+- The gate is **NOT eligible** before `2027-01-01T08:57:44.870760Z`. Do not call the provider, run a dry-run, use `--apply`, expand the universe, rerun the grid, fetch candles, or change costs/fills/EMA before that bound (only `--override-gate` with a written reason, which is not the default).
+- At/after the bound, re-check with a `datetime` (never a string — a string raises `TypeError`). If eligible and no post-bound 25-page dry-run exists for the current `next_eligible_refresh_at`, run exactly one: `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`). Record the new snapshot id, coverage, floor, `eligible_unseen`, and new bound in `universe/last_scan.json`.
+- Expand+resume the grid **only if** `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate AND the candidate is not already applied+grid-tested. Otherwise record the offline wait and re-arm ~24 h after the new bound.
+- Do not rerun the completed 24,354-cell grid (`results/20261022_134500_grid`), fetch candles, change the documented EMA signal/fill/cost assumptions, blur confirmatory vs exploratory, or place orders/deploy trading.
+- `NS_USDT`, `RWA_USDT`, and `STREAM_USDT` lack fixtures; do not chase them without a separate bounded task and a fixture. `HTR_USDT` was applied and rejected earlier.
+- Update this handoff with a new pass header, append a gate-check row to `TASK_FOR_NEXT_AGENT.md` and `NEXT_AGENT_TASK.md`, and re-arm the next wakeup ~5 min after any new bound (or ~24 h after the last scan if no new scan).
 
 ## Current verified state
 
@@ -41,8 +52,12 @@ After any dry-run that advances `next_eligible_refresh_at`, re-arm a wakeup ~5 m
 
 ## Wakeup
 
-(re-)arm ~`2027-01-01T09:02:44Z` (~5 min after bound `2027-01-01T08:57:44Z`). On fire: re-verify `gate_status` with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate; else record offline wait and re-arm ~24 h after new bound.
+Armed `wku_2cd010d4e0019aZ1HFsws9dERU` due `2027-01-01T09:02:44Z` (~5 min after bound `2027-01-01T08:57:44Z`); the prior `wku_2ccf5f9510010sbEQVwdc3Vs6c` was not visible/pending in this fresh session (`cron_list` empty). On fire: re-verify `gate_status` with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate; else record offline wait and re-arm ~24 h after new bound. If this wakeup is not visible/pending in a fresh session, (re-)arm an equivalent one ~5 min after the bound.
 
 ## Files changed this pass
 
 `INITIAL_TASK_FOR_NEXT_AGENT.md` (header/current-task rewrite at 2026-12-31T16:39Z, gate re-verified NOT ELIGIBLE, wakeup re-armed), `TASK_FOR_NEXT_AGENT.md` (Gate-check row appended), `NEXT_AGENT_TASK.md` (Gate-check row appended); handoff/docs only; no code/data changes; no commit requested.
+
+## Files changed this pass (2026-12-31T16:49Z)
+
+`INITIAL_TASK_FOR_NEXT_AGENT.md` (header/current-task rewrite at 2026-12-31T16:49Z, added a self-contained "Message to the next agent"), `TASK_FOR_NEXT_AGENT.md` (new header prepended, gate-check row appended), `NEXT_AGENT_TASK.md` (new header prepended, gate-check row appended), wakeup `wku_2cd010d4e0019aZ1HFsws9dERU` re-armed due `2027-01-01T09:02:44Z` (the prior wakeup was not visible/pending in this fresh session); handoff/docs only; no code/data changes; no commit requested.
