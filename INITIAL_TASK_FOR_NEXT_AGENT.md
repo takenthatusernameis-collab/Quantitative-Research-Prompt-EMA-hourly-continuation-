@@ -1,5 +1,7 @@
 # Initial task for next agent
 
+> **CURRENT PASS — 2026-12-31T22:35Z (offline wait; gate re-verified NOT ELIGIBLE until bound 2027-01-01T08:57:44.870760Z; wakeup re-armed `wku_2ce3e4b3f001gxygEjkVdviqt9` due `2027-01-01T09:02:44Z`).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at `2026-12-31T22:35:14Z` -> NOT ELIGIBLE (~10h22m remaining until bound `2027-01-01T08:57:44.870760+00:00`). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff/docs only). Prior pass (2026-12-31T22:29Z) COMPLETE (offline wait). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, floor ZKJ/USDT $1,213,544, eligible_unseen=0, grid 24,354 cells complete. Last full suite: 273 passed, 0 failed, 87.50s (2026-12-30T15:09Z); no code changes since 2026-12-21T01:18Z; no rerun needed. Authoritative current state: this header and `universe/last_scan.json`.
+
 > **CURRENT PASS — 2026-12-31T22:29Z (offline wait; gate re-verified NOT ELIGIBLE until bound 2027-01-01T08:57:44.870760Z; wakeup re-armed due `2027-01-01T09:02:44Z`).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at `2026-12-31T22:29:12Z` -> NOT ELIGIBLE (~10h28m remaining until bound `2027-01-01T08:57:44.870760+00:00`). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff/docs only). Prior pass (2026-12-31T22:25Z) COMPLETE (offline wait). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, floor ZKJ/USDT $1,213,544, eligible_unseen=0, grid 24,354 cells complete. Last full suite: 273 passed, 0 failed, 87.50s (2026-12-30T15:09Z); no code changes since 2026-12-21T01:18Z; no rerun needed. Authoritative current state: this header and `universe/last_scan.json`.
 
 > **CURRENT PASS — 2026-12-31T22:25Z (offline wait; gate re-verified NOT ELIGIBLE until bound 2027-01-01T08:57:44.870760Z; wakeup re-armed `wku_2ce3761b7001TXwZRStAurAIIT` due `2027-01-01T09:04:45Z`).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at `2026-12-31T22:25:01Z` -> NOT ELIGIBLE (~10h33m remaining until bound `2027-01-01T08:57:44.870760+00:00`). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff/docs only). Prior pass (2026-12-31T22:18Z) COMPLETE (offline wait). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, floor ZKJ/USDT $1,213,544, eligible_unseen=0, grid 24,354 cells complete. Last full suite: 273 passed, 0 failed, 87.50s (2026-12-30T15:09Z); no code changes since 2026-12-21T01:18Z; no rerun needed. Authoritative current state: this header and `universe/last_scan.json`.
@@ -9,7 +11,9 @@
 
 ## Message to the next agent (read this first)
 
-You are resuming an offline-wait pass. The authoritative state is this header plus `universe/last_scan.json`; the historical pass log is in `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
+**Your task: continue the offline wait until `2027-01-01T08:57:44.870760Z`, then do at most one provider dry-run and only expand the grid if the gate conditions below are met. Do not touch the provider or the completed grid before the bound.**
+
+The authoritative state is this header plus `universe/last_scan.json`; the historical pass log is in `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
 
 - The gate is **NOT eligible** before `2027-01-01T08:57:44.870760Z`. Do not call the provider, run a dry-run, use `--apply`, expand the universe, rerun the grid, fetch candles, or change costs/fills/EMA before that bound (only `--override-gate` with a written reason, which is not the default).
 - At/after the bound, re-check with a `datetime` (never a string — a string raises `TypeError`). If eligible and no post-bound 25-page dry-run exists for the current `next_eligible_refresh_at`, run exactly one: `PYTHONPATH=. python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10` (no `--apply`). Record the new snapshot id, coverage, floor, `eligible_unseen`, and new bound in `universe/last_scan.json`.
@@ -17,6 +21,7 @@ You are resuming an offline-wait pass. The authoritative state is this header pl
 - Do not rerun the completed 24,354-cell grid (`results/20261022_134500_grid`), fetch candles, change the documented EMA signal/fill/cost assumptions, blur confirmatory vs exploratory, or place orders/deploy trading.
 - `NS_USDT`, `RWA_USDT`, and `STREAM_USDT` lack fixtures; do not chase them without a separate bounded task and a fixture. `HTR_USDT` was applied and rejected earlier.
 - Update this handoff with a new pass header, append a gate-check row to `TASK_FOR_NEXT_AGENT.md` and `NEXT_AGENT_TASK.md`, and re-arm the next wakeup ~5 min after any new bound (or ~24 h after the last scan if no new scan).
+- Current pass: 2026-12-31T22:35Z offline wait; wakeup `wku_2ce3e4b3f001gxygEjkVdviqt9` due `2027-01-01T09:02:44Z` (~5 min after the bound). If this wakeup is not visible/pending in a fresh session, re-arm an equivalent one.
 
 ## Current verified state
 
@@ -34,8 +39,8 @@ You are resuming an offline-wait pass. The authoritative state is this header pl
 - Fixtures: 372 directory entries (371 CSVs + `fetch_manifest.json` with 367 entries); NS_USDT.csv, RWA_USDT.csv and STREAM_USDT.csv missing (HTR_USDT.csv applied and rejected earlier)
 - Maintenance: `results/20261021_172619_grid/progress.json` complete (17,556 cells, `next_cell=null`, `stopped=false`); `results/mutations.json` records `C_min_risk_atr` status=complete with 4 evaluations, including the 266-symbol/17,556-cell full evaluation. No outstanding mutation work.
 - Tests: last full run 273 passed, 0 failed, 87.50s (2026-12-30T15:09Z); no code changes since 2026-12-21T01:18Z; not rerun this pass (`pytest`/numpy/pandas absent from this session's default python; no code changes, so no rerun needed).
-- git: working tree clean at pass start (HEAD `b6515c80cb` checkpoint); this pass updates handoff docs only; no commit requested.
-- Wakeup: prior `wku_2cb58070e001nzQk192tEOiDP1` (due `2027-01-01T09:02:44Z`) was not visible/pending in this fresh session (`cron_list` empty), so this pass re-armed `wku_2ccf5f9510010sbEQVwdc3Vs6c` due `2027-01-01T09:02:44Z` (~5 min after the new bound). If not visible/pending in a fresh session, (re-)arm an equivalent one ~5 min after the bound.
+- git: working tree was clean at pass start (HEAD `b6515c80cb` checkpoint); this pass updates handoff docs only and leaves them uncommitted (no commit requested).
+- Wakeup: this pass re-armed `wku_2ce3e4b3f001gxygEjkVdviqt9` due `2027-01-01T09:02:44Z` (~5 min after the bound `2027-01-01T08:57:44Z`); the prior `wku_2cb58070e001nzQk192tEOiDP1`/`wku_2ccf5f9510010sbEQVwdc3Vs6c` was not visible/pending in a fresh session. If not visible/pending in a fresh session, (re-)arm an equivalent one ~5 min after the bound.
 
 ## Next agent task (in order)
 
@@ -57,7 +62,7 @@ After any dry-run that advances `next_eligible_refresh_at`, re-arm a wakeup ~5 m
 
 ## Wakeup
 
-Armed `wku_2ce2b7103001aL1Ini4a9D7Lyy` due `2027-01-01T09:02:44Z` (~5 min after bound `2027-01-01T08:57:44Z`); the prior `wku_2ccf5f9510010sbEQVwdc3Vs6c` was not visible/pending in this fresh session (`cron_list` empty). On fire: re-verify `gate_status` with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate; else record offline wait and re-arm ~24 h after new bound. If this wakeup is not visible/pending in a fresh session, (re-)arm an equivalent one ~5 min after the bound.
+Armed `wku_2ce3e4b3f001gxygEjkVdviqt9` due `2027-01-01T09:02:44Z` (~5 min after bound `2027-01-01T08:57:44Z`); the prior `wku_2ce2b7103001aL1Ini4a9D7Lyy` was not visible/pending in this fresh session (`cron_list` empty). On fire: re-verify `gate_status` with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate; else record offline wait and re-arm ~24 h after new bound. If this wakeup is not visible/pending in a fresh session, (re-)arm an equivalent one ~5 min after the bound.
 
 ## Files changed this pass
 
@@ -82,3 +87,7 @@ Armed `wku_2ce2b7103001aL1Ini4a9D7Lyy` due `2027-01-01T09:02:44Z` (~5 min after 
 ## Files changed this pass (2026-12-31T22:29Z)
 
 `INITIAL_TASK_FOR_NEXT_AGENT.md` (new CURRENT PASS header prepended; wakeup re-armed due `2027-01-01T09:02:44Z` ~5 min after bound `2027-01-01T08:57:44Z`), `TASK_FOR_NEXT_AGENT.md` (gate-check row prepended), `NEXT_AGENT_TASK.md` (gate-check row prepended); handoff/docs only; no code/data changes; no commit requested.
+
+## Files changed this pass (2026-12-31T22:35Z)
+
+`INITIAL_TASK_FOR_NEXT_AGENT.md` (new CURRENT PASS header prepended at 22:35Z; "Message to the next agent" rewritten to state the next task explicitly and include the current pass/wakeup; "Wakeup" section updated to `wku_2ce3e4b3f001gxygEjkVdviqt9` due `2027-01-01T09:02:44Z`), `TASK_FOR_NEXT_AGENT.md` (gate-check row appended), `NEXT_AGENT_TASK.md` (gate-check row appended); handoff/docs only; no provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes; no commit requested.
