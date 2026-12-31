@@ -17,6 +17,18 @@
 
 > **CURRENT PASS — 2026-12-29T19:24Z (offline wait; gate NOT ELIGIBLE until bound 2026-12-30T03:49:27.668539Z; no provider call).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at 2026-12-29T19:25:25Z -> NOT ELIGIBLE. No provider call, no `--apply`, no grid rerun, no candle fetch, no code/data changes (handoff docs only). Prior pass complete; state `AWAITING_NEW_ELIGIBLE_CANDIDATES`, bound `2026-12-30T03:49:27.668539Z`. Wakeup armed `wku_2c33f6eba0014HxaoN09tWU7vb` due `2026-12-30T03:54:27Z`. Authoritative current state: this header and `INITIAL_TASK_FOR_NEXT_AGENT.md`.
 
+## Gate-check row — 2026-12-31T22:29Z (offline wait; gate NOT ELIGIBLE until bound 2027-01-01T08:57:44.870760Z; no provider call).
+
+- now: `2026-12-31T22:29:12Z` (gate verified with a datetime, not a string) < bound `2027-01-01T08:57:44.870760+00:00` → gate NOT ELIGIBLE (~10h28m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes.
+- gate_status: eligible=False, bound=`2027-01-01T08:57:44.870760+00:00`, now=`2026-12-31T22:29:12.064358+00:00`, reason="the 24 h refresh bound 2027-01-01T08:57:44.870760+00:00 has not elapsed yet".
+- State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `next_eligible_refresh_at=2027-01-01T08:57:44.870760+00:00`; `eligible_unseen_below_floor_count=0`; `coverage_reaches_below_floor=true`; floor ZKJ/USDT $1,213,544; snapshot `mcap_snapshot_20261231_085744` (2500 entries, 25/25 pages, lowest rank 2500 $1,170,409).
+- Universe: `universe/mcap_rank.json` 368 entries / 365 unique, unchanged (snapshot_id `mcap_snapshot_20261228_025755`, dry run only, no `--apply`).
+- Grid `results/20261022_134500_grid`: `completed_cells=24354`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`. Do NOT rerun.
+- Fixtures: 372 directory entries (371 CSVs + `fetch_manifest.json` with 367 entries); NS_USDT.csv, RWA_USDT.csv and STREAM_USDT.csv missing (HTR_USDT.csv applied and rejected earlier).
+- Tests: last full run 273 passed, 0 failed, 87.50s (2026-12-30T15:09Z); no code changes since 2026-12-21T01:18Z; no rerun needed.
+- Wakeup: re-arm due `2027-01-01T09:02:44Z` (~5 min after bound `2027-01-01T08:57:44Z`). On fire: re-verify `gate_status` with a datetime; if eligible run exactly one 25-page dry-run (no `--apply`), record snapshot id/coverage/floor/eligible_unseen/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for new candidates; else record offline wait and re-arm ~24 h after new bound.
+- Files changed this pass: `INITIAL_TASK_FOR_NEXT_AGENT.md` (new CURRENT PASS header), `TASK_FOR_NEXT_AGENT.md` (this row), `NEXT_AGENT_TASK.md` (this row); handoff/docs only; no code/data changes; no commit requested.
+
 # TASK_FOR_NEXT_AGENT.md — EMA hourly continuation universe-refresh gate
 
 > **CURRENT PASS — 2026-12-30T06:41Z (gate ELIGIBLE; dry-run attempted but timed out/no new snapshot; no --apply).** Gate eligible bound 2026-12-30T03:49:27.668539Z elapsed. Attempted one 25-page dry-run; process ran ~9 min with no new snapshot (network/time limit). Stopped. No --apply, no grid rerun, no candle fetch. State remains AWAITING_NEW_ELIGIBLE_CANDIDATES, bound now 2026-12-31T03:49:27.668539Z (24h). Wakeup to be re-armed ~5 min after bound. Authoritative state: this header + INITIAL_TASK_FOR_NEXT_AGENT.md.
