@@ -2993,3 +2993,5 @@ for s in missing[:10]: print(f'  {s}')
 - Gate check 2026-12-31T09:09Z: gate_status NOT ELIGIBLE (bound 2027-01-01T08:57:44.870760Z, ~23h48m remaining); no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes (handoff docs only). State remains AWAITING_NEW_ELIGIBLE_CANDIDATES.
 
 - Gate check 2026-12-31T09:11Z: gate_status NOT ELIGIBLE (bound 2027-01-01T08:57:44.870760Z, ~23h46m remaining); no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes (handoff docs only). State remains AWAITING_NEW_ELIGIBLE_CANDIDATES.
+
+- Gate check 2026-12-31T16:36Z: gate_status NOT ELIGIBLE (bound 2027-01-01T08:57:44.870760Z, ~16h21m remaining at 2026-12-31T16:36:07Z); no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes (handoff docs only). State remains AWAITING_NEW_ELIGIBLE_CANDIDATES. Prior wakeup `wku_2cb58070e001nzQk192tEOiDP1` was not visible/pending in this fresh session (`cron_list` empty); re-armed `wku_2ccf5f9510010sbEQVwdc3Vs6c` due 2027-01-01T09:02:44Z.
