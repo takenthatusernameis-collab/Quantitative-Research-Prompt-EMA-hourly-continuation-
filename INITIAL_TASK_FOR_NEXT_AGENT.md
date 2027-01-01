@@ -1,4 +1,26 @@
-# Initial task for next agent — EMA hourly continuation universe-refresh gate (updated 2027-01-01T23:56Z)
+# Initial task for next agent — EMA hourly continuation universe-refresh gate (updated 2027-01-01T23:57Z)
+
+## Current state (re-verified 2027-01-01T23:57:30Z)
+
+- Gate: **NOT ELIGIBLE** until bound `2027-01-02T10:49:29.847343Z` (~10h52m remaining). `eligible=False`, reason=24h refresh bound not elapsed. No provider call, no `--apply`.
+- Wakeup: armed `wku_2d3b02e65001RKH0DLIvCD5Zm5` due `2027-01-02T10:54:48Z` (~5 min after bound). No wakeup was pending in this fresh session.
+- No code/data changes this pass; handoff/docs only.
+
+## What the next agent must do
+
+1. **NOTHING until `2027-01-02T10:49:29.847343Z`.** If read before the bound, wait for the wakeup. If read after, re-check the gate and continue at step 2.
+2. After the bound elapses, re-check `gate_status(universe/last_scan.json)` with a datetime. If eligible and no post-bound dry-run exists for the current bound, run exactly one 25-page snapshot dry-run (no `--apply`, no `--override-gate`), record snapshot id/coverage/floor/`eligible_unseen`/new bound; expand+resume grid only if `eligible_unseen>0` AND `coverage_reaches_below_floor` AND fixtures exist for every new candidate AND candidate not already applied+grid-tested. Otherwise record offline wait and re-arm wakeup ~24h after new bound.
+3. Never rerun the existing grid, fetch candles, change costs/fills/EMA signal, blur confirmatory vs exploratory, or place orders/deploy trading.
+
+## Validation command
+
+```bash
+PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
+```
+
+---
+
+"
 
 ## Current state (re-verified 2027-01-01T23:56:26Z)
 
