@@ -2,7 +2,7 @@
 
 Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` / `CURRENT PASS` header in `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
 
-## Current state (re-verified 2027-01-01T11:26:23Z)
+## Current state (re-verified 2027-01-01T11:31:41Z)
 
 - Gate: **NOT ELIGIBLE** until bound `2027-01-02T10:49:29.847343Z` (~23h23m remaining). `state=AWAITING_NEW_ELIGIBLE_CANDIDATES`, `eligible_unseen_below_floor_count=0`, `eligible_unseen_below_floor=[]`, `batch_selected=[]`, `coverage_reaches_below_floor=true`, floor GLMR/USDT $1,191,761, snapshot `mcap_snapshot_20270101_104929` (2500 entries, 25/25 pages, lowest rank 2500 $1,157,303).
 - Wakeup: armed `wku_2d102cd7c001dPlgXh0NC7n7WL` due `2027-01-02T10:54:29Z` (~5 min after the bound).
