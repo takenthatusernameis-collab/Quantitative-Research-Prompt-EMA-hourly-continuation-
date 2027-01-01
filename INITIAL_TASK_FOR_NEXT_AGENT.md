@@ -62,3 +62,10 @@ PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import 
 - next: do not touch the provider before `2027-01-02T10:49:29.847343Z`; on wakeup/after bound, re-verify `gate_status` with a datetime, then either run the single dry-run refresh (if eligible and no post-bound dry-run exists for the current bound) or record the offline wait and re-arm the wakeup. HTR/USDT already applied and rejected; NS_USDT, RWA_USDT and STREAM_USDT lack fixtures — do not chase without separate bounded task + fixture.
 
 - Pass completed 2027-01-01T18:35Z: gate re-verified NOT ELIGIBLE (bound 2027-01-02T10:49:29.847343Z, ~16h14m remaining); no provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Wakeup `wku_2d28a901a001Lb9Co2C5XjUQaL` re-armed due `2027-01-02T10:54:29Z`. Handoff/docs only; initial task message above is authoritative.
+
+## Gate-check row — 2027-01-01T18:45Z (offline wait; gate NOT ELIGIBLE until bound 2027-01-02T10:49:29.847343Z; no provider call)
+
+- now ≈ `2027-01-01T18:45:05Z` (gate verified with a datetime, not a string) < bound `2027-01-02T10:49:29.847343+00:00` → gate NOT ELIGIBLE (~16h4m remaining at that check); offline-only, no provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff/docs only).
+- gate_status: eligible=False, bound=`2027-01-02T10:49:29.847343+00:00`, now=`2027-01-01T18:45:05.257277+00:00`, reason="the 24 h refresh bound 2027-01-02T10:49:29.847343+00:00 has not elapsed yet".
+- Wakeup: re-armed `wku_2d2941ecb001GG6XI5CPKzPyG6` due `2027-01-02T10:54:29Z` (~5 min after bound).
+- Pass completed 2027-01-01T18:45Z: gate re-verified NOT ELIGIBLE; no provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Handoff/docs only.
