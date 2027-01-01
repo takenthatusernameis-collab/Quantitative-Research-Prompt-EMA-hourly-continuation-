@@ -1263,3 +1263,8 @@ Corrected: the dry run DID execute successfully via `PYTHONPATH=. python3 script
 - Gate check 2026-12-31T22:37Z: gate_status NOT ELIGIBLE (bound 2027-01-01T08:57:44.870760Z, ~10h20m remaining at 2026-12-31T22:37:19Z); no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes (handoff docs only). State remains AWAITING_NEW_ELIGIBLE_CANDIDATES. Wakeup wku_2ce3e4b3f001gxygEjkVdviqt9 due 2027-01-01T09:02:44Z (re-armed prior pass).
 
 - Gate check 2027-01-01T02:46Z: gate_status NOT ELIGIBLE (bound 2027-01-01T08:57:44.870760Z, ~6h11m remaining at 2027-01-01T02:46:06Z); no provider call, no --apply, no grid rerun, no candle fetch, no code/data changes (handoff docs only). State remains AWAITING_NEW_ELIGIBLE_CANDIDATES. Prior pass (2026-12-31T22:37Z) COMPLETE (offline wait). Wakeup not visible/pending in this fresh session (cron_list empty); re-armed wku_2cf263c2e001WNtR4eV7MCW8u7 due 2027-01-01T09:03:00Z (~5 min after the bound).
+
+## Gate check row — 2027-01-01T02:50Z
+- gate_status(now=2027-01-01T02:50:49Z): eligible=False; bound=2027-01-01T08:57:44.870760+00:00; reason=24h refresh bound not elapsed.
+- Action: offline wait only; no provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes.
+- Wakeup re-armed: wku_2cf285d1000106S9pF2yWjwL0X due 2027-01-01T09:03:58Z.
