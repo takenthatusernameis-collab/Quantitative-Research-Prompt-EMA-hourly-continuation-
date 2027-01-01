@@ -2,9 +2,9 @@
 
 Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` / `CURRENT PASS` header in `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
 
-## Current state (re-verified 2027-01-01T11:16Z)
+## Current state (re-verified 2027-01-01T11:17Z)
 
-- Gate: NOT ELIGIBLE until bound `2027-01-02T10:49:29.847343Z` (~23h33m remaining). `state=AWAITING_NEW_ELIGIBLE_CANDIDATES`, `eligible_unseen_below_floor_count=0`, `coverage_reaches_below_floor=true`, floor ZKJ/USDT $1,213,544.
+- Gate: NOT ELIGIBLE until bound `2027-01-02T10:49:29.847343Z` (~23h32m remaining). `state=AWAITING_NEW_ELIGIBLE_CANDIDATES`, `eligible_unseen_below_floor_count=0`, `coverage_reaches_below_floor=true`, floor ZKJ/USDT $1,213,544.
 - Universe: `universe/mcap_rank.json` 368 entries / 365 unique, unchanged (snapshot_id `mcap_snapshot_20261228_025755`, dry run only, no `--apply`).
 - Grid `results/20261022_134500_grid`: `completed_cells=24354`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`. Do NOT rerun.
 - Fixtures: 372 directory entries (371 CSVs + `fetch_manifest.json` with 367 entries); NS_USDT.csv, RWA_USDT.csv and STREAM_USDT.csv missing.
@@ -22,5 +22,3 @@ Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` / `CURR
 ```bash
 PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
 ```
-EOF
-echo written
