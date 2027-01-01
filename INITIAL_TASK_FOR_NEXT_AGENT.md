@@ -24,7 +24,7 @@ Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` / `CURR
 PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import gate_status; s=json.load(open('universe/last_scan.json')); print(gate_status(s, now=datetime.datetime.now(datetime.timezone.utc)))"
 ```
 
-## Gate check row — 2027-01-01T11:23Z (offline wait; gate NOT ELIGIBLE until bound 2027-01-02T10:49:29.847343Z; no provider call)
+## Gate check row — 2027-01-01T11:24Z (offline wait; gate NOT ELIGIBLE until bound 2027-01-02T10:49:29.847343Z; no provider call)
 
 - now ≈ `2027-01-01T11:23:32Z` (gate verified with a datetime, not a string) < bound `2027-01-02T10:49:29.847343+00:00` → gate NOT ELIGIBLE (~23h26m remaining); offline-only, no provider call, no `--apply`, no grid rerun, no fetch of candles, no code/data changes.
 - State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `next_eligible_refresh_at=2027-01-02T10:49:29.847343+00:00`; `eligible_unseen_below_floor_count=0`; `coverage_reaches_below_floor=true`; floor GLMR/USDT $1,191,761; snapshot `mcap_snapshot_20270101_104929` (2500 entries, 25/25 pages, lowest rank 2500 $1,157,303).
