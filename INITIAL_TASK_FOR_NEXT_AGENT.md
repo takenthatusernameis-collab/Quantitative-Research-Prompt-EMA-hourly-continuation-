@@ -2,7 +2,7 @@
 
 Read first: `README.md`, `AGENTS.md`, and the latest `## Gate-check row` / `CURRENT PASS` header in `TASK_FOR_NEXT_AGENT.md` / `NEXT_AGENT_TASK.md`.
 
-## Current state (re-verified 2027-01-01T11:17Z)
+## Current state (re-verified 2027-01-01T11:18Z)
 
 - Gate: NOT ELIGIBLE until bound `2027-01-02T10:49:29.847343Z` (~23h32m remaining). `state=AWAITING_NEW_ELIGIBLE_CANDIDATES`, `eligible_unseen_below_floor_count=0`, `coverage_reaches_below_floor=true`, floor ZKJ/USDT $1,213,544.
 - Universe: `universe/mcap_rank.json` 368 entries / 365 unique, unchanged (snapshot_id `mcap_snapshot_20261228_025755`, dry run only, no `--apply`).
