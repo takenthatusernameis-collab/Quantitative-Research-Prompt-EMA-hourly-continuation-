@@ -6,6 +6,7 @@
 
 - **2027-01-02T11:31Z — COMPLETE.** Gate re-verified eligible at 11:24:13Z; ran exactly one 25-page dry-run (`python3 scripts/fetch_mcap_snapshot.py --pages 25 --batch-size 10`, no `--apply`, no `--override-gate`). Result: `eligible_unseen=0`, `coverage_reaches_below_floor=true`, no expansion; new bound `2027-01-03T11:30:41.457051Z`.
 - **2027-01-02T11:32Z / 11:37Z / 11:46Z — offline wait.** Re-verified NOT ELIGIBLE; no provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes. 11:46Z armed `wku_2d6392ed6001D1pi4UkT7hmc2p` due 2027-01-03T11:35:41Z.
+- **2027-01-02T17:20Z — COMPLETE (this pass).** Re-verified NOT ELIGIBLE at 17:20:48Z (~18h10m remaining); re-armed `wku_2d76b3dee001u1ELMliL3WIPli` due `2027-01-03T11:35:41Z`. Handoff/docs only; no code/data changes; no commit requested.
 - **2027-01-02T11:51Z — COMPLETE (this pass).** Re-verified NOT ELIGIBLE at 11:51:37Z (~23h39m remaining); re-armed `wku_2d63d8efd001PZBJ8X0Ph7cULM` due 2027-01-03T11:35:41Z. Handoff/docs only; no code/data changes; no commit requested.
 
 ## What the next agent must do (in order)
