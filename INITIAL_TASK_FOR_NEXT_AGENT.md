@@ -8,6 +8,7 @@ Read first: `README.md`, `AGENTS.md`, and this file. This file is the clear auth
 
 - gate_status: eligible=False after dry-run; bound=`2027-01-03T11:30:41.457051+00:00`; reason="the 24 h refresh bound ... has not elapsed yet".
 - State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `next_eligible_refresh_at=2027-01-03T11:30:41.457051+00:00`; `eligible_unseen_below_floor_count=0`; `eligible_unseen_below_floor=[]`; `batch_selected=[]`; `coverage_reaches_below_floor=true`; floor GLMR/USDT $1,139,717; snapshot `mcap_snapshot_20270102_113041` (2500 entries, 25/25 pages, lowest rank 2500 $1,111,685, history_probe_failure_count=0).
+- Pass 2027-01-02T11:33Z: re-verified gate not eligible (bound 2027-01-03T11:30:41.457051Z); no dry-run; no expansion; wakeup armed 2027-01-03T11:38:49.921Z.
 - Universe: `universe/mcap_rank.json` 368 entries / 365 unique, updated_at `2026-12-28T03:00:58.958271Z`, snapshot_id `mcap_snapshot_20261228_025755` (unchanged — dry run only, no `--apply`).
 - Grid `results/20261022_134500_grid`: `completed_cells=24354` across 369 symbols (369 × 66 pairs); `next_cell=null`, `all_symbols_processed=true`, `stopped=false`, `n_symbols=370`; NS/USDT is listed but has 0 completed cells (no fixture) and is the only symbol not run. Do NOT rerun.
 - Maintenance: complete. No outstanding mutation work.
