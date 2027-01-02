@@ -1453,3 +1453,14 @@ Corrected: the dry run DID execute successfully via `PYTHONPATH=. python3 script
 - next: do not touch the provider before `2027-01-02T10:49:29.847343Z`; on wakeup/after bound, re-verify `gate_status` with a datetime, then either run the single 25-page dry-run refresh (if eligible and no post-bound dry-run exists for the current bound) or record the offline wait and re-arm the wakeup ~24 h after the new bound. HTR/USDT already applied and rejected; NS_USDT, RWA_USDT and STREAM_USDT lack fixtures — do not chase without separate bounded task + fixture.
 
 - Pass completed 2027-01-02T00:03Z: gate re-verified NOT ELIGIBLE (bound 2027-01-02T10:49:29.847343Z, ~10h47m remaining at check); no provider call, no --apply, no expansion, no grid rerun, no candle fetch, no code/data changes. Wakeup `wku_2d3b4d832001ViBN1c9lforxXt` re-armed due `2027-01-02T10:54:29Z`. Handoff/docs only; initial task message in `INITIAL_TASK_FOR_NEXT_AGENT.md` is authoritative.
+
+## Gate-check row — 2027-01-02T00:07Z (offline wait; gate NOT ELIGIBLE until bound 2027-01-02T10:49:29.847343Z; no provider call)
+
+- now=`2027-01-02T00:07:13Z` < bound `2027-01-02T10:49:29.847343+00:00` → gate NOT ELIGIBLE (~10h42m remaining); offline-only, no provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff/docs only).
+- State: `AWAITING_NEW_ELIGIBLE_CANDIDATES`; `next_eligible_refresh_at=2027-01-02T10:49:29.847343+00:00`; `eligible_unseen_below_floor_count=0`; `coverage_reaches_below_floor=true`; floor GLMR/USDT $1,191,761; snapshot `mcap_snapshot_20270101_104929` (2500 entries, 25/25 pages, lowest rank 2500 $1,157,303).
+- Universe: `universe/mcap_rank.json` 368 entries / 365 unique, unchanged (snapshot_id `mcap_snapshot_20261228_025755`, dry run only, no `--apply`).
+- Grid `results/20261022_134500_grid`: `completed_cells=24354`, `next_cell=null`, `all_symbols_processed=true`, `stopped=false`, `n_symbols=370`; NS/USDT 0 cells (no fixture). Do NOT rerun.
+- Fixtures: 372 directory entries; NS_USDT.csv, RWA_USDT.csv, STREAM_USDT.csv absent; HTR_USDT.csv present.
+- Wakeup: `wku_2d3b819de0015oFgD8qI5XPByo` armed due `2027-01-02T10:54:27Z` (~5 min after bound). On fire: re-verify `gate_status` with a datetime; if eligible AND no post-bound 25-page dry-run exists for the current bound, run exactly one 25-page dry-run (no `--apply`); else record offline wait and re-arm ~24 h after new bound.
+- Files changed this pass: handoff/docs only; no code/data changes; no commit requested.
+- next: do not touch the provider before `2027-01-02T10:49:29.847343Z`; on wakeup/after bound, re-verify gate, then either run the single dry-run refresh or record offline wait + re-arm. HTR/USDT already applied and rejected; NS/RWA/STREAM lack fixtures — do not chase without separate bounded task + fixture.
