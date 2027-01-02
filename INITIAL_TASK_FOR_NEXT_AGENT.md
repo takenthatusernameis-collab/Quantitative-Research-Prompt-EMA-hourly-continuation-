@@ -1,4 +1,6 @@
-# Initial task for next agent — EMA hourly continuation universe-refresh gate (updated 2027-01-02T00:06Z)
+# Initial task for next agent — EMA hourly continuation universe-refresh gate (updated 2027-01-02T00:07Z)
+
+> **CURRENT PASS — 2027-01-02T00:07Z (offline wait; gate re-verified NOT ELIGIBLE until bound 2027-01-02T10:49:29.847343Z; wakeup re-armed `wku_2d3b90000001` due `2027-01-02T10:54:29Z`; no provider call).** Re-verified `gate_status(universe/last_scan.json)` with a datetime at `2027-01-02T00:07:55Z` -> NOT ELIGIBLE (~10h41m remaining until bound `2027-01-02T10:49:29.847343+00:00`). No provider call, no `--apply`, no expansion, no grid rerun, no candle fetch, no code/data changes (handoff/docs only). Prior task (2027-01-02T00:06Z) COMPLETE (offline wait). State `AWAITING_NEW_ELIGIBLE_CANDIDATES`, floor GLMR/USDT $1,191,761, eligible_unseen=0, grid 24,354 cells complete. Last full suite: 273 passed, 0 failed, 87.50s (2026-12-30T15:09Z); no code changes since 2026-12-21T01:18Z; no rerun needed. Authoritative current state: this header, `TASK_FOR_NEXT_AGENT.md`, `NEXT_AGENT_TASK.md`, and `universe/last_scan.json`.
 
 Read first: `README.md`, `AGENTS.md`, and this file. This file is the authoritative initial task message; `TASK_FOR_NEXT_AGENT.md` and `NEXT_AGENT_TASK.md` are the full append-only handoff history (including every prior gate-check row), and `universe/last_scan.json` is the machine-readable current state.
 
