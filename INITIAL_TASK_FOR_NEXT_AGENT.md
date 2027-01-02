@@ -9,7 +9,7 @@
 - **2027-01-02T17:20Z — COMPLETE (prior pass).** Re-verified NOT ELIGIBLE at 17:20:48Z (~18h10m remaining); re-armed `wku_2d76b3dee001u1ELMliL3WIPli` due 2027-01-03T11:35:41Z. Handoff/docs only; no code/data changes; no commit requested. That wakeup was not visible/pending in the 2027-01-02T17:25Z fresh session.
 - **2027-01-02T17:25Z — COMPLETE (this pass).** Re-verified NOT ELIGIBLE at 17:25:43Z (~18h05m remaining); no pending wakeup was visible, so re-armed `wku_2d76fa612001K5c8GatevGYoQv` due 2027-01-03T11:35:41Z. Rewrote this initial task message; added full gate-check rows to `TASK_FOR_NEXT_AGENT.md` and `NEXT_AGENT_TASK.md`. Handoff/docs only; no code/data changes; no commit requested.
 
-## What the next agent must do (in order)
+- **2027-01-02T17:29Z — COMPLETE (this pass).** Re-verified NOT ELIGIBLE at 17:29:49Z (~18h01m remaining); no pending wakeup visible in this session, so re-armed `wku_2d7739b9e001qssd23pGDcSfRW` due 2027-01-03T11:35:41Z. Handoff/docs only; no code/data changes; no commit requested.
 
 1. **Do not touch the provider before `2027-01-03T11:30:41.457051Z`.** If you are reading this before that bound, do nothing and wait; the wakeup is armed for ~5 minutes after the bound. If you are reading after it, continue at step 2.
 2. Re-check `gate_status(universe/last_scan.json)` with a **datetime**. If eligible, first check whether `universe/last_scan.json` already contains a post-bound dry-run for the current bound (`scanned_at`/`recorded_at` >= the new bound). If one exists, do **not** re-run; record it and re-arm ~24 h after the new bound. If none exists, run exactly one 25-page dry-run (no `--apply`, no `--override-gate`):
