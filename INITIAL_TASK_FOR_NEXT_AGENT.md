@@ -38,3 +38,4 @@ PYTHONPATH=. python3 -c "import json,datetime; from scripts.refresh_gate import 
 ## Bottom line
 
 The gate is NOT ELIGIBLE until the bound `2027-01-02T10:49:29.847343Z`. The current task is a strict offline wait until then, then one gated dry-run refresh (or another offline wait) and a re-arm ~24 h after the new bound. This pass (2027-01-02T04:06Z) re-verified the NOT ELIGIBLE state at `2027-01-02T04:06:26Z`, armed `wku_2d493c3a1001loPLJm5HE62WzI` due `2027-01-02T10:54:29Z`, and made handoff/docs edits only. Authoritative current state: this file, `TASK_FOR_NEXT_AGENT.md`, `NEXT_AGENT_TASK.md`, and `universe/last_scan.json`.
+- Pass completed 2027-01-02T04:16Z: gate re-verified NOT ELIGIBLE (bound `2027-01-02T10:49:29.847343Z`, ~6h33m remaining); no provider call; wakeup `wku_2d49d2c51001Q7mWaOxUxxalsL` re-armed due `2027-01-02T10:54:29Z`. Handoff/docs only.
